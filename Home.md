@@ -64,12 +64,21 @@ sh <(curl -L https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/mai
 
 ---
 
-### 👉 Most of the notable updates are posted on my youtube Channel. Please subscribe 😎
+### 👉 Jak has legacy Jakoolit dotfiles videos.
+
+- He isn't updating them but they still have useful information
 
 - [LINK](https://www.youtube.com/@Ja.Koolit)
 
-### 💥 Updates and changes, are posted on the changelog section
+### 💥 Updates and changes
 
-- [`Changelogs`](https://github.com/LinuxBeginnings/Hyprland-Dots/wiki/Changelogs)
+- Are posted in the `CHANGELOG.md` file in each repository
+- The Releases themselves have high level changes under "Tags" for each repository
+- They are also posted in the announcements page on the discord server
 
-### 🔥 If you have additional questions or you cant find information anywhere within this WIKI including the subpages, that concerns these dotfiles or configurations, you can submit an issue on my github. Or you can reach me in or join my Discord Server - [link](https://discord.gg/RZJgC7KAKm)
+### 🔥 If you have additional questions can find information:
+
+- In this WIKI including the subpages
+- On the Discord Server - [link](https://discord.gg/RZJgC7KAKm)
+- If you find an bug, you can also create an issue on the [Github repository](https://github.com/LinuxBeginnings)
+- There are also discussion groups for the individual repositories.
