@@ -21,7 +21,12 @@
 > [!NOTE]
 > Ubuntu - Hyprland Project
 
-- Just a small note regarding Ubuntu Hyprland Github Project. Branches contains and as per Ubuntu Versions. Refer to branches Readme for installations
+- Just a small note regarding Ubuntu Hyprland.
+- Currently the Ubuntu installers are in different branches by Ubuntu release.
+  - I.e. Ubuntu 24.04 is location in branch 24.04
+  - https://github.com/LinuxBeginnings/Ubuntu-Hyprland/tree/24.04
+  - You can clone that branch using: `git clone https://github.com/LinuxBeginnings/Ubuntu-Hyprland -b 24.04`
+- Refer to the individual branch `README.md` for more information
 
 ---
 
