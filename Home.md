@@ -43,10 +43,19 @@ sh <(curl -L https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/mai
 > [!IMPORTANT]
 > This is very Important for Debian and Ubuntu Dots
 
-- Some parts of KooL's Hyprland Dots [`LINK`](https://github.com/LinuxBeginnings/Hyprland-Dots) are not compatible on Debian and Ubuntu especially the hyprland settings.
-- That is the reason the DOTS for those distro's are "fixed" and they are being pulled on different branch of KooL Dots.
+- Previously, debian and ubuntu had an older version of Hyprland. That is no longer true.
+- Hyprland Dots [`LINK`](https://github.com/LinuxBeginnings/Hyprland-Dots) are now compatible on Debian and Ubuntu.
+- Debian 13 (trixie), Testing (Forky), and Unstable (sid) are fully supported.
+  - NOTE: For debian, Hyprland is compiled from source.
+  - This means a longer install process
+  - Also it's possible in the future a newer version of Hyprland might not compile. Especially on Trixie
+- Ubuntu 24.04, 25.10 are currently supported.
+- Ubuntu 26.04 when released will also be supported
+  - At that time support for ubuntu 25.10 will be dropped
+  - Going forward only the LTS versions of ubuntu will be tested.
+  - The interim releases _may_ work but aren't supported
 
-- To update your KooL's Dots follow this [WIKI](https://github.com/LinuxBeginnings/Hyprland-Dots/wiki/Install_&_Update#%EF%B8%8F%EF%B8%8F%EF%B8%8F%EF%B8%8F---debian-and-ubuntu-hyprland-dots-updating-notes--%EF%B8%8F%EF%B8%8F%EF%B8%8F%EF%B8%8F%EF%B8%8F)
+- To update the Hyprland dotfiles, you now follow the standard upgrade process.
 
 ---
 
