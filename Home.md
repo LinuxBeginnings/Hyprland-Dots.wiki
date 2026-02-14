@@ -1,5 +1,5 @@
  <h3 align="center">
-    $${\color{red}Welcome \space \color{lightblue}to \space \color{orange}Jak's\space Community Hyprland-Dots\space wiki!}$$
+    $${\color{red}Welcome \space \color{lightblue}to \space \color{orange}Jak's\space Community\space Hyprland-Dots\space wiki!}$$
  </h3>
 
 ---
@@ -59,4 +59,3 @@ sh <(curl -L https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/mai
 - [`Changelogs`](https://github.com/LinuxBeginnings/Hyprland-Dots/wiki/Changelogs)
 
 ### 🔥 If you have additional questions or you cant find information anywhere within this WIKI including the subpages, that concerns these dotfiles or configurations, you can submit an issue on my github. Or you can reach me in or join my Discord Server - [link](https://discord.gg/RZJgC7KAKm)
-
