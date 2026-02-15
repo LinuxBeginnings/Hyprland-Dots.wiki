@@ -1,19 +1,19 @@
 ## 🚩 🏁 Auto Distro-Hyprland install scripts cloning and starting 🇵🇭
 
 > [!CAUTION]
-> If you are using FISH SHELL, DO NOT use this function. Clone and ran install.sh instead
+> If you are using FISH SHELL, DO NOT use this function. Clone and run `install.sh` instead
 
-- NOTE: you need package `curl` for this to work
+- NOTE: you need the `curl` package
 
 ```bash
 sh <(curl -L https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/main/Distro-Hyprland.sh)
 ```
 
-- you can now use above command to automatically clone the Distro-Hyprland install scripts below
-- it will clone the install scripts and start the `install.sh` 😎
+- You can now use above command to automatically clone the Distro-Hyprland install scripts below
+- It will clone the install scripts and start the `install.sh` 😎
 
 > [!TIP]
-> 🌐 KooL's Hyprland-Dots are being pulled by these Hyprland-Install Scripts below
+> 🌐 KooL's Community Hyprland-Dots pull these Hyprland-Install Scripts below
 
 - [Fedora-Linux](https://github.com/LinuxBeginnings/Fedora-Hyprland)
 
@@ -23,7 +23,7 @@ sh <(curl -L https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/mai
 
 - [NixOS](https://github.com/LinuxBeginnings/NixOS-Hyprland) \* see note below for updating.
 
-- [Debian Trixie and SID Linux](https://github.com/LinuxBeginnings/Debian-Hyprland)
+- [Debian Trixie, Testing, and SID Linux](https://github.com/LinuxBeginnings/Debian-Hyprland)
 
 - [Ubuntu Linux](https://github.com/LinuxBeginnings/Ubuntu-Hyprland)
 
@@ -39,7 +39,6 @@ sh <(curl -L https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/mai
     - Going forward only the LTS versions will be tested and supported
     - Interim releases _may_ work but won't be tested
 - Refer to branches Readme for installations
-- Ubuntu 24.04 LTS will pull from releases and rest will pull from branches.
 
 > [!IMPORTANT]
 > Ubuntu 24.04/25.10 installs now use a PPA to install the current version
@@ -47,6 +46,7 @@ sh <(curl -L https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/mai
 > Unless a replacement PPA can be found.
 > Ubuntu 26.04 currently has Hyprland v0.52.2 in their repository.
 > Hopefully this gets updated and maintained going forward.
+> If not, maybe the PPA maintainer will update his repo to support it.
 
 <h3 align="left">
 	<img src="https://github.com/LinuxBeginnings/Telegram-Animated-Emojis/blob/main/Flags/Chequered Flag.webp" alt="Sparkles" width="38" height="50" /> 
@@ -73,11 +73,11 @@ git stash && git pull
 > This is very Important for Debian and Ubuntu Dots
 > A recent update to Debian-Hyprland, and Ubuntu-Hyprland 24.04 LTS and 25.10 allow them to run current Hyprland version.
 > As of this writing, that's v0.53.3
-> Debian builds from Source, ubuntu from a PPA
+> Debian builds from Source, Ubuntu from a PPA
 
 ### Ubuntu users make sure you pull from the correct branch when installing Hyprland!
 
-- The installer will pull optionally pull the dotfiles and install them.
+- The installer will pull optionally pull the Hyprland config files and install them.
 
 - Ubuntu 24.04
 
@@ -91,6 +91,16 @@ cd ~/Ubuntu-Hyprland
 
 ```bash
 git clone --depth=1 https://github.com/LinuxBeginnings/Ubuntu-Hyprland.git -b 25.10  ~/Ubuntu-Hyprland
+cd ~/Ubuntu-Hyprland
+./install.sh
+```
+
+- Ubuntu 26.04 (BETA)
+  - Use on spare system or VM!
+  - When released the branch will be `-b 26.04`
+
+```bash
+git clone --depth=1 https://github.com/LinuxBeginnings/Ubuntu-Hyprland.git -b 26.04-development  ~/Ubuntu-Hyprland
 cd ~/Ubuntu-Hyprland
 ./install.sh
 ```
