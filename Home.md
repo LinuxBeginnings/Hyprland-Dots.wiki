@@ -23,16 +23,18 @@
 
 - Just a small note regarding Ubuntu Hyprland.
 - Currently the Ubuntu installers are in different branches by Ubuntu release.
-  - I.e. Ubuntu 24.04 is location in branch 24.04
-  - https://github.com/LinuxBeginnings/Ubuntu-Hyprland/tree/24.04
-  - You can clone that branch using: `git clone https://github.com/LinuxBeginnings/Ubuntu-Hyprland -b 24.04`
+  - I.e. Ubuntu 24.04 is located in branch 24.04
+    - https://github.com/LinuxBeginnings/Ubuntu-Hyprland/tree/24.04
+    - You can clone that branch using: `git clone https://github.com/LinuxBeginnings/Ubuntu-Hyprland -b 24.04`
 - Refer to the individual branch `README.md` for more information
 
 ---
 
 ### 🚩 🏁 Auto Distro-Hyprland install scripts cloning and starting 🇵🇭
 
-- NOTE: you need package `curl` for this to work
+- NOTE: you need the package `curl` for this to work
+  - This will not work if you are using the `FISH` shell.
+  - `BASH` or `ZSH`
 
 ```bash
 sh <(curl -L https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/main/Distro-Hyprland.sh)
@@ -49,14 +51,15 @@ sh <(curl -L https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/mai
 > This is very Important for Debian and Ubuntu Dots
 
 - Previously, debian and ubuntu had an older version of Hyprland. That is no longer true.
-- Hyprland Dots [`LINK`](https://github.com/LinuxBeginnings/Hyprland-Dots) are now compatible on Debian and Ubuntu.
+- [`Hyprland-Dots`](https://github.com/LinuxBeginnings/Hyprland-Dots) are now compatible on Debian and Ubuntu.
 - Debian 13 (trixie), Testing (Forky), and Unstable (sid) are fully supported.
   - NOTE: For debian, Hyprland is compiled from source.
   - This means a longer install process
   - Also it's possible in the future a newer version of Hyprland might not compile. Especially on Trixie
 - Ubuntu 24.04, 25.10 are currently supported.
-- Ubuntu 26.04 when released will also be supported
-  - At that time support for ubuntu 25.10 will be dropped
+  - Ubuntu is using a PPA to install the current version of Hyprland.
+- Ubuntu 26.04 when released will also be supported.
+  - At that time support for ubuntu 25.10 will be dropped.
   - Going forward only the LTS versions of ubuntu will be tested.
   - The interim releases _may_ work but aren't supported
 
@@ -67,13 +70,14 @@ sh <(curl -L https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/mai
 ### 👉 Jak has legacy Jakoolit dotfiles videos.
 
 - He isn't updating them but they still have useful information
+- [Jak's YouTube Channel](https://www.youtube.com/@Ja.Koolit)
 
-- [LINK](https://www.youtube.com/@Ja.Koolit)
+> Note: A new YouTube Channel for LinuxBeginnings is in the works.
 
 ### 💥 Updates and changes
 
 - Are posted in the `CHANGELOG.md` file in each repository
-- The Releases themselves have high level changes under "Tags" for each repository
+- The GitHub Releases themselves have high level changes under "Tags" for each repository
 - They are also posted in the announcements page on the discord server
 
 ### 🔥 If you have additional questions can find information:
