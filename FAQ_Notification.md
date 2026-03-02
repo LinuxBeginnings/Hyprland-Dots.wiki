@@ -1,8 +1,11 @@
-## 🎗️ FAQ For Notification
+## FAQ for Notifications
 
-#### 🔔 SwayNC
-  - if you only want to use notification part of swayNC, edit ~/.config/swaync/config.json
-  - look at the widgets part. you can disable by putting /* <widget> */ i.e. /*"buttons-grid",*/ or delete that line. Then you can refresh with `SUPER ALT R`
+## SwayNC
 
-#### 🔔 swaync no backlight
-- you might not have intel_backlight installed. Check [`HERE`](https://github.com/LinuxBeginnings/Hyprland-Dots/issues/118)
+If you only want to use the notification part of SwayNC, edit `~/.config/swaync/config.json`.  
+In the `widgets` section, disable unwanted features by commenting them out with `/* widget */` (e.g., `/*"buttons-grid",*/`) or by deleting the line.  
+Refresh with `SUPER + ALT + R`.
+
+## SwayNC no backlight
+
+You might not have `intel_backlight` installed. Check [this issue](https://github.com/LinuxBeginnings/Hyprland-Dots/issues/118) for more information.

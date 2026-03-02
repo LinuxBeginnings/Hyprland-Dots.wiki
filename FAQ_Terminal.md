@@ -1,28 +1,32 @@
-## 🖥️ Terminal (Kitty) & Oh my ZSH related questions
+## Terminal (Kitty) and Oh My Zsh
 
-#### 🎨 oh my zsh theme
-- if you want to change the theme, select theme wanted from [THIS](https://github.com/ohmyzsh/ohmyzsh/wiki/themes)
-- Apply using `SUPER SHIFT O` , select that theme and restart you terminal
+## Oh My Zsh theme
 
-#### 🤖 to show both pokemon colorscripts and mini fastfetch
-- edit ~/.zshrc , uncomment (remove #) on fastfetch line and comment #pokemon line
-- if you want to have it both whenever you start your terminal, do not comment pokemon line
+To change the theme, select a theme from the [Oh My Zsh wiki](https://github.com/ohmyzsh/ohmyzsh/wiki/themes).  
+Apply it using `SUPER + SHIFT + O`, select the theme, and restart your terminal.
 
-#### 💨 fastfetch
-- read [HERE][https://github.com/fastfetch-cli/fastfetch?tab=readme-ov-file#customization]
-- the config is located at `~/.config/fastfetch`
+## Show both pokemon-colorscripts and fastfetch
 
-#### 🤖 Changing kitty terminal to something else
-- NOTE: This will be implemented on KooL Hyprland Dots v2.3.15
-- First, you need to implement/Change [`THIS`](https://github.com/LinuxBeginnings/Hyprland-Dots/commit/51b04af8b39201a86d1c095bde51d4019ccef796) commit in your KooL Hyprland Dots
-- Change the default value of $term in `~/.config/hypr/UserConfigs/01-UserDefaults.conf`
-- Refresh waybar and Hyprland with `SUPER ALT R`
+Edit `~/.zshrc`:
+- Uncomment the `fastfetch` line.
+- Do NOT comment the `pokemon` line if you want to see both on terminal startup.
 
+## Customizing fastfetch
 
-#### 🕳 Animated Cursor on Kitty
-- Was recently added feature
-- To disable, edit `~.config/kitty/kitty.conf` remove or add # on line cursor_trails 1
+Refer to the [fastfetch documentation](https://github.com/fastfetch-cli/fastfetch?tab=readme-ov-file#customization).  
+The configuration file is located at `~/.config/fastfetch`.
 
-#### 🐾 Kitty terminal themes
-- SUPER Shit E - Kitty Terminal Theme
-- Choose and Enter to preview, CTRL S to apply the theme selected
+## Changing Kitty to another terminal
+
+1. Implement the changes shown in [this commit](https://github.com/LinuxBeginnings/Hyprland-Dots/commit/51b04af8b39201a86d1c095bde51d4019ccef796).
+2. Change the default `$term` value in `~/.config/hypr/UserConfigs/01-UserDefaults.conf`.
+3. Refresh Waybar and Hyprland with `SUPER + ALT + R`.
+
+## Animated cursor on Kitty
+
+To disable the animated cursor trail, edit `~/.config/kitty/kitty.conf` and comment out or remove the line `cursor_trails 1`.
+
+## Kitty terminal themes
+
+1. Use `SUPER + SHIFT + E` and select **Kitty Terminal Theme**.
+2. Press **Enter** to preview and **CTRL + S** to apply the selected theme.

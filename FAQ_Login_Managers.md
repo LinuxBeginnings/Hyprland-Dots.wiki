@@ -1,20 +1,33 @@
-## 🎗️ Log in including Log in Managers (SDDM, GDM etc)
+## Login Managers (SDDM, GDM, etc.)
 
-#### SDDM Sequoia virtual keyboards.
-- see [Instruction](https://codeberg.org/minMelody/sddm-sequoia#on-screen-keyboard) from the author if you want to use virtual keyboards on your SDDM
+## SDDM Sequoia virtual keyboards
 
-#### 🔑 installed zsh but no autostart of Hyprland after login
-- This was disabled a few days ago. (19 May 2024). This was because some users, after they used the Distro-Hyprland scripts with other DE (gnome-wayland or plasma-wayland), if they choose to login into gnome-wayland for example, Hyprland is starting. 
-- to avoid this, I disabled it. You can re-enable again by editing `~/.zprofile` . Remove all the # on the first lines
+See the [instruction from the author](https://codeberg.org/minMelody/sddm-sequoia#on-screen-keyboard) if you want to use virtual keyboards on your SDDM.
 
-#### ⁉️ After installing on Gnome or Plasma, and after reboot, it starts Gnome, or Plasma not Hyprland.
-- Disable auto-login and logout
-- Choose Hyprland (NOT Hyprland-uswm-managed) with either GDM or SDDM as shown below. If you don't have Hyprland in the option, Hyprland may not be installed properly. Check the install logs in the Distro-Hyprland/install-logs directory.  Rerun the install script `./install.sh` from the Distro-Hyprland install script you used to install Kool's Dots   e.g for Arch go to Arch-Hyprland/install-logs, or Debian-Hyprland/install-logs
+## Installed zsh but no autostart of Hyprland after login
+
+This was disabled (around May 2024) because some users using the Distro-Hyprland scripts alongside other Desktop Environments (GNOME or Plasma) found that Hyprland would start even when they tried to log into their other environment.
+
+To re-enable autostart, edit `~/.zprofile` and remove the comment hashes (`#`) from the first lines.
+
+## After installing on GNOME or Plasma, it starts the DE instead of Hyprland
+
+1. Disable auto-login and log out.
+2. Choose **Hyprland** (NOT Hyprland-uswm-managed) in GDM or SDDM as shown below. 
+
+If you don't see Hyprland as an option, it may not have installed properly. Check the install logs in your `Distro-Hyprland/install-logs` directory and re-run the `./install.sh` script.
+
 <p align="center">
-    <img align="center" width="49%" src="https://raw.githubusercontent.com/LinuxBeginnings/screenshots/main/FAQ/Login-GDM.png" /> <img align="center" width="49%" src="https://raw.githubusercontent.com/LinuxBeginnings/screenshots/main/FAQ/Login-SDDM.png" />
+    <img align="center" width="49%" src="https://raw.githubusercontent.com/LinuxBeginnings/screenshots/main/FAQ/Login-GDM.png" /> 
+    <img align="center" width="49%" src="https://raw.githubusercontent.com/LinuxBeginnings/screenshots/main/FAQ/Login-SDDM.png" />
 </p> 
 
+## It goes back to the login manager after trying to log in
 
-#### 🖥️ If it goes back to log-in Manager after trying to Log in
-- Check logs. Probably Hyprland or any other packages was not installed properly. Or if you are using a VM, need to enable 3D acceleration.
-- You can also try to ran Hyprland manually. CTRL ALT F2 or F3, login as user. Once logged in, type Hyprland. If command not found, check installation log or you can re-run the install.sh script if some packages weren't installed.  Check the Distro-Hyprland/install-logs directory to see what packages failed to install.  E.g. For arch go to Arch-Hyprland/install-logs, or Debian-Hyprland/install-logs. 
+Check your logs. This usually means Hyprland or required packages were not installed properly, or you are in a VM without 3D acceleration enabled.
+
+You can try to run Hyprland manually:
+1. Press `CTRL + ALT + F2` (or F3) and log in.
+2. Type `Hyprland`. 
+
+If the command is not found, check the `Distro-Hyprland/install-logs` directory to see what packages failed to install.

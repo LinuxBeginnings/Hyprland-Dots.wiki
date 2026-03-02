@@ -1,11 +1,14 @@
-## 🎗️ File Managers (Thunar, nautilus, dolphin etc)
+## FAQ For File Managers
 
-#### 🗒️ Neovim error when opening via thunar
+If you are seeing a Neovim error when opening files via Thunar, you may need to adjust the desktop entry.
+
 <p align="center">
     <img align="center" width="49%" src="https://raw.githubusercontent.com/LinuxBeginnings/screenshots/main/Errors/error-nvim.png" /> 
+</p>
 
-- edit neovim.desktop either in `~/.local/share/applications or /usr/share/applications` 
-```
+Edit the `neovim.desktop` file located in either `~/.local/share/applications` or `/usr/share/applications`:
+
+```ini
 Exec=kitty nvim %F
 Terminal=false
 ```

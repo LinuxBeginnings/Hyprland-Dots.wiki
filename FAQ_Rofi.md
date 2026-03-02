@@ -1,18 +1,17 @@
-## 🎗️ Rofi Launcher related
+## Rofi Launcher
 
+## Default Rofi theme is messed up by Rofi Theme Selector
 
-#### 🖕 Default rofi theme is messed up by Rofi Theme Selector
-- edit `~/.config/rofi/config.rasi` and delete the last line 
-- example `@theme "/usr/share/rofi/themes/xxxx.rasi"` DELETE this linee
+Edit `~/.config/rofi/config.rasi` and delete the last line.  
+For example, delete a line like: `@theme "/usr/share/rofi/themes/xxxx.rasi"`
 
-#### 🆕 Rofi not getting auto focus, or some weird things going on with rofi 
-- Make sure you installed the ROFI-WAYLAND. Rofi will work but you will have issues
-- ROFI-wayland [`LINK`](https://github.com/lbonn/rofi)
-- Note that rofi-wayland is compatible with x11 so you dont need to worry
-- instruction how to remove and install of rofi-wayland are stated on the Readme's on Distro-Hyprland install scripts. Look at the known issues sections
+## Rofi not getting auto focus or other issues
 
-#### 🫓 Flatpak apps not showing in rofi
-- Try logging out and back in.
-- [`THIS`](https://github.com/LinuxBeginnings/Debian-Hyprland/issues/72#issuecomment-2118682548)  might help
+Ensure you have `rofi-wayland` installed instead of the X11 version.  
+[Rofi-Wayland Repository](https://github.com/lbonn/rofi)
 
+Rofi-Wayland is compatible with X11 as well. Check the "Known Issues" section in the Distro-Hyprland install scripts for removal and installation instructions.
 
+## Flatpak apps not showing in Rofi
+
+Try logging out and back in. If the issue persists, [this comment](https://github.com/LinuxBeginnings/Debian-Hyprland/issues/72#issuecomment-2118682548) might help.

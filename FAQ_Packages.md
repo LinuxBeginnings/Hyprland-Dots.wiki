@@ -1,15 +1,15 @@
-## 💩 3rd Party Packages FAQ (outside hyprwm eco packages)
+## 3rd Party Packages FAQ
 
-#### VS code / VScodium issue Not launching
-- first launch vscodium / vscode with --disable-gpu flag. Example below for vscode
-```
+## VS Code / VScodium not launching
+
+If VS Code or VScodium does not launch, try running it with the `--disable-gpu` flag:
+
+```bash
 code --disable-gpu
 ```
-- Once vscode / vscodium launched, disable hardware acceleration 
-```
-1. Open command pallete (Ctrl + Shift + P)
-2. Enter "Preferences: Configure Runtime Arguments"
-3. Add config/new line: "disable-hardware-acceleration": true
-4. Restart VS Code / Vscodium
-```
 
+Once launched, disable hardware acceleration permanently:
+1. Open the command palette (`Ctrl + Shift + P`).
+2. Enter "Preferences: Configure Runtime Arguments".
+3. Add the line: `"disable-hardware-acceleration": true`.
+4. Restart VS Code / VScodium.
