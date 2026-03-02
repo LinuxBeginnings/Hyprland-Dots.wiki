@@ -1,12 +1,13 @@
 ## [Home](Home)
 
 ## Installation
+
 - **[Packages Required](./Packages_Required)**
 
-- **[Installation Copy & Update](./Install_&_Update)**
+- **[Install & Update](./Install_&_Update)**
 
+## FAQ
 
-## FAQ 
 - **[FAQ - KooL Hyprland Related](./FAQ_KooL)**
 
 - **[FAQ - File-Managers Related](./FAQ_File_Manager)**
@@ -30,12 +31,12 @@
 - **[FAQ - 3rd Party Packages Related](./FAQ_Packages)**
 
 ## Keybinds
+
 - **[Keybinds](./Keybinds)**
 
-## Changelogs, Known Issues, Release Notes & Some Notes
-- **[Changelogs](./Changelogs)**
+## Changelogs, Release Notes, Known Issues & Some Notes
 
-- **[Notable Changelogs](./Changelogs_Notable)**
+- **[Changelogs](./Changelogs)**
 
 - **[Release Notes](./Dots_release_notes)**
 
@@ -44,17 +45,21 @@
 - **[NOTES to remember](./Notes_to_remember)**
 
 ## Other Distros
+
 - **[Other Distros](./Other_Distros)**
 
 ## Gallery & Youtube Videos
+
 - **[Gallery](./Gallery)**
 
 - **[Youtube Videos](./Youtube_Videos)**
 
-## HOW TO's (Costumization on KooL's Dots)
+## HOW TO's (Costomization on KooL's Dots)
+
 - **[Waybar Customizing](./Customizing_waybar)**
 
-- **[QT APPS Theming ](./Customizing_QT_APPS_theming)**
+- **[QT APPS Theming](./Customizing_QT_APPS_theming)**
 
 ## DOTS Removal
+
 - **[Uninstalling](./Uninstall)**
