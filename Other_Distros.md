@@ -1,35 +1,36 @@
-Other Distros:
+## Other Distros
 
-#### - When copying this dots for other distros, I recommend running the copy.sh, or atleast follow the scripts. There are certain functions needed like symlinks
-- See there [`Copy and Update Wiki`](https://github.com/LinuxBeginnings/Hyprland-Dots/wiki/Install_&_Update)
+## Official Support
 
-### 💨 Will this work on NixOS?
-- 07 Sept 2024 - Official launch of NixOS Hyprland :) [NixOS-Hyprland](https://github.com/LinuxBeginnings/NixOS-Hyprland)
+Currently, there is official support for the following distributions:
+- **Arch Linux**
+- **Debian Trixie/Testing/SID**
+- **Fedora**
+- **NixOS**
+- **OpenSUSE Tumbleweed**
+- **Ubuntu**
 
-<details>
-<summary align=center>👉🏻 Previous Post about using this dots for NixOS </summary>
+Check the [individual repositories](https://github.com/LinuxBeginnings) for instructions on how to install and update.
 
-- Make sure to install / configure NixOS accordingly. List of the apps required are stated on this wiki [`LINK`](https://github.com/LinuxBeginnings/Hyprland-Dots/wiki/Packages_Required)
-- my NixOS configs [`LINK`](https://github.com/LinuxBeginnings/NixOS-configs)
+## NixOS
 
-> [!NOTE]
-> My NixOS configs above are with flakes and Grub as bootloader!
+Official support for NixOS was launched on **September 7, 2024**.
 
-- GTK Themes and Icons [`LINK`](https://github.com/LinuxBeginnings/GTK-themes-icons)
-- Make sure you have `services.envfs.enable = true` on your configuration.nix else most scripts wont work.
-- If you dont like to add that, change all the scripts in `~/.config/hypr/scripts` shebangs to `#!/usr/bin/env bash` from `#!/bin/bash`
-- I highly recommend to use unstable channel. Stable channel have old packages
-- Polkit setup was abit pain to setup in NixOS. However, a recommended Polkit to install is `polkit_gnome`. Copy.sh will detect if you are running NixOS and will edit `~/.config/hypr/UserConfigs/Startup_Apps.conf` accordingly.
+> [!TIP]
+> Ensure `services.envfs.enable = true` is set in your `configuration.nix` file to ensure all scripts work as expected.
+> If you don't enable `envfs`, you must change all shebangs from `#!/bin/bash` to `#!/usr/bin/env bash`.
 
-<img align="center" width="100%" src="https://raw.githubusercontent.com/LinuxBeginnings/screenshots/main/Hyprland-ScreenShots/NixOS/NixOS-Jul2024.png" />
+If you prefer using unstable channels, refer to the [NixOS-Hyprland](https://github.com/LinuxBeginnings/NixOS-Hyprland) repository for more details.
 
-</details>
+## Gentoo
 
-### 🧞 Will this work on Gentoo?
-- Yes. I am using same configs on my Gentoo (systemd). Install the packages-required stated on this wiki.
-- pamixer from overlays (zugaina), broke the volume increase function. It does not accept limiting volume to 150%. Suggest you install pamixer from [`SOURCE`](https://github.com/cdemoulins/pamixer)
+The configuration has been tested and confirmed to work on **Gentoo (Systemd)**.
+
+> [!CAUTION]
+> If you encounter issues with `pamixer` volume limits, consider installing it from [source](https://github.com/cdemoulins/pamixer) instead of using certain overlays.
 
 <img align="center" width="100%" src="https://raw.githubusercontent.com/LinuxBeginnings/screenshots/main/Hyprland-ScreenShots/Gentoo/Gentoo.png" />
 
-### ⁉️ Hey how about non-systemd distros like Void and Artix?
-- no plans at this moment. But if you install the packages yourself, in theory, KooL's Dots should work
+## Non-Systemd Distros (Void, Artix, etc.)
+
+While there are no plans for official support at this moment, the Dots should work if you manually install the required packages.

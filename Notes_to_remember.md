@@ -1,11 +1,20 @@
-## This is where I put on some important notes to remember
+## Distro-Specific Notes
 
-### 🟩 For OpenSUSE TW
+## OpenSUSE Tumbleweed
 
-- OpenSUSE has the habit of installing EXTRA Unneeded STUFF during upgrade... if you ran an upgrade and if you noticed that there is an update on waybar, Opensuse will also install SWAY, SWAYBG, all apps related to SWAY.
-- To stop that, remove waybar first (sudo zypper rm --clean-deps waybar) and then ran an upgrade. Before restart, reinstall waybar again (sudo zypper in --no-recommends waybar). If you dont add --no-recommends, it will install also sway.
+OpenSUSE may install extra, unneeded packages during upgrades. If you notice Waybar updates, OpenSUSE may also install Sway and Swaybg.
 
-### 🐉 For Nvidia GPU users
+To prevent this:
+1. Remove Waybar first: `sudo zypper rm --clean-deps waybar`
+2. Run an upgrade.
+3. Before restarting, reinstall Waybar with the `--no-recommends` flag:
+   `sudo zypper in --no-recommends waybar`
 
-- After installation, only few ENV have been activated. Edit and play around `~/.config/hypr/UserConfigs/ENVariables.conf` . I suggest to edit ONE by ONE and atleast logout, or better reboot. Sometimes Hyprland may crash or wont let you log in.
-- If you experienced that Hyprland wont start after changes, you can revert with the changes. Be prepared and dont panic. If you are in login manager and wont let you login, CTRL ALT F2 or F3, log in then change the file again. Start hyprland by typing `Hyprland` . Keep doing this until you find the right configuration for your system
+## NVIDIA GPU Users
+
+After installation, only a few environment variables are activated by default.
+
+> [!CAUTION]
+> Edit and play around with `~/.config/hypr/UserConfigs/ENVariables.conf`. I suggest to edit **one by one** and at least logout, or better, reboot. Sometimes Hyprland may crash or won't let you log in.
+
+If Hyprland doesn't start after making changes, don't panic. If you are stuck in the login manager, press `CTRL + ALT + F2` (or F3) to log in to the TTY and revert the changes. Test your changes by typing `Hyprland` to see if it starts.

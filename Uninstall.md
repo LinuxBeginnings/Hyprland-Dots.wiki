@@ -1,14 +1,25 @@
-## Some NOTES on removal of KooL Hyprland Dots
+## Uninstalling Hyprland-Dots
 
-Since March 11, 2025, an uninstall script is introduced. Do NOTE that this is considered "Conservative" approach as not all packages which was set to be installed by the Distro-Hyprland scripts are removed. There maybe some packages which is dependent with your Desktop Environment. 
+The `uninstall.sh` script provides a conservative approach to removing KooL Hyprland Dots and related configuration.
 
-Do note that you can select which packages you wanted to uninstall and configs you wanted to remove
+## How to run the uninstall script
 
-Packages not added in the uninstall script
-- zsh & oh-my-zsh themes
-- sddm and sddm theme
-- nvidia-drivers and changes in grub/systemd boot loader
-- Packman Repository (OpenSuSe-Hyprland)
+To uninstall the Dots and related packages, run the following command from the root of the `Hyprland-Dots` directory:
 
-~/Pictures/wallpapers is not included in the removal process as well
+```bash
+cd ~/Hyprland-Dots
+chmod +x ./uninstall.sh
+./uninstall.sh
+```
 
+Follow the on-screen instructions to select which packages and configurations you want to remove.
+
+> [!CAUTION]
+> The uninstall script is conservative and will NOT remove certain packages, such as:
+> - Zsh and Oh My Zsh themes.
+> - SDDM and its theme.
+> - NVIDIA drivers or changes to GRUB/Systemd boot loader.
+> - Packman Repository (OpenSUSE).
+> - Wallpapers in `~/Pictures/wallpapers`.
+
+For more information, please refer to the README in the [individual distro repositories](https://github.com/LinuxBeginnings).
