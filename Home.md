@@ -7,45 +7,37 @@
 ### 👉 These dotfiles or configurations are being pulled by these Hyprland-Install Scripts
 
 - [Fedora-Linux](https://github.com/LinuxBeginnings/Fedora-Hyprland)
-
 - [Arch-Linux](https://github.com/LinuxBeginnings/Arch-Hyprland)
-
 - [NixOS](https://github.com/LinuxBeginnings/NixOS-Hyprland)
-
 - [OpenSUSE Tumbleweed](https://github.com/LinuxBeginnings/OpenSuse-Hyprland)
-
 - [Debian Trixie & SID Linux](https://github.com/LinuxBeginnings/Debian-Hyprland)
-
 - [Ubuntu Linux](https://github.com/LinuxBeginnings/Ubuntu-Hyprland)
 
 > [!NOTE]
-> Ubuntu - Hyprland Project
-
-- Just a small note regarding Ubuntu Hyprland.
-- Currently the Ubuntu installers are in different branches by Ubuntu release.
-  - I.e. Ubuntu 24.04 is located in branch 24.04
-    - https://github.com/LinuxBeginnings/Ubuntu-Hyprland/tree/24.04
-    - You can clone that branch using: `git clone https://github.com/LinuxBeginnings/Ubuntu-Hyprland -b 24.04`
-- Refer to the individual branch `README.md` for more information
+> Just a small note regarding **Ubuntu** Hyprland.
+>
+> - Currently the Ubuntu installers are in different branches by Ubuntu release.
+> - I.e. Ubuntu 24.04 is located in branch 24.04
+>   - You can clone that branch using: `git clone https://github.com/LinuxBeginnings/Ubuntu-Hyprland -b 24.04`
+> - Refer to the individual branch `README.md` for more information
 
 ---
 
-### 🚩 🏁 Auto Distro-Hyprland install scripts cloning and starting 🇵🇭
+### 🏁 Auto Distro-Hyprland install scripts cloning and starting
 
 - NOTE: you need the package `curl` for this to work
-  - This will not work if you are using the `FISH` shell.
-  - `BASH` or `ZSH`
+  - Just works on `BASH` or `ZSH`
 
 ```bash
 sh <(curl -L https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/main/Distro-Hyprland.sh)
 ```
 
 - you can now use above command to automatically clone the Distro-Hyprland install scripts below
-- it will clone the install scripts and start the `install.sh` 😎
+- it will clone the install scripts and start the `install.sh`
 
 ---
 
-### 🛎 **_ DEBIAN and UBUNTU Hyprland Dots UPDATING NOTES _**
+### 🛎 **DEBIAN and UBUNTU Hyprland Dots UPDATING NOTES**
 
 > [!IMPORTANT]
 > This is very Important for Debian and Ubuntu Dots
@@ -63,11 +55,9 @@ sh <(curl -L https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/mai
   - Going forward only the LTS versions of ubuntu will be tested.
   - The interim releases _may_ work but aren't supported
 
-- To update the Hyprland dotfiles, you now follow the standard upgrade process.
-
 ---
 
-### 👉 Jak has legacy Jakoolit dotfiles videos.
+### 👉 Jak has legacy Jakoolit dotfiles videos
 
 - He isn't updating them but they still have useful information
 - [Jak's YouTube Channel](https://www.youtube.com/@Ja.Koolit)
@@ -80,7 +70,7 @@ sh <(curl -L https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/mai
 - The GitHub Releases themselves have high level changes under "Tags" for each repository
 - They are also posted in the announcements page on the discord server
 
-### 🔥 If you have additional questions can find information:
+### 🔥 If you have additional questions can find information
 
 - In this WIKI including the subpages
 - On the Discord Server - [link](https://discord.gg/RZJgC7KAKm)
