@@ -40,7 +40,7 @@ It will clone the install scripts and start the `install.sh`.
 ### **DEBIAN and UBUNTU Hyprland Dots**
 
 > [!IMPORTANT]  
-> This is very Important for Debian and Ubuntu Dots. See [FAQ Ubuntu Debian](./FAQ_Ubuntu_Debian.md).
+> This is very important for Debian and Ubuntu Dots. See [FAQ Ubuntu Debian](./FAQ_Ubuntu_Debian.md).
 
 ---
 

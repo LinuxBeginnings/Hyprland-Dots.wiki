@@ -10,6 +10,8 @@
 
 - **[FAQ - KooL Hyprland Related](./FAQ_KooL)**
 
+- [FAQ - Ubuntu & Debian Related](./FAQ_Ubuntu_Debian)
+
 - **[FAQ - File-Managers Related](./FAQ_File_Manager)**
 
 - **[FAQ - Login & Login Managers](./FAQ_Login_Managers)**

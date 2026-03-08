@@ -1,3 +1,14 @@
+## Installation
+
+See Readme on each Hyprland Scripts
+
+- [Fedora-Linux](https://github.com/LinuxBeginnings/Fedora-Hyprland)
+- [Arch-Linux](https://github.com/LinuxBeginnings/Arch-Hyprland)
+- [NixOS](https://github.com/LinuxBeginnings/NixOS-Hyprland)
+- [OpenSUSE Tumbleweed](https://github.com/LinuxBeginnings/OpenSuse-Hyprland)
+- [Debian Linux](https://github.com/LinuxBeginnings/Debian-Hyprland)
+- [Ubuntu Linux](https://github.com/LinuxBeginnings/Ubuntu-Hyprland)
+
 ## List of packages for this dots
 
 - **Window Manager** --- hyprland (duh)
@@ -37,15 +48,4 @@
 - **misc** --- pokemon-colorscripts
 - **Login Manager** --- sddm
 
-#### <u>These are just small list. You can edit/view on the distro-hyprland install scripts below</u>
-
-## Installation
-
-See Readme on each Hyprland Scripts
-
-- [Fedora-Linux](https://github.com/LinuxBeginnings/Fedora-Hyprland)
-- [Arch-Linux](https://github.com/LinuxBeginnings/Arch-Hyprland)
-- [NixOS](https://github.com/LinuxBeginnings/NixOS-Hyprland)
-- [OpenSUSE Tumbleweed](https://github.com/LinuxBeginnings/OpenSuse-Hyprland)
-- [Debian Linux](https://github.com/LinuxBeginnings/Debian-Hyprland)
-- [Ubuntu Linux](https://github.com/LinuxBeginnings/Ubuntu-Hyprland)
+#### <u>These are just small list. You can edit/view on the distro-hyprland install scripts</u>
