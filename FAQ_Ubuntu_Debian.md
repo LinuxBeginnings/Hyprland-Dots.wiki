@@ -6,6 +6,9 @@ Previously, Debian and Ubuntu had an older version of Hyprland. That is no longe
 - A recent update to Debian-Hyprland and Ubuntu-Hyprland 24.04 LTS and 25.10 allows them to run the current Hyprland version.
   - As of this writing, that is v0.53.3.
 
+> [!NOTE]
+> For existing Ubuntu or Debian users: you must re-download and re-run the `<distro>-Hyprland` scripts to get the updated version of Hyprland and support for the current dotfiles.
+>
 ## Debian
 
 - Debian 13 (Trixie), Testing (Forky), and Unstable (SID) are fully supported.
@@ -26,6 +29,3 @@ Previously, Debian and Ubuntu had an older version of Hyprland. That is no longe
 > Ubuntu installs depend on a third-party PPA for the current version of Hyprland.
 > If this PPA is no longer available, Ubuntu support will be dropped unless a replacement can be found.
 > Ubuntu 26.04 currently has Hyprland v0.52.2 in its official repository — this may be updated going forward.
-
-> [!NOTE]
-> For existing Ubuntu or Debian users: you must re-download and re-run the `<distro>-Hyprland` scripts to get the updated version of Hyprland and support for the current dotfiles.
