@@ -2,7 +2,7 @@
 
 ## Hyprland and Plasma QT apps theming
 
-If you have installed Hyprland alongside KDE/Plasma, refer to the [Customizing QT Apps Theming](Customizing_QT_APPS_theming) page.
+If you have installed Hyprland alongside KDE/Plasma, refer to the [Customizing QT Apps Theming](./Customizing_QT_APPS_theming) page.
 
 ## Adjusting font sizes and scaling
 
