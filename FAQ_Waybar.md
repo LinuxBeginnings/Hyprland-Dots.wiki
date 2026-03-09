@@ -16,6 +16,7 @@ By default, the font size is set to `97%`. You can change this value (using `%` 
 ## 12h vs 24h clock format
 
 Edit `~/.config/waybar/modules` and locate the `clock` entry.  
+
 - **12h format:** Use `%I:%M%P`
 - **24h format:** Use `%H:%M:%S`
 
@@ -48,12 +49,14 @@ Various workspace styles are available (Circle, Roman, Kanji, etc.). Assign your
 ## Weather app for Waybar and Hyprlock
 
 `Weather.py` is the default weather script. To switch between `Weather.sh` and `Weather.py`:
+
 1. Edit `~/.config/waybar/ModulesCustom` at the `custom/weather` entry.
 2. Toggle the `exec` lines for `.sh` or `.py`.
 3. If using `Weather.sh`, uncomment the `exec-if: ping wttr.in` line.
 4. Refresh with `SUPER + ALT + R`.
 
 To configure your location:
+
 - **Weather.sh:** Edit `~/.config/hypr/UserScripts/Weather.sh` and add your city. Delete `~/.cache/rbn` and refresh Waybar.
 - **Weather.py:** It automatically detects your location. You can tweak it by editing `~/.config/hypr/UserScripts/Weather.py`.
 
@@ -71,17 +74,9 @@ If the Cava module is broken, your system locale may not be set properly.
 Ensure `/etc/locale.conf` contains: `LANG=en_US.UTF-8` (or your preferred locale).  
 Alternatively, run: `sudo localectl set-locale LANG=en_US.UTF-8`.
 
-<p align="center">
-    <img align="center" width="49%" src="https://raw.githubusercontent.com/LinuxBeginnings/screenshots/main/Errors/waybar-caba.png" />
-</p>
-
 ## Waybar idle-inhibitor
 
 Refer to the [Waybar Wiki](https://github.com/Alexays/Waybar/wiki/Module:-Idle-Inhibitor) for more information.
-
-<p align="center">
-    <img align="center" width="49%" src="https://raw.githubusercontent.com/LinuxBeginnings/screenshots/main/FAQ/idle-inhibit.png" />
-</p>
 
 ## Waybar CPU temperature source
 
@@ -89,11 +84,15 @@ To switch between Celsius and Fahrenheit, edit `~/.config/waybar/modules` and up
 
 If the temperature is incorrect, update the `hwmon-path` or `thermal_zone` in the same file.  
 To list all available thermal zones, run:
+
 ```bash
 for i in /sys/class/thermal/thermal_zone*; do echo "$i: $(<$i/type)"; done
 ```
+
 To find a specific temperature source (e.g., `K10temp` for AMD or `coretemp` for Intel):
+
 ```bash
 for i in /sys/class/hwmon/hwmon*/temp*_input; do echo "$(<$(dirname $i)/name): $(cat ${i%_*}_label 2>/dev/null || echo $(basename ${i%_*})) $(readlink -f $i)"; done
 ```
+
 Then update the `hwmon-path` variable with the result.
