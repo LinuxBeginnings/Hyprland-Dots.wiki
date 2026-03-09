@@ -1,5 +1,6 @@
 <!--toc:start-->
-- [Setup & Configuration](#setup--configuration)
+- [Welcome to my KooL's Dots FAQ, Tips and Tricks](#welcome-to-my-kools-dots-faq-tips-and-tricks)
+- [Setup & Configuration](#setup-configuration)
   - [Settings go in modular Hyprland config files](#settings-go-in-modular-hyprland-config-files)
   - [VM support is hit-or-miss; QEMU/Libvirt works best](#vm-support-is-hit-or-miss-qemulibvirt-works-best)
     - [Keyboard passthrough for VM](#keyboard-passthrough-for-vm)
@@ -7,18 +8,14 @@
   - [Quick Editor uses your default EDITOR and can be changed](#quick-editor-uses-your-default-editor-and-can-be-changed)
   - [Keybind conflicts](#keybind-conflicts)
   - [Additional keyboard layouts can be added in User Settings](#additional-keyboard-layouts-can-be-added-in-user-settings)
-- [Display & Hardware](#display--hardware)
-  - [Font size and scaling](#font-size-and-scaling)
-  - [Cursor theme](#cursor-theme)
-  - [Closed-lid laptops may wake display after settings or wallpaper changes](#closed-lid-laptops-may-wake-display-after-settings-or-wallpaper-changes)
-  - [Laptop brightness control may need driver-specific tweaks](#laptop-brightness-control-may-need-driver-specific-tweaks)
 - [Customization](#customization)
+  - [Cursor theme](#cursor-theme)
   - [Rainbow borders are optional and easy to disable](#rainbow-borders-are-optional-and-easy-to-disable)
   - [Hyprland animations are menu-driven and customizable](#hyprland-animations-are-menu-driven-and-customizable)
   - [Pokemon colorscripts](#pokemon-colorscripts)
   - [Clipboard manager](#clipboard-manager)
   - [Rofi Beats and Emoticons](#rofi-beats-and-emoticons)
-- [Performance & Compatibility](#performance--compatibility)
+- [Performance & Compatibility](#performance-compatibility)
   - [CPU/GPU usage can be reduced for better battery life](#cpugpu-usage-can-be-reduced-for-better-battery-life)
   - [Cava issues are usually mic mute or package related](#cava-issues-are-usually-mic-mute-or-package-related)
   - [KWallet issues can appear when installed alongside Plasma](#kwallet-issues-can-appear-when-installed-alongside-plasma)
@@ -85,18 +82,7 @@ Of course you also need to make sure additional locale is enabled, etc.
 
 ---
 
-## Display & Hardware
-
-### Font size and scaling
-
-- `nwg-look` is a very good app. Use it to adjust your own preference.
-- for qt-apps, use `qt5ct` and/or `qt6ct` and `Kvantum`
-- HiDPI users, I suggest you do the following to have a better appearance.
-- > adjust scaling according to your taste by editing `~/.config/hypr/monitors.conf` or use `nwg-displays`
-- > adjust font size using nwg-look (GTK Settings)
-- > You can tweak the fonts scaling in Font tab in nwg-look
-- > Lastly, if desired, adjust waybar fonts sizes in `~/.config/waybar/styles/` . NOT the styles.css since that is only a symlink to the styles in waybar styles directory
-- to adjust Kitty fonts, edit `~/.config/kitty/kitty.conf`.
+## Customization
 
 ### Cursor theme
 
@@ -110,20 +96,6 @@ env = HYPRCURSOR_SIZE,24
 ```
 
 see [`HyprCursor - Hyprland wiki`](https://wiki.hyprland.org/Hypr-Ecosystem/hyprcursor/)
-
-### Closed-lid laptops may wake display after settings or wallpaper changes
-
-See notes on Laptops.conf and LaptopDisplay.conf in `~/.config/hypr/UserConfigs/`  
-One solution if you have an external monitor, mirror your laptop display to the external monitor :)  
-
-### Laptop brightness control may need driver-specific tweaks
-
-This might work for you especially if you have nvidia [`LINK`](https://github.com/jakoolit/Arch-Hyprland/issues/82#issuecomment-2129291707)  
-or this might help ['Arch Wiki Backlight'](https://wiki.archlinux.org/title/Backlight)
-
----
-
-## Customization
 
 ### Rainbow borders are optional and easy to disable
 
