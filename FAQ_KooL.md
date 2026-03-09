@@ -125,7 +125,7 @@ For additional Cava fixes, see [Known Issues](./Known_Issues).
 
 ## Laptop brightness control may need driver-specific tweaks
 
-This might work for you especially if you have nvidia [`LINK`](https://github.com/LinuxBeginnings/Arch-Hyprland/issues/81#issuecomment-2129291707)  
+This might work for you especially if you have nvidia [`LINK`](https://github.com/jakoolit/Arch-Hyprland/issues/82#issuecomment-2129291707)  
 or this might help ['Arch Wiki Backlight'](https://wiki.archlinux.org/title/Backlight)
 
 ## KWallet issues can appear when installed alongside Plasma
