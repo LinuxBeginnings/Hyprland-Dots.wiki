@@ -37,7 +37,7 @@ To add multiple layouts (e.g., `kb_layout = us,es,ru`), edit the file and refres
 - **Option 1:** Edit `~/.config/waybar/modules` and comment out the module with `//` or delete it.
 - **Option 2:** Only modules defined in your current Waybar config are loaded. Edit the config and style files in `~/.config/waybar/configs` and `~/.config/waybar/styles`.
 
-For more details, see the [Customizing Waybar](Customizing_waybar) page.
+For more details, see the [Customizing Waybar](./Customizing_waybar) page.
 
 > [!NOTE]
 > Do NOT edit `~/.config/waybar/config` and `~/.config/waybar/style.css` directly. They are symlinks to files in the `configs/` and `styles/` directories.
