@@ -1,3 +1,10 @@
+## Recommended upgrade method for Hyprland-Dots
+
+- Go to the `Hyprland-Dots` directory. Which could be in your home directory or below the Hyprland installation dir.
+- Run `git stash && git pull` This will download the current Hyprland Dotfiles
+- Make sure the `copy.sh` script is executable. `chmod +x ./copy.sh`
+- Run `./copy.sh` Follow the instructions to update to the latest version of the dotfiles.
+
 ## Auto Distro-Hyprland install scripts cloning and starting
 
 > [!CAUTION]
@@ -41,13 +48,6 @@ If you select N to KooL Hyprland Dots part, your Dots will not be updated.
 - For existing users of Ubuntu, or Debian, you *must re-download* and *re-run* the `<distro>-Hyprland` scripts. In order to get the updated version of Hyprland and support for the current dotfiles.
 
 ## Automatic copy of dotfiles / configurations
-
-### Recommended upgrade method for Hyprland-Dots
-
-- Go to the `Hyprland-Dots` directory. Which could be in your home directory or below the Hyprland installation dir.
-- Run `git stash && git pull` This will download the current Hyprland Dotfiles
-- Make sure the `copy.sh` script is executable. `chmod +x ./copy.sh`
-- Run `./copy.sh` Follow the instructions to update to the latest version of the dotfiles.
 
 ### Cloning the dotfiles and using `copy.sh` to install the Hyprland config
 
