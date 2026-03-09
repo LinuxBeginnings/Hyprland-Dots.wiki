@@ -62,5 +62,5 @@ They are also posted in the announcements page on the discord server
 
 - In this WIKI including the subpages
 - On the Discord Server - [link](https://discord.gg/RZJgC7KAKm)
-- If you find a bug, you can also create an issue on the [Github repository](https://github.com/LinuxBeginnings/)
+- If you find a bug, you can also create an issue on the [Github repository](https://github.com/LinuxBeginnings/Hyprland-Dots)
 - There are also discussion groups for the individual repositories.
