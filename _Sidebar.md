@@ -41,7 +41,7 @@
 - **[Gallery](./Gallery)**
 - **[Youtube Videos](./Youtube_Videos)**
 
-## HOW TO's (Costomization on KooL's Dots)
+## HOW TO's (Customization on KooL's Dots)
 
 - **[Waybar Customizing](./Customizing_waybar)**
 - **[QT APPS Theming](./Customizing_QT_APPS_theming)**
