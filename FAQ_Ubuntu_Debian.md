@@ -4,7 +4,7 @@ Previously, Debian and Ubuntu had an older version of Hyprland. That is no longe
 
 - [`Hyprland-Dots`](https://github.com/LinuxBeginnings/Hyprland-Dots) are now compatible on Debian and Ubuntu.
 - A recent update to Debian-Hyprland and Ubuntu-Hyprland 24.04 LTS and 25.10 allows them to run the current Hyprland version.
-  - As of this writing, that is v0.53.3.
+  - As of this writing, that is v0.54.2
 
 > [!NOTE]
 > For existing Ubuntu or Debian users: you must re-download and re-run the `<distro>-Hyprland` scripts to get the updated version of Hyprland and support for the current dotfiles.
