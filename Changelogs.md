@@ -1,6 +1,6 @@
 #  Linux Beginning  Hyprland Dotfiles CHANGES 
 
-### 📅 **Updated: Jun 4th, 2026**
+### 📅 **Updated: Jun 7th, 2026**
 
 
 ## v2.3.24
