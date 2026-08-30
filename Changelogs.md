@@ -4,6 +4,16 @@
 
 # Changelog — KoolDots
 
+## 📅 **Updated: Aug 30th, 2026**
+
+## v2.3.26.1
+
+## Fixed:
+
+- Waybar config getting changed on each boot
+- Gestures in LUA configs
+- Fixed Quick settings not opening system keybinds file
+
 ## v2.3.26
 
 ## Added:
@@ -2420,4 +2430,3 @@ If you have any questions, feel free to contact via
   - Updated `Picture-in-Picture` rule
     - Works properly with `Brave` and other chromium browsers
       - Thanks to `Goodborn` for the fix
-
