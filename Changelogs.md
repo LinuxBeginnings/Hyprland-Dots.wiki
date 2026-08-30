@@ -10,6 +10,7 @@
 
 ## Fixed:
 
+- `startup.lua` wasn't calling `LuaAutoReload.sh`
 - Fixed user defaults
   - Setting `nautilus` as file manager still called Thunar
 - Couldn't exit specialworkspace
