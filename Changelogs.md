@@ -10,6 +10,7 @@
 
 ## Fixed:
 
+- Improved handling of user started apps
 - `startup.lua` wasn't calling `LuaAutoReload.sh`
 - Fixed user defaults
   - Setting `nautilus` as file manager still called Thunar
@@ -17,6 +18,10 @@
 - Waybar config getting changed on each boot
 - Gestures in LUA workflow
 - Fixed Quick settings not opening system keybinds file
+
+## Updated:
+
+- Re-added laptop keybinds for brightness
 
 ## v2.3.26
 
