@@ -10,6 +10,8 @@
 
 ## Fixed:
 
+- Fixed user defaults
+  - Setting `nautilus` as file manager still called Thunar
 - Couldn't exit specialworkspace
 - Waybar config getting changed on each boot
 - Gestures in LUA workflow
