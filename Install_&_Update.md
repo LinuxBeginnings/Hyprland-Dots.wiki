@@ -18,7 +18,7 @@ sh <(curl -L https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/mai
 ```
 
 You can now use the above command to automatically clone the Distro-Hyprland install scripts below,  
-It will clone the install scripts and start the `install.sh`  
+It will clone the install scripts and start the `install.sh`
 
 > [!TIP]
 > 🌐 KooL's Community Hyprland-Dots pull these Hyprland-Install Scripts below
@@ -28,7 +28,7 @@ It will clone the install scripts and start the `install.sh`
 - [OpenSUSE Tumbleweed](https://github.com/LinuxBeginnings/OpenSuse-Hyprland)
 - [NixOS](https://github.com/LinuxBeginnings/NixOS-Hyprland) \* See note below for updating.
 - [Debian Trixie, Testing, and SID Linux](https://github.com/LinuxBeginnings/Debian-Hyprland) \* See [Debian notes](./FAQ_Ubuntu_Debian)
-- [Ubuntu Linux](https://github.com/LinuxBeginnings/Ubuntu-Hyprland)  \* See [Ubuntu notes](./FAQ_Ubuntu_Debian)
+- [Ubuntu Linux](https://github.com/LinuxBeginnings/Ubuntu-Hyprland) \* See [Ubuntu notes](./FAQ_Ubuntu_Debian)
 
 ### Updating your KooL Dots using the Distro-Hyprland scripts above
 
@@ -45,13 +45,13 @@ If you select N to KooL Hyprland Dots part, your Dots will not be updated.
   - They can be used in combination. `copy.sh --tty --express-upgrade`
   - `copy.sh --help` for list of options
 
-- For existing users of Ubuntu, or Debian, you *must re-download* and *re-run* the `<distro>-Hyprland` scripts. In order to get the updated version of Hyprland and support for the current dotfiles.
+- For existing users of Ubuntu, or Debian, you _must re-download_ and _re-run_ the `<distro>-Hyprland` scripts. In order to get the updated version of Hyprland and support for the current dotfiles.
 
 ## Automatic copy of dotfiles / configurations
 
 ### Cloning the dotfiles and using `copy.sh` to install the Hyprland config
 
-This can be used on distros that already have Hyprland installed but may not have a Hyprland Package Installer. I.e. Gentoo  
+This can be used on distros that already have Hyprland installed but may not have a Hyprland Package Installer. I.e. Gentoo
 
 1. Clone the Hyprland dotfiles repo by using git.
 2. Change directory `cd ~/Hyprland-Dots`
@@ -74,10 +74,10 @@ Look [HERE](https://github.com/LinuxBeginnings/Hyprland-Dots/wiki/Nix_OS)
 ## Updating dots
 
 > [!NOTE]
-> Be sure to check the created backup directories in ~/.config and delete as required. Hyprland-Dots v2.2 creates a backup whenever you run either copy.sh or the distro-Hyprland install scripts. This is especially if you choose not to delete the backups when you are offered during running copy.sh  
+> Be sure to check the created backup directories in ~/.config and delete as required. Hyprland-Dots v2.2 creates a backup whenever you run either copy.sh or the distro-Hyprland install scripts. This is especially if you choose not to delete the backups when you are offered during running copy.sh
 
 At the moment, to update dots is to run the automatic copy of dots (see above)  
-After copy, log-out/log-in and then restore some settings from the created -backup directories in `~/.config/`.  
+After copy, log-out/log-in and then restore some settings from the created -backup directories in `~/.config/`.
 
 ### WARNING! on restoring the files in UserConfigs
 
@@ -85,16 +85,8 @@ If you have your own config in the `UserConfigs` directory, those files **won't 
 
 ### Development Branch
 
-If you want to see the what is upcoming or participate in enhancing the dots  
-
-```bash
-git clone --depth=1 -b development https://github.com/LinuxBeginnings/Hyprland-Dots.git ~/Hyprland-Dots-development
-cd Hyprland-Dots-development
-chmod +x copy.sh
-./copy.sh
-```
-
-The development branch is used for PRs, new features, etc, to test before pushing to main branch.  
+The development branch is used for PRs, new features, etc, to test before pushing to main branch.
 
 > [!NOTE]
-> The development branch changes quite often. It is NOT recommended for daily use.
+> The development branch changes quite often. It is NOT recommended most users.
+
