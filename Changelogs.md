@@ -10,6 +10,8 @@
 
 ## Fixed:
 
+- Some users reported only light mode
+  - Fixed `LightDark.sh` script
 - Improved handling of user started apps
 - `startup.lua` wasn't calling `LuaAutoReload.sh`
 - Fixed user defaults
