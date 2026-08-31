@@ -10,6 +10,9 @@
 
 ## Fixed:
 
+- Race condition in `awww-daemon` caused it to crash
+  - Changed `break 2` to just `break`
+  - Fix is applied with `copy.sh` on updates
 - Some users reported only light mode
   - Fixed `LightDark.sh` script
 - Improved handling of user started apps
