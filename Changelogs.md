@@ -10,8 +10,8 @@
 
 ## Fixed:
 
-Eliminated possible race condition in `awww-daemon`
-
+- On upgrade waybar config/style got reset (fix 2)
+  -Eliminated possible race condition in `awww-daemon`
 - Thanks to: @hyperion-ak for the fixes
 - Removed dead code from `initial-boot.sh`
   - Thanks to @silesai
@@ -42,6 +42,8 @@ Eliminated possible race condition in `awww-daemon`
 ## Updated:
 
 - Re-added laptop keybinds for brightness
+
+---
 
 ## v2.3.26
 
