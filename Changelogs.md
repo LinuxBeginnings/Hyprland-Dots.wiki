@@ -10,6 +10,9 @@
 
 ## Fixed:
 
+- LCD keyboard brightness controls
+- Gestures fix 2
+  - `copy.sh` was overwritting gesture changes
 - Race condition in `awww-daemon` caused it to crash
   - Changed `break 2` to just `break`
   - Fix is applied with `copy.sh` on updates
@@ -26,6 +29,8 @@
 
 ## Added:
 
+- Added keybinds to increase/decrease brightness
+  - `CTRL+ALT+`` the `-/+` keys
 - `.luarc.json` file to the LUA subdirs
   - Some editors will report `undefined global hl`
 
