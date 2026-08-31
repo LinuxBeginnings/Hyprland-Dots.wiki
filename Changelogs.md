@@ -10,6 +10,11 @@
 
 ## Fixed:
 
+Eliminated possible race condition in `awww-daemon`
+
+- Thanks to: @hyperion-ak for the fixes
+- Removed dead code from `initial-boot.sh`
+  - Thanks to @silesai
 - LCD keyboard brightness controls
 - Gestures fix 2
   - `copy.sh` was overwritting gesture changes
