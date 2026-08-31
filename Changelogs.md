@@ -21,6 +21,11 @@
 - Gestures in LUA workflow
 - Fixed Quick settings not opening system keybinds file
 
+## Added:
+
+- `.luarc.json` file to the LUA subdirs
+  - Some editors will report `undefined global hl`
+
 ## Updated:
 
 - Re-added laptop keybinds for brightness
