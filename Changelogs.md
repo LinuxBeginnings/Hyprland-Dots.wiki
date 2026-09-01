@@ -1,10 +1,8 @@
 # Linux Beginning Hyprland Dotfiles CHANGES
 
-### 📅 **Updated: Jul 28th, 2026**
+## 📅 **Updated: Aug 30th, 2026**
 
 # Changelog — KoolDots
-
-## 📅 **Updated: Aug 30th, 2026**
 
 ## v2.3.26.1
 
