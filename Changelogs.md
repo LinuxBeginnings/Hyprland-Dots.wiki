@@ -20,6 +20,13 @@
   - Defaulted to `us`
   - Added: support for KB variant and model
 
+## Added:
+
+- More examples in `.config/hypr/UserConfigs/user_keybinds.lua`
+  - Showing how to add or rebind keybinds
+
+---
+
 ## v2.3.26.1
 
 ## Fixed:
