@@ -8,6 +8,7 @@
 
 ## Fixed:
 
+- `copy.sh` script was overwritting,(restoring), `UserConfigs/monitors.lua`
 - On upgrade waybar config/style got reset (fix 2)
   -Eliminated possible race condition in `awww-daemon`
 - Thanks to: @hyperion-ak for the fixes
