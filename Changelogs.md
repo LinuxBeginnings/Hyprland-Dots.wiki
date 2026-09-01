@@ -8,6 +8,13 @@
 
 ## Fixed:
 
+- Thanks to @goldyfruit
+  - He found four issues and filed them, including how to fix
+    - `LuaAutoReload` did not stop when it receives SIGTERM on the polling path.
+    - `MonitorProfile` overwrote `monitors.lua`
+    - Changes to workspace layouts wasn't persistent
+    - Animation selected not loading in LUA config
+    - Also some animation files had invalid settings
 - Keyboard settings weren't saved
   - Defaulted to `us`
   - Added: support for KB variant and model
