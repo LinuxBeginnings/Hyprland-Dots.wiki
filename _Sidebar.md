@@ -45,6 +45,10 @@
 
 - **[Waybar Customizing](./Customizing_waybar)**
 - **[QT APPS Theming](./Customizing_QT_APPS_theming)**
+- **[Add Apps to user_startup.lua](./HOWTO-Add-Apps-To-user_startup.lua)**
+- **[Upgrade Dotfiles](./HOWTO-Upgrade-Dotfiles)**
+- **[Upgrade Dotfiles (Spanish)](./HOWTO-Upgrade-Dotfiles.es)**
+- **[User Window Rules (user_window_rules.lua)](./HOWTO-user_window_rules.lua)**
 
 ## DOTS Removal
 
