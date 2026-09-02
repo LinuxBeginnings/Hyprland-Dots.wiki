@@ -7,13 +7,11 @@ This guide explains how to customize Waybar, focusing on creating your own theme
 Waybar configuration files are located in `~/.config/waybar`.
 
 The directory contains:
+
 - `configs/`: Predefined layout configurations.
 - `styles/`: Predefined CSS styles.
 - `modules/`: Shared widget definitions (e.g., clock, workspaces).
 - `config` and `style.css`: Symbolic links to the currently active config and style.
-
-> [!CAUTION]
-> Do NOT edit the symbolic links directly. Edit the files in the `configs/` and `styles/` directories instead.
 
 ## 1. Creating a custom config
 
@@ -59,6 +57,7 @@ Navigate to the `styles/` directory and duplicate a style you like. To increase 
 ## 5. Applying your changes
 
 Once you have saved your files, apply them using the following keybindings:
+
 - `SUPER + ALT + B`: Select your custom **config**.
 - `SUPER + CTRL + B`: Select your custom **style**.
 
