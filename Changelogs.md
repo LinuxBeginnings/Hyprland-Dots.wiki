@@ -30,6 +30,13 @@
   - Defaulted to `us`
   - Added: support for KB variant and model
 
+## Updated:
+
+- Improved weather units control.
+  - Now has system wide variable
+  - The Toggle Waybar Units now reads current value
+  - Change value restarts systemd environment variable
+
 ## Added:
 
 - More examples in `.config/hypr/UserConfigs/user_keybinds.lua`
