@@ -25,7 +25,6 @@ It will clone the install scripts and start the `install.sh`
 
 - [Fedora-Linux](https://github.com/LinuxBeginnings/Fedora-Hyprland)
 - [Arch-Linux](https://github.com/LinuxBeginnings/Arch-Hyprland)
-- [OpenSUSE Tumbleweed](https://github.com/LinuxBeginnings/OpenSuse-Hyprland)
 - [NixOS](https://github.com/LinuxBeginnings/NixOS-Hyprland) \* See note below for updating.
 - [Debian Trixie, Testing, and SID Linux](https://github.com/LinuxBeginnings/Debian-Hyprland) \* See [Debian notes](./FAQ_Ubuntu_Debian)
 - [Ubuntu Linux](https://github.com/LinuxBeginnings/Ubuntu-Hyprland) \* See [Ubuntu notes](./FAQ_Ubuntu_Debian)
@@ -89,4 +88,3 @@ The development branch is used for PRs, new features, etc, to test before pushin
 
 > [!NOTE]
 > The development branch changes quite often. It is NOT recommended most users.
-
