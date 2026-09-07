@@ -44,6 +44,17 @@ It will clone the install scripts and start the `install.sh`.
 
 ---
 
+### 📖 HOW TO Guides & Customization
+
+- **[Add Apps to user_startup.lua](./HOWTO-Add-Apps-To-user_startup.lua)** ([En Español](./HOWTO-Add-Apps-To-user_startup.lua.es))
+- **[Change Keybindings](./HOWTO-Change-Keybindgs)** ([En Español](./HOWTO-Change-Keybindgs.es))
+- **[Configure Window Rules](./HOWTO-user_window_rules.lua)** ([En Español](./HOWTO-user_window_rules.lua.es))
+- **[Upgrade Dotfiles](./HOWTO-Upgrade-Dotfiles)** ([En Español](./HOWTO-Upgrade-Dotfiles.es))
+- **[Waybar Customizing](./Customizing_waybar)**
+- **[QT APPS Theming](./Customizing_QT_APPS_theming)**
+
+---
+
 ### Youtube Videos
 
 [LinuxBeginnings YouTube Channel](https://www.youtube.com/@LinuxBeginnings)
