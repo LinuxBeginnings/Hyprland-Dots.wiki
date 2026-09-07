@@ -4,7 +4,7 @@
 
 ---
 
-### 👉 These dotfiles or configurations are being pulled by these Hyprland-Install Scripts
+### 👉 These `dotfiles` or configurations are installed by these `Distro-Install` Scripts
 
 - [Fedora-Linux](https://github.com/LinuxBeginnings/Fedora-Hyprland)
 - [Arch-Linux](https://github.com/LinuxBeginnings/Arch-Hyprland)
