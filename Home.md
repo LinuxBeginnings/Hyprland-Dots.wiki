@@ -1,5 +1,5 @@
  <h3 align="center">
-    $${\color{red}Welcome \space \color{lightblue}to \space \color{orange}Jak's\space Community\space Hyprland-Dots\space wiki!}$$
+    $${\color{red}Welcome \space \color{lightblue}to \space \color{orange}KoolDots\space Community\space Hyprland-Dots\space wiki!}$$
  </h3>
 
 ---
@@ -33,7 +33,7 @@ sh <(curl -L https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/mai
 ```
 
 You can now use above command to automatically clone the Distro-Hyprland install scripts below.  
-It will clone the install scripts and start the `install.sh`.  
+It will clone the install scripts and start the `install.sh`.
 
 ---
 
@@ -67,7 +67,7 @@ He isn't updating them but they still have useful information
 
 Are posted in the `CHANGELOG.md` file in each repository  
 The GitHub Releases themselves have high level changes under "Tags" for each repository  
-They are also posted in the announcements page on the discord server  
+They are also posted in the announcements page on the discord server
 
 ### 🔥 If you have additional questions can find information
 
