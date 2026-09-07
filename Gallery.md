@@ -2,6 +2,8 @@
 
 # The Gallery
 
+> **Languages:** [English](./Gallery) | [Español](./Gallery.es)
+
 ### Waybar Styles
 
 <details>

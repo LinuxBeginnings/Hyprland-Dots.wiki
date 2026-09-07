@@ -1,5 +1,7 @@
 ## Rofi Launcher
 
+> **Languages:** [English](./FAQ_Rofi) | [Español](./FAQ_Rofi.es)
+
 ## Default Rofi theme is messed up by Rofi Theme Selector
 
 Edit `~/.config/rofi/config.rasi` and delete the last line.  

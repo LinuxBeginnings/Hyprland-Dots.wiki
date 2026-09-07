@@ -1,5 +1,7 @@
 ## Other Distros
 
+> **Languages:** [English](./Other_Distros) | [Español](./Other_Distros.es)
+
 ## Official Support
 
 Currently, there is official support for the following distributions:

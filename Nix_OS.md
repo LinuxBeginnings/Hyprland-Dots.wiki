@@ -1,5 +1,7 @@
 # WIP
 
+> **Languages:** [English](./Nix_OS) | [Español](./Nix_OS.es)
+
 To update your dots, you simply just add necessary packages in your `packages-fonts.nix` and then ran the `copy.sh` as per above.
 
 # 🗒️ Manual copy (not recommended for newbies) as I may have missed something

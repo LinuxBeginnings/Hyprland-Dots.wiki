@@ -1,5 +1,7 @@
 # Cómo configurar reglas de ventana en KoolDots (`user_window_rules.lua`)
 
+> **Idiomas:** [English](./HOWTO-user_window_rules.lua) | [Español](./HOWTO-user_window_rules.lua.es)
+
 En **KoolDots (2026)** con el flujo de configuración en Lua, todas las reglas de ventana personales (comportamiento flotante, tamaños personalizados, posiciones, opacidades, etiquetas y asignaciones a espacios de trabajo) se administran en:
 
 ```

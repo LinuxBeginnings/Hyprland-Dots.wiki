@@ -1,5 +1,7 @@
 # Debian and Ubuntu Hyprland Dots Notes
 
+> **Languages:** [English](./FAQ_Ubuntu_Debian) | [Español](./FAQ_Ubuntu_Debian.es)
+
 Previously, Debian and Ubuntu had an older version of Hyprland. That is no longer true.
 
 - [`Hyprland-Dots`](https://github.com/LinuxBeginnings/Hyprland-Dots) are now compatible on Debian and Ubuntu.

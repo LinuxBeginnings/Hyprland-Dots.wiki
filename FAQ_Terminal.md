@@ -1,5 +1,7 @@
 ## Terminal (Kitty) and Oh My Zsh
 
+> **Languages:** [English](./FAQ_Terminal) | [Español](./FAQ_Terminal.es)
+
 ## Oh My Zsh theme
 
 To change the theme, select a theme from the [Oh My Zsh wiki](https://github.com/ohmyzsh/ohmyzsh/wiki/themes).  

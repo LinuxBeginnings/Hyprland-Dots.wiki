@@ -1,5 +1,7 @@
 # How to upgrade the KoolDots Installers and Dotfiles
 
+> **Languages:** [English](./HOWTO-Upgrade-Dotfiles) | [Español](./HOWTO-Upgrade-Dotfiles.es)
+
 - On updates to dotfiles, update the installer first
   - This ensures that any new or updated dependencies get installed
     - Remove any old versions of your distro installer

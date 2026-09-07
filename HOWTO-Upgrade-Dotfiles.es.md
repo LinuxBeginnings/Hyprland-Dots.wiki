@@ -1,5 +1,7 @@
 # Cómo actualizar los instaladores y dotfiles de KoolDots
 
+> **Idiomas:** [English](./HOWTO-Upgrade-Dotfiles) | [Español](./HOWTO-Upgrade-Dotfiles.es)
+
 - Al actualizar los dotfiles, actualice primero el instalador
   - Esto garantiza que se instalen las dependencias nuevas o actualizadas
     - Elimine las versiones antiguas del instalador de su distribución

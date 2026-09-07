@@ -18,6 +18,8 @@
 
 ## Monitors and Display Configuration
 
+> **Languages:** [English](./FAQ_Monitors) | [Español](./FAQ_Monitors.es)
+
 > [!NOTE]
 > This page covers common monitor configuration questions for KooL's Hyprland Dots.  
 > For the full official reference, see the [Hyprland Wiki — Monitors](https://wiki.hypr.land/Configuring/Monitors/).

@@ -23,6 +23,8 @@
 
 ## Welcome to my KooL's Dots FAQ, Tips and Tricks
 
+> **Languages:** [English](./FAQ_KooL) | [Español](./FAQ_KooL.es)
+
 > [!TIP]
 > Before changing any files or configuration, it is advisable to create a back-up. So you can easily revert back to original settings if things goes sideways.
 

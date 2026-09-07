@@ -1,5 +1,7 @@
 # How to Configure Window Rules in KoolDots (`user_window_rules.lua`)
 
+> **Languages:** [English](./HOWTO-user_window_rules.lua) | [Español](./HOWTO-user_window_rules.lua.es)
+
 In **KoolDots (2026)** with the Lua configuration workflow, all personal window rules (floating behaviors, custom sizes, positions, opacities, tags, and workspace assignments) are managed in:
 
 ```

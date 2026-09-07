@@ -18,6 +18,8 @@
 
 ## Notes for NVIDIA GPU Users
 
+> **Languages:** [English](./FAQ_NVIDIA) | [Español](./FAQ_NVIDIA.es)
+
 > [!NOTE]
 > There is no *official* Hyprland support for Nvidia hardware. These are community-gathered tips.
 > Environment variables are configured in `~/.config/hypr/UserConfigs/ENVariables.conf`

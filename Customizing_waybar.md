@@ -1,5 +1,7 @@
 ## Customizing Waybar
 
+> **Languages:** [English](./Customizing_waybar) | [Español](./Customizing_waybar.es)
+
 This guide explains how to customize Waybar, focusing on creating your own themes and styles.
 
 ## Waybar structure

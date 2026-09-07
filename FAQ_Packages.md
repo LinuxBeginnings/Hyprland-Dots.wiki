@@ -1,5 +1,7 @@
 ## 3rd Party Packages FAQ
 
+> **Languages:** [English](./FAQ_Packages) | [Español](./FAQ_Packages.es)
+
 ## VS Code / VScodium not launching
 
 If VS Code or VScodium does not launch, try running it with the `--disable-gpu` flag:

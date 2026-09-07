@@ -1,5 +1,7 @@
 ## Distro-Specific Notes
 
+> **Languages:** [English](./Notes_to_remember) | [Español](./Notes_to_remember.es)
+
 ## OpenSUSE Tumbleweed
 
 OpenSUSE may install extra, unneeded packages during upgrades. If you notice Waybar updates, OpenSUSE may also install Sway and Swaybg.

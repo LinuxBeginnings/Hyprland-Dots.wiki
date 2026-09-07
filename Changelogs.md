@@ -1,5 +1,7 @@
 # Linux Beginning Hyprland Dotfiles CHANGES
 
+> **Languages:** [English](./Changelogs) | [Español](./Changelogs.es)
+
 ## 📅 **Updated: Aug 30th, 2026**
 
 # Changelog — KoolDots

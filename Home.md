@@ -2,6 +2,8 @@
     $${\color{red}Welcome \space \color{lightblue}to \space \color{orange}KoolDots\space Community\space Hyprland-Dots\space wiki!}$$
  </h3>
 
+> **Languages:** [English](./Home) | [Español](./Home.es)
+
 ---
 
 ### 👉 These `dotfiles` or configurations are installed by these `Distro-Install` Scripts

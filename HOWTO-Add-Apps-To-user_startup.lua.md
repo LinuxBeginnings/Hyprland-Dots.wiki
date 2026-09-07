@@ -1,5 +1,7 @@
 # How to Add Autostart Applications in KoolDots (`user_startup.lua`)
 
+> **Languages:** [English](./HOWTO-Add-Apps-To-user_startup.lua) | [Español](./HOWTO-Add-Apps-To-user_startup.lua.es)
+
 In **KoolDots (2026)** with the Lua configuration workflow, all personal autostart applications, system tray applets, background services, and custom startup scripts are managed in:
 
 ```

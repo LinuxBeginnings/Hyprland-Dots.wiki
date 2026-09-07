@@ -1,5 +1,7 @@
 ## Recommended upgrade method for Hyprland-Dots
 
+> **Languages:** [English](./Install_&_Update) | [Español](./Install_&_Update.es)
+
 - Go to the `Hyprland-Dots` directory. Which could be in your home directory or below the Hyprland installation dir.
 - Run `git stash && git pull` This will download the current Hyprland Dotfiles
 - Make sure the `copy.sh` script is executable. `chmod +x ./copy.sh`

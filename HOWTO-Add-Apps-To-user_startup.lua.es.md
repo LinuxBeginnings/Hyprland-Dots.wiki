@@ -1,5 +1,7 @@
 # Cómo agregar aplicaciones de inicio automático en KoolDots (`user_startup.lua`)
 
+> **Idiomas:** [English](./HOWTO-Add-Apps-To-user_startup.lua) | [Español](./HOWTO-Add-Apps-To-user_startup.lua.es)
+
 En **KoolDots (2026)** con el flujo de configuración en Lua, todas las aplicaciones personales de inicio automático, applets de la bandeja del sistema, servicios en segundo plano y scripts de inicio personalizados se administran en:
 
 ```

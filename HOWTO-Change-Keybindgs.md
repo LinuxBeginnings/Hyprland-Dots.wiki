@@ -1,5 +1,7 @@
 # How to Change and Customize Keybindings in KoolDots (`user_keybinds.lua`)
 
+> **Languages:** [English](./HOWTO-Change-Keybindgs) | [Español](./HOWTO-Change-Keybindgs.es)
+
 In **KoolDots (2026)** with the Lua configuration architecture, all personal keybinding additions, overrides, and rebindings are configured in:
 
 ```

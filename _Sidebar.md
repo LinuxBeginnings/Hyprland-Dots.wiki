@@ -1,59 +1,58 @@
-## [Home](./Home)
+## [Home](./Home) | [Inicio (ES)](./Home.es)
 
-## Installation
+> **Languages / Idiomas:** [EN](./Home) | [ES](./Home.es)
 
-- **[Packages Required](./Packages_Required)**
-- **[Install & Update](./Install_&_Update)**
+## Installation / Instalación
 
-## FAQ
+- **[Packages Required](./Packages_Required)** ([ES](./Packages_Required.es))
+- **[Install & Update](./Install_&_Update)** ([ES](./Install_&_Update.es))
 
-- **[FAQ - KooL Hyprland Related](./FAQ_KooL)**
-- [FAQ - Ubuntu & Debian Related](./FAQ_Ubuntu_Debian)
-- [FAQ - NVIDIA](./FAQ_NVIDIA)
-- **[FAQ - File-Managers Related](./FAQ_File_Manager)**
-- **[FAQ - Login & Login Managers](./FAQ_Login_Managers)**
-- **[FAQ - Monitor Configuration](./FAQ_Monitors)**
-- **[FAQ - Notifications](./FAQ_Notification)**
-- **[FAQ - Rofi Launcher Related](./FAQ_Rofi)**
-- **[FAQ - Theming & Decorations](./FAQ_Themes_and_Decorations)**
-- **[FAQ - Terminal Related](./FAQ_Terminal)**
-- **[FAQ - Wallpaper Related](./FAQ_Wallpaper)**
-- **[FAQ - Waybar Related](./FAQ_Waybar)**
-- **[FAQ - 3rd Party Packages Related](./FAQ_Packages)**
+## FAQ / Preguntas Frecuentes
 
-## Keybinds
+- **[FAQ - KooL Hyprland Related](./FAQ_KooL)** ([ES](./FAQ_KooL.es))
+- [FAQ - Ubuntu & Debian Related](./FAQ_Ubuntu_Debian) ([ES](./FAQ_Ubuntu_Debian.es))
+- [FAQ - NVIDIA](./FAQ_NVIDIA) ([ES](./FAQ_NVIDIA.es))
+- **[FAQ - File-Managers Related](./FAQ_File_Manager)** ([ES](./FAQ_File_Manager.es))
+- **[FAQ - Login & Login Managers](./FAQ_Login_Managers)** ([ES](./FAQ_Login_Managers.es))
+- **[FAQ - Monitor Configuration](./FAQ_Monitors)** ([ES](./FAQ_Monitors.es))
+- **[FAQ - Notifications](./FAQ_Notification)** ([ES](./FAQ_Notification.es))
+- **[FAQ - Rofi Launcher Related](./FAQ_Rofi)** ([ES](./FAQ_Rofi.es))
+- **[FAQ - Theming & Decorations](./FAQ_Themes_and_Decorations)** ([ES](./FAQ_Themes_and_Decorations.es))
+- **[FAQ - Terminal Related](./FAQ_Terminal)** ([ES](./FAQ_Terminal.es))
+- **[FAQ - Wallpaper Related](./FAQ_Wallpaper)** ([ES](./FAQ_Wallpaper.es))
+- **[FAQ - Waybar Related](./FAQ_Waybar)** ([ES](./FAQ_Waybar.es))
+- **[FAQ - 3rd Party Packages Related](./FAQ_Packages)** ([ES](./FAQ_Packages.es))
 
-- **[Keybinds](./Keybinds)**
+## Keybinds / Atajos de teclado
 
-## Changelogs, Release Notes, Known Issues & Some Notes
+- **[Keybinds](./Keybinds)** ([ES](./Keybinds.es))
 
-- **[Changelogs](./Changelogs)**
-- **[Release Notes](./Dots_release_notes)**
-- **[Known Issues](./Known_Issues)**
-- **[NOTES to remember](./Notes_to_remember)**
+## Changelogs, Release Notes, Known Issues & Notes
 
-## Other Distros
+- **[Changelogs](./Changelogs)** ([ES](./Changelogs.es))
+- **[Release Notes](./Dots_release_notes)** ([ES](./Dots_release_notes.es))
+- **[Known Issues](./Known_Issues)** ([ES](./Known_Issues.es))
+- **[NOTES to remember](./Notes_to_remember)** ([ES](./Notes_to_remember.es))
 
-- **[Other Distros](./Other_Distros)**
+## Other Distros / Otras Distribuciones
 
-## Gallery & Youtube Videos
+- **[Other Distros](./Other_Distros)** ([ES](./Other_Distros.es))
+- **[NixOS Guide](./Nix_OS)** ([ES](./Nix_OS.es))
 
-- **[Gallery](./Gallery)**
-- **[Youtube Videos](./Youtube_Videos)**
+## Gallery & Youtube Videos / Galería y Videos
+
+- **[Gallery](./Gallery)** ([ES](./Gallery.es))
+- **[Youtube Videos](./Youtube_Videos)** ([ES](./Youtube_Videos.es))
 
 ## HOW TO's (Customization on KooL's Dots)
 
-- **[Waybar Customizing](./Customizing_waybar)**
-- **[QT APPS Theming](./Customizing_QT_APPS_theming)**
-- **[Add Apps to user_startup.lua](./HOWTO-Add-Apps-To-user_startup.lua)**
-- **[Add Apps to user_startup.lua (Spanish)](./HOWTO-Add-Apps-To-user_startup.lua.es)**
-- **[Change Keybindings](./HOWTO-Change-Keybindgs)**
-- **[Change Keybindings (Spanish)](./HOWTO-Change-Keybindgs.es)**
-- **[Upgrade Dotfiles](./HOWTO-Upgrade-Dotfiles)**
-- **[Upgrade Dotfiles (Spanish)](./HOWTO-Upgrade-Dotfiles.es)**
-- **[User Window Rules (user_window_rules.lua)](./HOWTO-user_window_rules.lua)**
-- **[User Window Rules (Spanish)](./HOWTO-user_window_rules.lua.es)**
+- **[Waybar Customizing](./Customizing_waybar)** ([ES](./Customizing_waybar.es))
+- **[QT APPS Theming](./Customizing_QT_APPS_theming)** ([ES](./Customizing_QT_APPS_theming.es))
+- **[Add Apps to user_startup.lua](./HOWTO-Add-Apps-To-user_startup.lua)** ([ES](./HOWTO-Add-Apps-To-user_startup.lua.es))
+- **[Change Keybindings](./HOWTO-Change-Keybindgs)** ([ES](./HOWTO-Change-Keybindgs.es))
+- **[Upgrade Dotfiles](./HOWTO-Upgrade-Dotfiles)** ([ES](./HOWTO-Upgrade-Dotfiles.es))
+- **[User Window Rules (user_window_rules.lua)](./HOWTO-user_window_rules.lua)** ([ES](./HOWTO-user_window_rules.lua.es))
 
-## DOTS Removal
+## DOTS Removal / Desinstalación
 
-- **[Uninstalling](./Uninstall)**
+- **[Uninstalling](./Uninstall)** ([ES](./Uninstall.es))

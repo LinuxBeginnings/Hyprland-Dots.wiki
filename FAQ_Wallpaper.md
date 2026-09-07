@@ -1,5 +1,7 @@
 ## FAQ for Wallpapers
 
+> **Languages:** [English](./FAQ_Wallpaper) | [Español](./FAQ_Wallpaper.es)
+
 ## Adding your own wallpaper
 
 Add your wallpapers to `~/Pictures/wallpapers` and choose them with `SUPER + W`.  

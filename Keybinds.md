@@ -1,5 +1,7 @@
 ## Keybindings
 
+> **Languages:** [English](./Keybinds) | [Español](./Keybinds.es)
+
 > [!TIP]
 > KooL's Dots include a searchable keybinding function via Rofi. Press `SUPER + SHIFT + K` or right-click the **HINTS** Waybar button to search.
 

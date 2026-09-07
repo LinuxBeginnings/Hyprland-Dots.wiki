@@ -1,5 +1,7 @@
 ## Customizing QT Apps Theming
 
+> **Languages:** [English](./Customizing_QT_APPS_theming) | [Español](./Customizing_QT_APPS_theming.es)
+
 This guide explains how to customize QT apps when running Hyprland alongside KDE/Plasma.
 
 ## Using KDE/Plasma themes

@@ -1,5 +1,7 @@
 ## Installation
 
+> **Languages:** [English](./Packages_Required) | [Español](./Packages_Required.es)
+
 See Readme on each Hyprland Scripts
 
 - [Fedora-Linux](https://github.com/LinuxBeginnings/Fedora-Hyprland)

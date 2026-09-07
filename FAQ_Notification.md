@@ -1,5 +1,7 @@
 ## FAQ for Notifications
 
+> **Languages:** [English](./FAQ_Notification) | [Español](./FAQ_Notification.es)
+
 ## SwayNC
 
 If you only want to use the notification part of SwayNC, edit `~/.config/swaync/config.json`.  

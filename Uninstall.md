@@ -1,5 +1,7 @@
 ## Uninstalling Hyprland-Dots
 
+> **Languages:** [English](./Uninstall) | [Español](./Uninstall.es)
+
 The `uninstall.sh` script provides a conservative approach to removing KooL Hyprland Dots and related configuration.
 
 ## How to run the uninstall script

@@ -1,5 +1,7 @@
 # Cómo cambiar y personalizar atajos de teclado en KoolDots (`user_keybinds.lua`)
 
+> **Idiomas:** [English](./HOWTO-Change-Keybindgs) | [Español](./HOWTO-Change-Keybindgs.es)
+
 En **KoolDots (2026)** con la arquitectura de configuración en Lua, todas las adiciones, modificaciones, desvinculaciones y reasignaciones de atajos de teclado se configuran en:
 
 ```

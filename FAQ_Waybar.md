@@ -1,5 +1,7 @@
 ## FAQ for Waybar
 
+> **Languages:** [English](./FAQ_Waybar) | [Español](./FAQ_Waybar.es)
+
 > [!TIP]
 > Rename customized Waybar configs and styles so they are not overwritten during upgrades.
 

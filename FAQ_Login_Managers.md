@@ -1,5 +1,7 @@
 ## Login Managers (SDDM, GDM, etc.)
 
+> **Languages:** [English](./FAQ_Login_Managers) | [Español](./FAQ_Login_Managers.es)
+
 ## SDDM Sequoia virtual keyboards
 
 See the [instruction from the author](https://codeberg.org/minMelody/sddm-sequoia#on-screen-keyboard) if you want to use virtual keyboards on your SDDM.

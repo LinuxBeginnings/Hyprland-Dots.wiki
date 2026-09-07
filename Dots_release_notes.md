@@ -1,5 +1,7 @@
 # Created this for easy reference rather than clicking each releases
 
+> **Languages:** [English](./Dots_release_notes) | [Español](./Dots_release_notes.es)
+
 # v2.3.16
 
 Hey Hey Hey!

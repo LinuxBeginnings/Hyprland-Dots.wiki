@@ -1,5 +1,7 @@
 ## FAQ for Decorations and Theming
 
+> **Languages:** [English](./FAQ_Themes_and_Decorations) | [Español](./FAQ_Themes_and_Decorations.es)
+
 ## Hyprland and Plasma QT apps theming
 
 If you have installed Hyprland alongside KDE/Plasma, refer to the [Customizing QT Apps Theming](./Customizing_QT_APPS_theming) page.

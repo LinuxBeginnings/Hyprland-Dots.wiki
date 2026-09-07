@@ -1,5 +1,7 @@
 ## Known Issues and Fixes
 
+> **Languages:** [English](./Known_Issues) | [Español](./Known_Issues.es)
+
 ## SDDM Wallpaper Setting
 
 If you have issues setting the SDDM background:
