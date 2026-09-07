@@ -50,10 +50,16 @@ It will clone the install scripts and start the `install.sh`.
 
 - **[Add Apps to user_startup.lua](./HOWTO-Add-Apps-To-user_startup.lua)** ([En Español](./HOWTO-Add-Apps-To-user_startup.lua.es))
 - **[Change Keybindings](./HOWTO-Change-Keybindgs)** ([En Español](./HOWTO-Change-Keybindgs.es))
+- **[Configure Monitors](./HOWTO-monitors.lua)** ([En Español](./HOWTO-monitors.lua.es))
+- **[Configure Window Decorations](./HOWTO-user_decorations.lua)** ([En Español](./HOWTO-user_decorations.lua.es))
+- **[Configure Default Applications](./HOWTO-user_defaults.lua)** ([En Español](./HOWTO-user_defaults.lua.es))
+- **[Configure Environment Variables](./HOWTO-user_env.lua)** ([En Español](./HOWTO-user_env.lua.es))
+- **[Configure Layer Rules](./HOWTO-user_layer_rules.lua)** ([En Español](./HOWTO-user_layer_rules.lua.es))
+- **[Configure User Settings](./HOWTO-user_settings.lua)** ([En Español](./HOWTO-user_settings.lua.es))
 - **[Configure Window Rules](./HOWTO-user_window_rules.lua)** ([En Español](./HOWTO-user_window_rules.lua.es))
 - **[Upgrade Dotfiles](./HOWTO-Upgrade-Dotfiles)** ([En Español](./HOWTO-Upgrade-Dotfiles.es))
-- **[Waybar Customizing](./Customizing_waybar)**
-- **[QT APPS Theming](./Customizing_QT_APPS_theming)**
+- **[Waybar Customizing](./Customizing_waybar)** ([En Español](./Customizing_waybar.es))
+- **[QT APPS Theming](./Customizing_QT_APPS_theming)** ([En Español](./Customizing_QT_APPS_theming.es))
 
 ---
 

@@ -46,12 +46,18 @@
 
 ## HOW TO's (Customization on KooL's Dots)
 
-- **[Waybar Customizing](./Customizing_waybar)** ([ES](./Customizing_waybar.es))
-- **[QT APPS Theming](./Customizing_QT_APPS_theming)** ([ES](./Customizing_QT_APPS_theming.es))
 - **[Add Apps to user_startup.lua](./HOWTO-Add-Apps-To-user_startup.lua)** ([ES](./HOWTO-Add-Apps-To-user_startup.lua.es))
 - **[Change Keybindings](./HOWTO-Change-Keybindgs)** ([ES](./HOWTO-Change-Keybindgs.es))
-- **[Upgrade Dotfiles](./HOWTO-Upgrade-Dotfiles)** ([ES](./HOWTO-Upgrade-Dotfiles.es))
+- **[Monitors (monitors.lua)](./HOWTO-monitors.lua)** ([ES](./HOWTO-monitors.lua.es))
+- **[User Decorations (user_decorations.lua)](./HOWTO-user_decorations.lua)** ([ES](./HOWTO-user_decorations.lua.es))
+- **[Default Applications (user_defaults.lua)](./HOWTO-user_defaults.lua)** ([ES](./HOWTO-user_defaults.lua.es))
+- **[Environment Variables (user_env.lua)](./HOWTO-user_env.lua)** ([ES](./HOWTO-user_env.lua.es))
+- **[Layer Rules (user_layer_rules.lua)](./HOWTO-user_layer_rules.lua)** ([ES](./HOWTO-user_layer_rules.lua.es))
+- **[User Settings (user_settings.lua)](./HOWTO-user_settings.lua)** ([ES](./HOWTO-user_settings.lua.es))
 - **[User Window Rules (user_window_rules.lua)](./HOWTO-user_window_rules.lua)** ([ES](./HOWTO-user_window_rules.lua.es))
+- **[Upgrade Dotfiles](./HOWTO-Upgrade-Dotfiles)** ([ES](./HOWTO-Upgrade-Dotfiles.es))
+- **[Waybar Customizing](./Customizing_waybar)** ([ES](./Customizing_waybar.es))
+- **[QT APPS Theming](./Customizing_QT_APPS_theming)** ([ES](./Customizing_QT_APPS_theming.es))
 
 ## DOTS Removal / Desinstalación
 

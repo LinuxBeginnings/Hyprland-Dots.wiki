@@ -49,10 +49,16 @@ Ahora puede utilizar el comando anterior para clonar automáticamente los script
 
 - **[Agregar aplicaciones a user_startup.lua](./HOWTO-Add-Apps-To-user_startup.lua.es)** ([English](./HOWTO-Add-Apps-To-user_startup.lua))
 - **[Cambiar atajos de teclado](./HOWTO-Change-Keybindgs.es)** ([English](./HOWTO-Change-Keybindgs))
+- **[Configurar monitores](./HOWTO-monitors.lua.es)** ([English](./HOWTO-monitors.lua))
+- **[Configurar decoraciones de ventana](./HOWTO-user_decorations.lua.es)** ([English](./HOWTO-user_decorations.lua))
+- **[Configurar aplicaciones predeterminadas](./HOWTO-user_defaults.lua.es)** ([English](./HOWTO-user_defaults.lua))
+- **[Configurar variables de entorno](./HOWTO-user_env.lua.es)** ([English](./HOWTO-user_env.lua))
+- **[Configurar reglas de capas](./HOWTO-user_layer_rules.lua.es)** ([English](./HOWTO-user_layer_rules.lua))
+- **[Configurar ajustes de usuario](./HOWTO-user_settings.lua.es)** ([English](./HOWTO-user_settings.lua))
 - **[Configurar reglas de ventana](./HOWTO-user_window_rules.lua.es)** ([English](./HOWTO-user_window_rules.lua))
 - **[Actualizar dotfiles](./HOWTO-Upgrade-Dotfiles.es)** ([English](./HOWTO-Upgrade-Dotfiles))
-- **[Personalización de Waybar](./Customizing_waybar.es)**
-- **[Temas para aplicaciones QT](./Customizing_QT_APPS_theming.es)**
+- **[Personalización de Waybar](./Customizing_waybar.es)** ([English](./Customizing_waybar))
+- **[Temas para aplicaciones QT](./Customizing_QT_APPS_theming.es)** ([English](./Customizing_QT_APPS_theming))
 
 ---
 
