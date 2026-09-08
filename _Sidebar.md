@@ -49,6 +49,7 @@
 - **[Add Apps to user_startup.lua](./HOWTO-Add-Apps-To-user_startup.lua)** ([ES](./HOWTO-Add-Apps-To-user_startup.lua.es))
 - **[Change Keybindings](./HOWTO-Change-Keybindgs)** ([ES](./HOWTO-Change-Keybindgs.es))
 - **[Monitors (monitors.lua)](./HOWTO-monitors.lua)** ([ES](./HOWTO-monitors.lua.es))
+- **[Override Themes & Icons](./HOWTO-Override-Theme-and-Icons)** ([ES](./HOWTO-Override-Theme-and-Icons.es))
 - **[User Decorations (user_decorations.lua)](./HOWTO-user_decorations.lua)** ([ES](./HOWTO-user_decorations.lua.es))
 - **[Default Applications (user_defaults.lua)](./HOWTO-user_defaults.lua)** ([ES](./HOWTO-user_defaults.lua.es))
 - **[Environment Variables (user_env.lua)](./HOWTO-user_env.lua)** ([ES](./HOWTO-user_env.lua.es))

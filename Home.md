@@ -51,6 +51,7 @@ It will clone the install scripts and start the `install.sh`.
 - **[Add Apps to user_startup.lua](./HOWTO-Add-Apps-To-user_startup.lua)** ([En Español](./HOWTO-Add-Apps-To-user_startup.lua.es))
 - **[Change Keybindings](./HOWTO-Change-Keybindgs)** ([En Español](./HOWTO-Change-Keybindgs.es))
 - **[Configure Monitors](./HOWTO-monitors.lua)** ([En Español](./HOWTO-monitors.lua.es))
+- **[Override Themes & Icons](./HOWTO-Override-Theme-and-Icons)** ([En Español](./HOWTO-Override-Theme-and-Icons.es))
 - **[Configure Window Decorations](./HOWTO-user_decorations.lua)** ([En Español](./HOWTO-user_decorations.lua.es))
 - **[Configure Default Applications](./HOWTO-user_defaults.lua)** ([En Español](./HOWTO-user_defaults.lua.es))
 - **[Configure Environment Variables](./HOWTO-user_env.lua)** ([En Español](./HOWTO-user_env.lua.es))
