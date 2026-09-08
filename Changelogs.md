@@ -2,9 +2,25 @@
 
 > **Languages:** [English](./Changelogs) | [Español](./Changelogs.es)
 
-## 📅 **Updated: Aug 30th, 2026**
+## 📅 **Updated: Sep 8th, 2026**
 
 # Changelog — KoolDots
+
+## v2.3.6.4
+
+- Fixea:
+  - Missing or incorrect Keybinds
+    - Kitty
+    - Group/Ungroup
+  - Broken keybinds
+    - SUPER-R (Column presets scrolling layout)
+    - SUPER-G (Group/Ungroup)
+    - SUPER-ALT-Mouse Wheel (zoon)
+- Added:
+  - Docs for overriding GTK and Icon themes
+    - In English and Spanish
+
+---
 
 ## v2.3.6.3
 
