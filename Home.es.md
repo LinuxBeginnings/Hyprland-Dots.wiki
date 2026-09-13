@@ -59,6 +59,7 @@ Ahora puede utilizar el comando anterior para clonar automáticamente los script
 - **[Configurar reglas de ventana](./HOWTO-user_window_rules.lua.es)** ([English](./HOWTO-user_window_rules.lua))
 - **[Actualizar dotfiles](./HOWTO-Upgrade-Dotfiles.es)** ([English](./HOWTO-Upgrade-Dotfiles))
 - **[Personalización de Waybar](./Customizing_waybar.es)** ([English](./Customizing_waybar))
+- **[Agregar iconos de aplicaciones a espacios de trabajo (ModulesWorkspaces)](./HOWTO-Add-New-Application-Icons-ModulesWorkspaces.es)** ([English](./HOWTO-Add-New-Application-Icons-ModulesWorkspaces))
 - **[Temas para aplicaciones QT](./Customizing_QT_APPS_theming.es)** ([English](./Customizing_QT_APPS_theming))
 
 ---

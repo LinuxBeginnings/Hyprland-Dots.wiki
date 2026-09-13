@@ -58,6 +58,7 @@
 - **[User Window Rules (user_window_rules.lua)](./HOWTO-user_window_rules.lua)** ([ES](./HOWTO-user_window_rules.lua.es))
 - **[Upgrade Dotfiles](./HOWTO-Upgrade-Dotfiles)** ([ES](./HOWTO-Upgrade-Dotfiles.es))
 - **[Waybar Customizing](./Customizing_waybar)** ([ES](./Customizing_waybar.es))
+- **[Application Icons in Workspaces (ModulesWorkspaces)](./HOWTO-Add-New-Application-Icons-ModulesWorkspaces)** ([ES](./HOWTO-Add-New-Application-Icons-ModulesWorkspaces.es))
 - **[QT APPS Theming](./Customizing_QT_APPS_theming)** ([ES](./Customizing_QT_APPS_theming.es))
 
 ## DOTS Removal / Desinstalación
