@@ -6,9 +6,16 @@
 
 # Changelog — KoolDots
 
+## v2.3.6.5
+
+- Fixed:
+  - Keyboard Layout switcher `ALT + SHIFT`
+
+---
+
 ## v2.3.6.4
 
-- Fixea:
+- Fixed:
   - Missing or incorrect Keybinds
     - Kitty
     - Group/Ungroup
