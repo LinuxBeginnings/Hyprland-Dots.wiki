@@ -6,11 +6,12 @@
 
 # Changelog — KoolDots
 
-
-## v2.3.27  **(Preview)**
+## v2.3.27 **(Preview)**
 
 ## Fixed:
 
+- `find` process in `copy.sh` would consume disk and cpu
+  - Process now finishes in 0.1ms
 - Animations weren't actually changing
 - Terminal variable `$term` not properly quoted causing failed starts
 - Moved `kitty` config fully to `.config/hypr/UserConfigs`
@@ -120,9 +121,6 @@
     - In English and Spanish
 
 ---
-
-
-
 
 ## v2.3.26.5
 
