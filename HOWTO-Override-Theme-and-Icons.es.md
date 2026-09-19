@@ -1,5 +1,7 @@
 # Cómo personalizar temas GTK, cursores e iconos
 
+> **Idiomas:** [English](./HOWTO-Override-Theme-and-Icons) | [Español](./HOWTO-Override-Theme-and-Icons.es)
+
 En **KoolDots (2026)**, el entorno de escritorio adapta automáticamente los temas y colores según los fondos de pantalla o los perfiles dinámicos. Si prefiere **fijar un tema GTK específico, tema de cursor o conjunto de iconos** para que se aplique de forma consistente en todas las aplicaciones, esta guía explica cómo configurar modificaciones persistentes.
 
 > **Nota importante sobre los iconos:**

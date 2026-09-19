@@ -10,6 +10,8 @@
 
 ## Fixed:
 
+- Improved version detection in `copy.sh`
+- Duplicate waybars at startup
 - `find` process in `copy.sh` would consume disk and cpu
   - Process now finishes in 0.1ms
 - Animations weren't actually changing
@@ -75,6 +77,8 @@
 
 ## Updated:
 
+- HOWTO doc on changing icons and themes
+  - Hard incorrect info on using env variables
 - Added check if `wallpaper-bank` already installed and current
   - Thanks to JoshuaRVLS for the fix
 - Express upgrade removed redundant questions
@@ -103,6 +107,9 @@
 
 ## Added:
 
+- Wlogout theme - `hadi493` adapted from `hadi493/wlogout` repo
+  - Fully acreditied in source files
+- Wlogout theme from `hadi493` but icons from `LordWorm1996`
 - `Hyprland - OEM Default animation`
   - A simple low overhead animation from the default LUA file
 - `wlogout` themese

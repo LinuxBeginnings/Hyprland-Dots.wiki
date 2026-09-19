@@ -1,5 +1,7 @@
 # How to Override GTK Theme, Cursors, and Icons
 
+> **Languages:** [English](./HOWTO-Override-Theme-and-Icons) | [Español](./HOWTO-Override-Theme-and-Icons.es)
+
 In **KoolDots (2026)**, the desktop environment automatically adapts themes and colors based on wallpapers or dynamic presets. If you prefer to **lock down a specific GTK theme, cursor theme, or icon set** so that it always applies across all your applications, this guide explains how to configure persistent overrides.
 
 > **Important Note on Icons:**
