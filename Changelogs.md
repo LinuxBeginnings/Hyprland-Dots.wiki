@@ -10,6 +10,7 @@
 
 ## Fixed:
 
+- Waybar service not restarting with `Refresh.sh`
 - Improved version detection in `copy.sh`
 - Duplicate waybars at startup
 - `find` process in `copy.sh` would consume disk and cpu
