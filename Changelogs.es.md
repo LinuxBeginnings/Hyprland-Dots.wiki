@@ -2,11 +2,172 @@
 
 > **Idiomas:** [English](./Changelogs) | [Español](./Changelogs.es)
 
-## 📅 **Actualizado: 30 de agosto de 2026**
+## 📅 **Actualizado: 22 de septiembre de 2026**
 
 # Registro de cambios (Changelog) — KoolDots
 
-## v2.3.6.3
+## v2.3.27 **(Vista previa)**
+
+## Corregido:
+
+- Reemplazadas las llamadas a `io.open`/`io.popen` por la API de Lua
+   - Esto evita bloqueos y congelamientos de Hyprland cuando el código está activo
+- Gesto de zoom con el ratón causaba el bloqueo de Hyprland
+   - Gracias a Angel Spano `@jasueh`
+- Restauradas las funciones del ratón en `overview` de Quickshell
+  - Gracias a `@nettucui` por el código para solucionarlo
+- El menú de wlogout era demasiado corto para mostrar todas las opciones
+- Otra causa de waybars duplicadas
+- NixOS instalaba el archivo de configuración incorrecto de fastfetch
+- El color de fondo de Kitty era rojo brillante
+- El servicio de Waybar no se reiniciaba con `Refresh.sh`
+- Detección de versión mejorada en `copy.sh`
+- Waybars duplicadas en el inicio
+- El proceso `find` en `copy.sh` consumía disco y CPU excesivamente
+  - El proceso ahora finaliza en 0.1ms
+- Las animaciones no cambiaban realmente
+- La variable de terminal `$term` no estaba entrecomillada adecuadamente, causando fallos al iniciar
+- Configuración de `kitty` trasladada completamente a `.config/hypr/UserConfigs`
+- Problema potencial con `lockscreen.sh` sin cerrar sesión
+  - Si hypridle muere, el estado se actualiza pero no se activa el bloqueo
+  - La actualización de información meteorológica también ha mejorado
+  - Ya no se mata/reinicia hypridle, usando en su lugar la inhibición de wayland
+    - Mantiene activo el servicio de hypridle
+  - Gracias a `Jitendra dara @jitendradara12` por encontrar esto y proponer la solución
+- Nuevos temas de wlogout no cerraban sesión correctamente
+- Corregido tema de wlogout enviando notificaciones al iniciar sesión
+- Corregido Hyprsunset permaneciendo activado tras reiniciar y fallando al alternar
+  - Cambiado el manejo de alternancia para usar IPC de `hyprctl hyprsunset` para ajustes fluidos y sin parpadeos
+  - Añadido asistente de terminación robusto con respaldo de `SIGKILL` para prevenir procesos bloqueados
+  - Corregida la detección de estado de Waybar para respetar el archivo de estado en lugar de forzar 'on' siempre que el demonio esté ejecutándose
+  - Añadida limpieza al inicio para asegurar que procesos remanentes de sesiones anteriores se restablezcan al estar desactivados
+- `ALT + SHIFT` no funcionaba para cambiar la distribución del teclado
+  - Actualizada la normalización de modificadores y atajos para usar modificadores y teclas canónicos
+- Teclas multimedia `stop/pause/play` no funcionaban
+  - Actualizado `system_keybinds.lua` para solucionar esto
+- Fondo de pantalla negro al reanudar o abrir la tapa del portátil
+  - Añadido refresco posterior al diseño en `user_laptops.lua` y `LidSwitch.sh refresh`
+- Waybar no se mostraba en el monitor externo al cerrar/abrir la tapa ("espacio reservado pero sin barra")
+  - Recarga Waybar mediante `SIGUSR2` tras cambios de diseño para actualizar coordenadas de superficie y recrear barras
+- Solucionado respaldo de escala de monitor en `user_laptops.lua`
+  - Utiliza `default_fallback.scale` / `auto` en lugar de fijar escala 1 para que las pantallas HiDPI/4K de portátiles conserven el escalado adecuado
+- `copy.sh` recreaba el archivo eliminado `Startup_Apps.conf`
+  - Actualizado `scripts/lib_apps.sh` para apuntar a `user_startup.lua` para `asusctl`, `blueman` y `ags`
+  - Eliminada edición obsoleta del cursor en `Startup_Apps.conf` de `scripts/lib_detect.sh`
+  - Protegido `WallpaperSelect.sh` cuando `Startup_Apps.conf` está ausente
+  - Retirado el hook obsoleto `ensure_keybinds_init` para el flujo dinámico de atajos en Lua
+- Corregido `awww` para aleatorizar transiciones realmente
+- Gran retraso y bloqueo del IPC de Hyprland al cambiar temas
+  - Código en hyprlang eliminado y reemplazado con Lua
+  - Gracias a Angel Spano `@jasueh`
+- Los scripts personalizados no se preservaban en las actualizaciones
+- `WindowRules` no se migraban
+- Soporte para `nwg-look` para configurar temas / iconos
+  - ELIMINADOS `DarkLight.sh` y `ApplyThemeMode.sh`
+  - Trabajo para simplificar enormemente la gestión de temas
+  - Estas dos características introducían muchos problemas y complejidades
+- Tema global ahora persistente
+  - Opción agregada para volver al tema por fondo de pantalla
+- Orden de carga de aplicaciones predeterminadas corregido
+  - Variables de usuario ahora cargadas correctamente antes de los atajos de teclado
+- Directorio de Wallust trasladado a `~/.config/hypr/wallust`
+- `swaync` reiniciado con `SIG1`
+  - `swaync` no tiene un manejador para esa señal
+  - Añadido servicio `systemd --user` y recargas de IPC in-place en su lugar
+  - Previene condiciones de carrera y bucles de bloqueo del servicio
+  - Gracias a @hyperion-ak por encontrar y corregir esto
+- `eDP-1` prefijado causaba que la restauración tras suspensión fallara y se perdieran configuraciones personalizadas
+- Entradas prefijadas en scripts de retroiluminación
+- Detección de touchpad, teclado numérico y deslizadores táctiles
+  - Gracias a @goldyfruit por las correcciones
+- `copy.sh` intentaba actualizar `~/.zprofile`
+  - Sistemas NixOS con Home Manager utilizan enlaces físicos de solo lectura
+  - Actualizado `copy.sh` para manejarlos y no salir con error
+
+## Actualizado:
+
+- Documento HOWTO sobre cambio de iconos y temas
+  - Se corrigió información errónea sobre el uso de variables de entorno
+- Añadida verificación de si `wallpaper-bank` ya está instalado y al día
+  - Gracias a JoshuaRVLS por la corrección
+- Actualización exprés (express upgrade) eliminó preguntas redundantes
+  - Editores de texto y visuales
+  - Ajuste de reloj Waybar 12/24h
+- Actualización completa eliminó preguntas redundantes
+  - Restauración de configuraciones basadas en hyprlang
+- Eliminado código de hyprlang de `hypr/scripts`
+- Iniciada la eliminación de archivos de configuración basados en hyprlang
+- Kitty tenía un exploit remoto cuando `enable_remote_control = yes`
+  - Ahora está deshabilitado por defecto
+- Movido `$HOME/.config/waybar` a `$HOME/.config/hypr/waybar`
+  - Scripts y temas actualizados
+  - `copy.sh` ahora verifica enlaces rotos y los actualiza
+- Brillo del teclado mejorado entre diferentes fabricantes
+- Detección automática de hardware en touchpads
+- Detección de luz de fondo en Waybar mejorada
+- Detección de cambio de tapa de portátil mejorada con soporte para múltiples monitores
+- Tema global ahora persistente
+  - Opción de menú para desactivar y volver al tema según el fondo de pantalla
+- `WindowRules.conf` no se utiliza en modo Lua
+  - Archivo actualizado para apuntar al archivo .lua
+  - También añadido `WindowRules.conf` al proceso de migración adecuadamente
+- Movido `~/.config/wallust` a `~/.config/hypr/wallust`
+  - Fase 2 del traslado de directorios comunes de configuración para Hyprland
+
+## Añadido:
+
+- Tema de Wlogout - `hadi493` adaptado del repositorio `hadi493/wlogout`
+  - Completamente acreditado en los archivos fuente
+- Tema de Wlogout de `hadi493` pero con iconos de `LordWorm1996`
+- Animación `Hyprland - OEM Default`
+  - Animación ligera y de bajo consumo desde el archivo predeterminado de Lua
+- Temas de `wlogout`
+  - Gracias a `@Mr-Hasan-Hamid`
+    - Por el código y ejemplos
+    - Hay un menú para seleccionar el tema con `SUPER+CTRL+W`
+- Menú Administrar aplicaciones predeterminadas (Manage User Defaults)
+  - Desde el menú Ajustes rápidos (Quick Settings)
+    - Establecer por defecto:
+      - Editor de texto
+      - Editor gráfico
+      - Administrador de archivos (thunar, etc.)
+      - Motor de búsqueda predeterminado para el atajo de búsqueda
+        - Menú desplegable con lista de motores comunes
+        - No todos usan el mismo formato de URL
+    - Valida que las aplicaciones estén instaladas
+- Documentación:
+  - Atajos de teclado (Bindings)
+  - Reglas de ventanas (Window Rules)
+  - Añadir aplicaciones al inicio
+  - Cómo instalar y actualizar KoolDots
+    - En inglés y español
+
+---
+
+## v2.3.26.5
+
+- Corregido:
+  - Selector de distribución de teclado `ALT + SHIFT`
+
+---
+
+## v2.3.26.4
+
+- Corregido:
+  - Atajos de teclado faltantes o incorrectos
+    - Kitty
+    - Agrupar/Desagrupar
+  - Atajos de teclado rotos
+    - SUPER-R (Preajustes de columna en diseño scrolling)
+    - SUPER-G (Agrupar/Desagrupar)
+    - SUPER-ALT-Rueda del ratón (zoom)
+- Añadido:
+  - Documentación para sobrescribir temas GTK e iconos
+    - En inglés y español
+
+---
+
+## v2.3.26.3
 
 ## Corregido:
 
