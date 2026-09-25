@@ -12,6 +12,8 @@
 
 - Replaced `io.open` calls with LUA API
   - This prevents hyprland stall when code active
+    - Stalls/stutters seen in wallpaper transitions 
+    - Zoom In/Out would stall hyprland
 - Mouse zoom guesture causing hyprland to stall
   - Thank you Angel Spano `@jasueh`
 - Quickshell `overview` mouse functions restored
