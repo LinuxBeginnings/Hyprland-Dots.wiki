@@ -2,7 +2,7 @@
 
 > **Idiomas:** [English](./Changelogs) | [Español](./Changelogs.es)
 
-## 📅 **Actualizado: 22 de septiembre de 2026**
+## 📅 **Actualizado: 25 de septiembre de 2026**
 
 # Registro de cambios (Changelog) — KoolDots
 
@@ -11,7 +11,9 @@
 ## Corregido:
 
 - Reemplazadas las llamadas a `io.open`/`io.popen` por la API de Lua
-   - Esto evita bloqueos y congelamientos de Hyprland cuando el código está activo
+  - Esto evita bloqueos y congelamientos de Hyprland cuando el código está activo
+    - Bloqueos/tirones observados en las transiciones de fondos de pantalla
+    - El zoom (acercar/alejar) bloqueaba Hyprland
 - Gesto de zoom con el ratón causaba el bloqueo de Hyprland
    - Gracias a Angel Spano `@jasueh`
 - Restauradas las funciones del ratón en `overview` de Quickshell
@@ -86,6 +88,11 @@
 
 ## Actualizado:
 
+- El menú de Rofi Emoji muestra primero los más usados recientemente
+  - Gracias a `@BenedettiLucca` por el PR
+- Añadido `remember_window_size no` a `kitty.conf`
+  - En Kitty v0.49+, la división de ventanas abre el terminal sin este ajuste
+  - Gracias a `@卄乇尺ㄩ'ㄩ尺` por publicarlo
 - Documento HOWTO sobre cambio de iconos y temas
   - Se corrigió información errónea sobre el uso de variables de entorno
 - Añadida verificación de si `wallpaper-bank` ya está instalado y al día
@@ -116,6 +123,9 @@
 
 ## Añadido:
 
+- Script `Fix-Fedora-45-overview.sh`
+  - Las librerías de Qt requieren `quickshell-git` para resolver errores
+    - `qs: symbol lookup error: qs: undefined symbol: _ZN23QUntypedPropertyBindingC1EP23QPropertyBindingPrivate, version Qt_6.11_PRIVATE_API`
 - Tema de Wlogout - `hadi493` adaptado del repositorio `hadi493/wlogout`
   - Completamente acreditado en los archivos fuente
 - Tema de Wlogout de `hadi493` pero con iconos de `LordWorm1996`
