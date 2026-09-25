@@ -90,6 +90,7 @@
 
 ## Updated:
 
+- `copy.sh` express upgrade copies waybar files now
 - Rofi Emoji menu shows most recently used first
   - Thank you `@BenedettiLucca` for the PR
 - `kitty.conf` added `remember_window_size no`

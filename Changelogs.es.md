@@ -123,6 +123,7 @@
 
 ## Añadido:
 
+- `copy.sh`: la actualización rápida ahora copia los archivos de waybar.
 - Indicador de submap activo en Waybar
   - Oculto cuando no está en uso
   - Muestra el nombre del submap activo
