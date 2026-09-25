@@ -12,7 +12,7 @@
 
 - Replaced `io.open` calls with LUA API
   - This prevents hyprland stall when code active
-    - Stalls/stutters seen in wallpaper transitions 
+    - Stalls/stutters seen in wallpaper transitions
     - Zoom In/Out would stall hyprland
 - Mouse zoom guesture causing hyprland to stall
   - Thank you Angel Spano `@jasueh`
@@ -125,6 +125,9 @@
 
 ## Added:
 
+- `submap` active indicator in Waybar
+  - Hidden when not in use
+  - Shows name of the active submap
 - Script `Fix-Fedora-45-overview.sh`
   - The QT libs require `quickshell-git` to resolve errors
     - `qs: symbol lookup error: qs: undefined symbol: _ZN23QUntypedPropertyBindingC1EP23QPropertyBindingPrivate, version Qt_6.11_PRIVATE_API`

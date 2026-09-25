@@ -15,7 +15,7 @@
     - Bloqueos/tirones observados en las transiciones de fondos de pantalla
     - El zoom (acercar/alejar) bloqueaba Hyprland
 - Gesto de zoom con el ratón causaba el bloqueo de Hyprland
-   - Gracias a Angel Spano `@jasueh`
+  - Gracias a Angel Spano `@jasueh`
 - Restauradas las funciones del ratón en `overview` de Quickshell
   - Gracias a `@nettucui` por el código para solucionarlo
 - El menú de wlogout era demasiado corto para mostrar todas las opciones
@@ -123,6 +123,9 @@
 
 ## Añadido:
 
+- Indicador de submap activo en Waybar
+  - Oculto cuando no está en uso
+  - Muestra el nombre del submap activo
 - Script `Fix-Fedora-45-overview.sh`
   - Las librerías de Qt requieren `quickshell-git` para resolver errores
     - `qs: symbol lookup error: qs: undefined symbol: _ZN23QUntypedPropertyBindingC1EP23QPropertyBindingPrivate, version Qt_6.11_PRIVATE_API`
