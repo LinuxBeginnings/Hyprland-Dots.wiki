@@ -123,6 +123,8 @@
 
 ## Añadido:
 
+- Función auxiliar `submap` para facilitar la creación y gestión de submapas
+- Gracias a `@Treinator` por el código
 - `copy.sh`: la actualización rápida ahora copia los archivos de waybar.
 - Indicador de submap activo en Waybar
   - Oculto cuando no está en uso

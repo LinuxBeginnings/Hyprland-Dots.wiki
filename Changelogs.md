@@ -126,6 +126,8 @@
 
 ## Added:
 
+- `submap` helper to make creating and managing submaps easier
+  - Thank you `@Treinator` for the code
 - `submap` active indicator in Waybar
   - Hidden when not in use
   - Shows name of the active submap
