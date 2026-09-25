@@ -10,12 +10,12 @@
 
 ## Fixed:
 
-- Replaced `io.open` calls with LUA API 
-   - This prevents hyprland stall when code active
-- Mouse zoom guesture causing hyprland to stall 
-   - Thank you Angel Spano  `@jasueh` 
-- Quickshell `overview` mouse functions restored 
-  - Thank you to ``@nettucui`` for the code to fix it 
+- Replaced `io.open` calls with LUA API
+  - This prevents hyprland stall when code active
+- Mouse zoom guesture causing hyprland to stall
+  - Thank you Angel Spano `@jasueh`
+- Quickshell `overview` mouse functions restored
+  - Thank you to `@nettucui` for the code to fix it
 - Wlogout menu too short to display all options
 - Another cause of duplicate waybars
 - NixOS installed wrong fastfetch config file
@@ -88,6 +88,11 @@
 
 ## Updated:
 
+- Rofi Emoji menu shows most recently used first
+  - Thank you `@BenedettiLucca` for the PR
+- `kitty.conf` added `remember_window_size no`
+  - Kitty v0.49+ split window opens terminal w/o this setting
+  - Thanks to `@卄乇尺ㄩ'ㄩ尺` for posting it
 - HOWTO doc on changing icons and themes
   - Hard incorrect info on using env variables
 - Added check if `wallpaper-bank` already installed and current
@@ -118,6 +123,9 @@
 
 ## Added:
 
+- Script `Fix-Fedora-45-overview.sh`
+  - The QT libs require `quickshell-git` to resolve errors
+    - `qs: symbol lookup error: qs: undefined symbol: _ZN23QUntypedPropertyBindingC1EP23QPropertyBindingPrivate, version Qt_6.11_PRIVATE_API`
 - Wlogout theme - `hadi493` adapted from `hadi493/wlogout` repo
   - Fully acreditied in source files
 - Wlogout theme from `hadi493` but icons from `LordWorm1996`
