@@ -6,7 +6,7 @@
 
 # Changelog — KoolDots
 
-## v2.3.27 **(Preview)**
+## v2.3.27
 
 ## Fixed:
 
@@ -90,6 +90,7 @@
 
 ## Updated:
 
+- `copy.sh` properly syncs quickshell apps w/o overwritting user apps/widgets
 - `copy.sh` express upgrade copies waybar files now
 - Rofi Emoji menu shows most recently used first
   - Thank you `@BenedettiLucca` for the PR
@@ -126,6 +127,8 @@
 
 ## Added:
 
+- A `UserConfig`, `UserScripts` patch system
+  - Will allow important updates w/o overwritting user changes
 - `submap` helper to make creating and managing submaps easier
   - Thank you `@Treinator` for the code
 - `submap` active indicator in Waybar

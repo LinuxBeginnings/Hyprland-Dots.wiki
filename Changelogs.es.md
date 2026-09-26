@@ -6,10 +6,11 @@
 
 # Registro de cambios (Changelog) — KoolDots
 
-## v2.3.27 **(Vista previa)**
+## v2.3.27
 
 ## Corregido:
 
+- `copy.sh` sincronizaba correctamente las aplicaciones de quickshell sin sobrescribir las aplicaciones o widgets del usuario.
 - Reemplazadas las llamadas a `io.open`/`io.popen` por la API de Lua
   - Esto evita bloqueos y congelamientos de Hyprland cuando el código está activo
     - Bloqueos/tirones observados en las transiciones de fondos de pantalla
@@ -88,6 +89,7 @@
 
 ## Actualizado:
 
+- Un sistema de parches para `UserConfig` y `UserScripts`: permitirá realizar actualizaciones importantes sin sobrescribir los cambios del usuario.
 - El menú de Rofi Emoji muestra primero los más usados recientemente
   - Gracias a `@BenedettiLucca` por el PR
 - Añadido `remember_window_size no` a `kitty.conf`
