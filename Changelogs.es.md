@@ -2,7 +2,7 @@
 
 > **Idiomas:** [English](./Changelogs) | [Español](./Changelogs.es)
 
-## 📅 **Actualizado: 25 de septiembre de 2026**
+## 📅 **Actualizado: 27 de septiembre de 2026**
 
 # Registro de cambios (Changelog) — KoolDots
 
@@ -86,6 +86,20 @@
 - `copy.sh` intentaba actualizar `~/.zprofile`
   - Sistemas NixOS con Home Manager utilizan enlaces físicos de solo lectura
   - Actualizado `copy.sh` para manejarlos y no salir con error
+- Limpieza de lint de los scripts de shell — todos los `*.sh` ahora pasan `shellcheck --severity=error`
+- `Polkit.sh` usaba `local` fuera de una función
+  - Bash lo rechazaba, por lo que el respaldo de Kvantum QML nunca se ejecutaba
+  - Ahora es una asignación simple para que `QT_STYLE_OVERRIDE=Fusion` se aplique cuando sea necesario
+- `Polkit-Diag.sh` nunca reportaba errores al escribir el override
+  - La redirección absorbía la salida del comando, así que `Details:` siempre quedaba vacío
+- La lista de emojis de `RofiEmoji.sh` hacía que el script no fuera analizable
+  - `bash -n`, shellcheck y shfmt fallaban con él
+  - La lista se movió a un here-doc entrecomillado; contenido sin cambios
+- `RofiThemeSelector-modified.sh` volvía a dividir rutas de temas con espacios
+  - El flag del tema ahora se pasa como array en lugar de una cadena que se re-divide
+- El mensaje de salida de `KeyboardLayout.sh` mezclaba `$@` dentro de una cadena entrecomillada
+- Vistas previas de GIF en `HyprlockWallpaperSelect.sh` y `WallpaperSelect.sh`
+  - `"$pic_path[0]"` ahora es `${pic_path}[0]` para que el selector de fotogramas de ImageMagick sea inequívoco
 
 ## Actualizado:
 
