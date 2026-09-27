@@ -49,6 +49,7 @@ Ahora puede utilizar el comando anterior para clonar automáticamente los script
 
 - **[Agregar aplicaciones a user_startup.lua](./HOWTO-Add-Apps-To-user_startup.lua.es)** ([English](./HOWTO-Add-Apps-To-user_startup.lua))
 - **[Cambiar atajos de teclado](./HOWTO-Change-Keybindgs.es)** ([English](./HOWTO-Change-Keybindgs))
+- **[Submaps (usar la plantilla de Submap)](./HOWTO-Use-Submap-template.es)** ([English](./HOWTO-Use-Submap-template))
 - **[Configurar monitores](./HOWTO-monitors.lua.es)** ([English](./HOWTO-monitors.lua))
 - **[Personalizar temas, iconos y cursores](./HOWTO-Override-Theme-and-Icons.es)** ([English](./HOWTO-Override-Theme-and-Icons))
 - **[Configurar decoraciones de ventana](./HOWTO-user_decorations.lua.es)** ([English](./HOWTO-user_decorations.lua))
