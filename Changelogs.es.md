@@ -6,6 +6,33 @@
 
 # Registro de cambios (Changelog) — KoolDots
 
+## v2.3.27.1
+
+## Corregido:
+
+- La ruta de `swaync` no se corregía en las actualizaciones
+  - El `style.css` de swaync es un archivo propiedad del usuario que nunca se sobrescribe al actualizar, así que la corrección del repositorio nunca llegaba a las instalaciones existentes y swaync volvía en silencio a sus colores predeterminados
+  - Se añadió un parche (`patches/30-swaync-wallust-import.sh`) para reescribir el `@import` de Wallust en las actualizaciones
+- Waybar conservaba los colores del fondo de pantalla anterior tras cambiar de fondo
+  - Causa raíz: Waybar sólo vuelve a leer su hoja de estilos cuando se recarga, y `WallustSwww.sh` nunca lo notificaba - el script reescribía `colors-waybar.css` y aplicaba los bordes de Hyprland en el propio proceso, así que los bordes seguían el fondo de pantalla mientras la barra se quedaba con la paleta anterior
+  - Se nota sobre todo en la rotación automática de fondos (`WallpaperAutoChange.sh` -> `RefreshNoWaybar.sh`, que por diseño no toca Waybar) y en `WallpaperEffects.sh` / `WallpaperDaemon.sh`, que no ejecutaban ninguna actualización
+  - `WallustSwww.sh` ahora recarga la barra en ejecución cuando la paleta ya está escrita (`waybar-msg cmd reload`, con `SIGUSR2` como alternativa); si la barra no está en ejecución, el arranque se deja a `WaybarStartup.sh`, y la recarga es una señal, no un reinicio
+- Importaciones obsoletas de Wallust en los estilos instalados de Waybar podían sobrevivir a las actualizaciones
+  - `copy.sh` actualiza `~/.config/hypr/waybar` (con reparación automática de rutas obsoletas), pero la acción de actualización del menú sólo hace `pull` del repositorio y ejecuta los parches
+  - Añadido `patches/40-waybar-wallust-import.sh`, que repara las rutas `@import` de Wallust heredadas o con doble anidamiento en los estilos instalados de Waybar: el mismo tipo de fallo que tenía swaync
+- Las reglas explícitas por salida de monitor se sobrescribían al iniciar sesión y al conectar pantallas
+  - `UserConfigs/user_laptops.lua` aplicaba un respaldo sintético "preferred" a toda pantalla que no estuviera listada en `UserConfigs/monitors.lua`, y esa pasada se ejecuta al final en `hyprland.start` / `monitor.added` / `monitor.removed`, así que reemplazaba en silencio reglas explícitas como `Virtual-1 = 1920x1080@60`
+  - `user_laptops.lua` ahora resuelve primero las anulaciones del usuario y recurre después a las reglas explícitas por salida de `hypr/lua/monitors.lua`; los comodines del archivo del sistema se dejan a la cadena de respaldo propia de Hyprland
+  - Añadido `patches/50-monitor-layout-override.sh`, que aplica el mismo cambio a las copias instaladas (`copy.sh` protege los archivos existentes de `UserConfigs`) y deja el archivo intacto si no coincide con la estructura esperada
+
+## Actualizado:
+
+- Documentación sobre el traslado de Waybar a `~/.config/hypr/waybar` y sus consecuencias
+  - `docs/HOWTO-Migrate-Waybar-To-Hypr` (en inglés y español): profundidad correcta de `@import` para cada archivo, migración automática y manual, y por qué la barra necesita una recarga para tomar los colores nuevos
+  - `docs/Patching-UserConfigs.md` ahora documenta que los parches pueden apuntar a cualquier archivo de configuración del usuario, no sólo a `hypr/UserConfigs` / `hypr/UserScripts`
+
+---
+
 ## v2.3.27
 
 ## Corregido:

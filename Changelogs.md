@@ -6,6 +6,33 @@
 
 # Changelog — KoolDots
 
+## v2.3.27.1
+
+## Fixed:
+
+- swaync path wasn't corrected on updates
+  - swaync's `style.css` is a user-owned file that is never overwritten on upgrade, so the repo-side fix never reached existing installs and swaync silently fell back to its default colors
+  - Added a patch (`patches/30-swaync-wallust-import.sh`) to rewrite the Wallust `@import` on updates
+- Waybar kept the old wallpaper's colors after a wallpaper change
+  - Root cause: Waybar only re-reads its stylesheet when it is reloaded, and `WallustSwww.sh` never signalled it - the script rewrote `colors-waybar.css` and applied the Hyprland borders in-process, so borders followed the wallpaper while the bar stayed on the previous palette
+  - Most visible on the automatic wallpaper rotation (`WallpaperAutoChange.sh` -> `RefreshNoWaybar.sh`, which deliberately does not touch Waybar) and on `WallpaperEffects.sh` / `WallpaperDaemon.sh`, which ran no refresh at all
+  - `WallustSwww.sh` now reloads a running bar once the palette is written (`waybar-msg cmd reload`, falling back to `SIGUSR2`); a missing bar is still left to `WaybarStartup.sh`, and the reload is a signal, not a restart
+- Stale Wallust imports in installed Waybar styles could survive updates
+  - `copy.sh` refreshes `~/.config/hypr/waybar` (with a stale-path auto-repair), but the menu's update action only pulls the repo and runs patches
+  - Added `patches/40-waybar-wallust-import.sh`, which repairs legacy/doubly-nested Wallust `@import` paths in the installed Waybar styles - the same class of breakage swaync had
+- Explicit per-output monitor rules were overridden at login and on hotplug
+  - `UserConfigs/user_laptops.lua` applied a synthetic "preferred" fallback to every display that was not listed in `UserConfigs/monitors.lua`, and that pass runs last on `hyprland.start` / `monitor.added` / `monitor.removed`, so it silently replaced explicit rules such as `Virtual-1 = 1920x1080@60`
+  - `user_laptops.lua` now resolves the user overrides first and falls back to explicit per-output rules from `hypr/lua/monitors.lua`; the system file's wildcards are left to Hyprland's own fallback chain
+  - Added `patches/50-monitor-layout-override.sh`, which applies the same change to installed copies (`copy.sh` protects existing `UserConfigs` files) and leaves the file untouched if it does not match the expected layout
+
+## Updated:
+
+- Docs for the Waybar -> `~/.config/hypr/waybar` move and its fallout
+  - `docs/HOWTO-Migrate-Waybar-To-Hypr` (English and Spanish): correct `@import` depth per file, automatic and manual migration, and why the bar needs a reload to pick up new colors
+  - `docs/Patching-UserConfigs.md` now documents that patches may target any user-owned config file, not just `hypr/UserConfigs` / `hypr/UserScripts`
+
+---
+
 ## v2.3.27
 
 ## Fixed:
