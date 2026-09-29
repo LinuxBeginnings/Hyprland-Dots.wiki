@@ -2,9 +2,25 @@
 
 > **Languages:** [English](./Changelogs) | [Español](./Changelogs.es)
 
-## 📅 **Updated: Sep 27th, 2026**
+## 📅 **Updated: Sep 28th, 2026**
 
 # Changelog — KoolDots
+
+## v2.3.27.2
+
+## Fixed:
+
+- Suspend was delayed by ~30 s on every suspend, caused by `hypridle`
+  - `systemd-logind` logged `Delay lock is active (UID 1000/... PID .../hypridle) but inhibitor timeout is reached`, so logind waited out the whole `InhibitDelayMaxSec` (30s on Ubuntu, 5s upstream) before suspending
+  - Root cause: hypridle releases its logind sleep "delay" inhibitor only once `before_sleep_cmd` returns, and `before_sleep_cmd = loginctl lock-session` blocks when the session lock is never acknowledged (a stale `hyprlock` instance had been running for 42 hours)
+  - `before_sleep_cmd` now runs the lock in the background so the inhibitor is released immediately; `patches/25-hypridle-suspend-delay.sh` migrates existing installs and leaves a custom command untouched
+  - Verified: the delay dropped from ~30 s to ~0.5 s, with no inhibitor-timeout message, and the session is still locked on resume
+- Duplicate `hypridle` daemons could also delay suspend
+  - Each instance registers its own logind sleep "delay" inhibitor, so two doubled the suspend path's inhibitor handling; a second daemon appeared wherever the distribution's `hypridle.service` was already active and `startup.lua` also launched a bare `hypridle`
+  - `startup.lua` now calls `HypridleStartup.sh`, which starts hypridle once (preferring the systemd user unit) and terminates any stray duplicate daemon, keeping the unit-owned instance
+  - `patches/25-hypridle-suspend-delay.sh` installs that helper and runs it once, so an already-running session is de-duplicated without a re-login
+
+---
 
 ## v2.3.27.1
 
