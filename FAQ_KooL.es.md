@@ -1,9 +1,8 @@
 <!--toc:start-->
 - [Bienvenido a las preguntas frecuentes, consejos y trucos de KooL's Dots](#bienvenido-a-las-preguntas-frecuentes-consejos-y-trucos-de-kools-dots)
 - [Instalación y Configuración](#instalación-y-configuración)
-  - [Las configuraciones se dividen en archivos modulares de Hyprland](#las-configuraciones-se-dividen-en-archivos-modulares-de-hyprland)
+  - [Las configuraciones se dividen en archivos Lua modulares](#las-configuraciones-se-dividen-en-archivos-lua-modulares)
   - [El soporte para máquinas virtuales (VM) es variable; QEMU/Libvirt funciona mejor](#el-soporte-para-máquinas-virtuales-vm-es-variable-qemulibvirt-funciona-mejor)
-    - [Passthrough de teclado para VM](#passthrough-de-teclado-para-vm)
   - [El bloqueo automático de pantalla está habilitado por defecto](#el-bloqueo-automático-de-pantalla-está-habilitado-por-defecto)
   - [Quick Editor utiliza su EDITOR predeterminado y se puede cambiar](#quick-editor-utiliza-su-editor-predeterminado-y-se-puede-cambiar)
   - [Conflictos de atajos de teclado](#conflictos-de-atajos-de-teclado)
@@ -34,14 +33,23 @@ Ejemplo: `cp archivo.conf archivo.bak`
 
 ## Instalación y Configuración
 
-### Las configuraciones se dividen en archivos modulares de Hyprland
+### Las configuraciones se dividen en archivos Lua modulares
 
-Colocar todo en un solo archivo generaría miles de líneas, dificultando la navegación. En su lugar, divido los componentes — variables, configuraciones, decoraciones, animaciones, etc. tienen su propio archivo.
+Colocar todo en un solo archivo generaría miles de líneas, dificultando la navegación. En su lugar, divido los componentes — variables de entorno, configuraciones, decoraciones, animaciones, etc. tienen su propio archivo.
 
-Los nombres de los archivos son autoexplicativos: `WindowRules.conf` para reglas de ventana, `UserAnimations.conf` para animaciones, etc.  
-También hay notas explicativas en `hyprland.conf` para guiarle.
+Desde v2.3.26 la configuración de Hyprland es en Lua. `~/.config/hypr/hyprland.lua` es el punto de entrada, `~/.config/hypr/lua/` contiene los módulos del sistema, `~/.config/hypr/configs/` los valores predeterminados (`system_*.lua`) y `~/.config/hypr/UserConfigs/` sus propios archivos, que las actualizaciones nunca sobrescriben:
 
-Si no está seguro de dónde agregar algo, siempre puede añadirlo al final de `~/.config/hypr/hyprland.conf`. Hyprland carga todo y lo que se añade al final tiene prioridad.
+- `user_env.lua` — variables de entorno
+- `user_settings.lua` — entrada, teclado y ajustes generales
+- `user_decorations.lua` — bordes, desenfoque, opacidad
+- `user_animations.lua` — animaciones
+- `user_keybinds.lua` — sus atajos de teclado
+- `user_window_rules.lua`, `user_layer_rules.lua` — reglas de ventanas y de capas
+- `user_startup.lua` — comandos de inicio automático
+- `laptops.lua`, `monitors.lua`, `workspaces.lua` — configuración por equipo y monitores
+- `user_defaults.lua` — aplicaciones predeterminadas (terminal, gestor de archivos, editor, buscador)
+
+Los nombres son autoexplicativos y lo que se añade al final tiene prioridad. Consulte **[Estructura de configuración y migración de Hyprlang a Lua](./HOWTO-Configuration-Structure.es)** para el diseño completo, la correspondencia de archivos y el proceso de migración.
 
 Los archivos de configuración de *Hyprland* están en `~/.config/hypr/`. Puede verlos con `SUPER + SHIFT + E`.
 
@@ -52,28 +60,24 @@ El rendimiento en máquinas virtuales puede variar. Sin embargo, si decide proba
 Si desea probar en una máquina virtual, se recomienda usar QEMU con Libvirt.  
 Aquí hay una lista de clientes libvirt para gestionar virtualización en QEMU: [Enlace a Arch Wiki](https://wiki.archlinux.org/title/Libvirt#Client).
 
-#### Passthrough de teclado para VM
-
-`kb_passthrough` está deshabilitado por defecto. Para rehabilitarlo, edite `~/.config/hypr/UserConfigs/UserKeybinds.conf`. En la parte inferior verá la sección de Keyboard passthrough.
-
 ### El bloqueo automático de pantalla está habilitado por defecto
 
 Por defecto, la pantalla se bloqueará tras 10 minutos de inactividad.  
 Para cambiar esta configuración, edite `~/.config/hypr/hypridle.conf`.  
 Si no desea el bloqueo automático de pantalla:  
-Edite `~/.config/hypr/UserConfigs/Startup_Apps.conf` y comente o elimine la línea `exec-once = hypridle -q`.  
+comente la entrada `HypridleStartup.sh` en `~/.config/hypr/lua/startup.lua`.  
 Alternativamente, active el inhibidor de inactividad en su Waybar (el icono correspondiente).
 
 ### Quick Editor utiliza su EDITOR predeterminado y se puede cambiar
 
 Configure su editor de texto predeterminado:  
-Edite `~/.config/hypr/UserConfigs/01-UserDefaults.conf`, modifique la línea `env = EDITOR, vim` y reemplace `vim` con su editor de texto preferido.
+Edite `~/.config/hypr/UserConfigs/user_defaults.lua` y ajuste `KOOLDOTS_DEFAULTS.edit = "vim"`, reemplazando `vim` con su editor de texto preferido. Los mismos valores están disponibles en `SUPER + SHIFT + E` → **Manage User Defaults**.
 
 ### Conflictos de atajos de teclado
 
-Asegúrese de que sus atajos no entren en conflicto con otros predefinidos en `~/.config/hypr/configs/Keybinds.conf`.  
+Asegúrese de que sus atajos no entren en conflicto con otros predefinidos en `~/.config/hypr/configs/system_keybinds.lua`.  
 Si considera que se debe modificar algún atajo predefinido debido a conflictos con atajos globales, coméntelo en GitHub o en nuestro servidor de Discord.  
-Agregue sus propios atajos en `~/.config/hypr/UserConfigs/UserKeybinds.conf`.
+Agregue sus propios atajos en `~/.config/hypr/UserConfigs/user_keybinds.lua`.
 
 ### Se pueden agregar distribuciones de teclado adicionales en User Settings
 
@@ -89,11 +93,11 @@ Asegúrese también de tener habilitado el locale correspondiente en su sistema.
 
 A partir de Hyprland-Dots v2.3.8, si opta por el tema GTK, se utilizará por defecto el cursor Bibata Ice con hyprcursor.  
 Para cambiar el cursor, descargue y extraiga un cursor en `~/.icons` y configúrelo con `nwg-look`.  
-Si también utiliza hyprcursor, edite `~/.config/hypr/UserConfigs/ENVariables.conf` y configure las siguientes líneas:
+Si también utiliza hyprcursor, edite `~/.config/hypr/UserConfigs/user_env.lua` y configure las siguientes líneas:
 
-```ini
-env = HYPRCURSOR_THEME,Bibata-Modern-Ice
-env = HYPRCURSOR_SIZE,24
+```lua
+hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
+hl.env("HYPRCURSOR_SIZE", "24")
 ```
 
 Consulte [`HyprCursor - Hyprland wiki`](https://wiki.hyprland.org/Hypr-Ecosystem/hyprcursor/).
@@ -101,7 +105,7 @@ Consulte [`HyprCursor - Hyprland wiki`](https://wiki.hyprland.org/Hypr-Ecosystem
 ### Los bordes arcoíris son opcionales y fáciles de desactivar
 
 En KooL's Dots v2.3.4, los colores del arcoíris solo se muestran en la ventana activa. Si desea colores arcoíris en todas las ventanas como antes, edite `~/.config/hypr/UserScripts/RainbowBorders.sh`.  
-La forma más sencilla de desactivarlos es renombrar `~/.config/hypr/UserScripts/RainbowBorders.sh` a `~/.config/hypr/UserScripts/RainbowBorders.bak.sh`. Luego edite `~/.config/hypr/UserConfigs/Startup_Apps.conf` y comente (añada `#`) o elimine la línea `exec-once = $UserScripts/RainbowBorders.sh`.  
+La forma más sencilla de desactivarlos es renombrar `~/.config/hypr/UserScripts/RainbowBorders.sh` a `~/.config/hypr/UserScripts/RainbowBorders.bak.sh`. Luego comente (o elimine) la entrada `RainbowBorders.sh` en `~/.config/hypr/lua/startup.lua`.  
 Para restaurar la función, vuelva a renombrar el archivo a `RainbowBorders.sh` y presione `SUPER + ALT + R` para recargar.
 
 ### Las animaciones de Hyprland se controlan por menú y son personalizables
@@ -109,7 +113,7 @@ Para restaurar la función, vuelva a renombrar el archivo a `RainbowBorders.sh` 
 A partir de Hyprland Dots v3.3.10 se introdujo el menú de animaciones.  
 Presione `SUPER + SHIFT + A` para abrir el menú.  
 Puede agregar sus propias animaciones en `~/.config/hypr/animations/` y seleccionarlas mediante `SUPER + SHIFT + A`.  
-También puede editar `~/.config/hypr/UserConfigs/UserAnimations.conf` o usar `SUPER + SHIFT + E` → Animations.
+También puede editar `~/.config/hypr/UserConfigs/user_animations.lua` o usar `SUPER + SHIFT + E` → Animations.
 
 ### Pokemon colorscripts
 

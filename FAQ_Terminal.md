@@ -21,7 +21,7 @@ The configuration file is located at `~/.config/fastfetch`.
 ## Changing Kitty to another terminal
 
 1. Implement the changes shown in [this commit](https://github.com/LinuxBeginnings/Hyprland-Dots/commit/51b04af8b39201a86d1c095bde51d4019ccef796).
-2. Change the default `$term` value in `~/.config/hypr/UserConfigs/01-UserDefaults.conf`.
+2. Change the default terminal in `~/.config/hypr/UserConfigs/user_defaults.lua` (`KOOLDOTS_DEFAULTS.term = "ghostty"`).
 3. Refresh Waybar and Hyprland with `SUPER + ALT + R`.
 
 ## Animated cursor on Kitty

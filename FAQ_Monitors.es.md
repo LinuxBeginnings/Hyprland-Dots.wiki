@@ -26,21 +26,31 @@
 
 ### Ajustar resolución del monitor, tasa de refresco, etc.
 
-Puede editar manualmente `~/.config/hypr/monitors.conf` o usar `nwg-displays`.  
+Puede editar manualmente `~/.config/hypr/UserConfigs/monitors.lua` o usar `nwg-displays`.  
 Inicie `nwg-displays` desde el menú Rofi (`SUPER + D`) o mediante el Menú de configuración de KooL (`SUPER + SHIFT + E`).
 
 ### Sintaxis de configuración de monitores
 
 El formato general para una entrada de monitor es:
 
-```ini
-monitor = nombre, resolución, posición, escala
+```lua
+hl.monitor({
+    output = "nombre",
+    mode = "resolución",
+    position = "posición",
+    scale = "escala",
+})
 ```
 
 Ejemplo común para un solo monitor:
 
-```ini
-monitor = DP-1, 1920x1080@144, 0x0, 1
+```lua
+hl.monitor({
+    output = "DP-1",
+    mode = "1920x1080@144",
+    position = "0x0",
+    scale = "1",
+})
 ```
 
 Esto configura `DP-1` a 1920×1080 a 144 Hz, posicionado en la esquina superior izquierda (0x0) con una escala de 1 (sin escalado).
@@ -65,14 +75,22 @@ hyprctl monitors all
 
 Ejemplo usando valores especiales:
 
-```ini
-monitor = DP-1, preferred, auto, 1
+```lua
+hl.monitor({
+    output = "DP-1",
+    mode = "preferred",
+    position = "auto",
+    scale = "1",
+})
 ```
 
 #### Deshabilitar un monitor
 
-```ini
-monitor = HDMI-A-1, disable
+```lua
+hl.monitor({
+    output = "HDMI-A-1",
+    disabled = true,
+})
 ```
 
 > [!NOTE]
@@ -81,8 +99,13 @@ monitor = HDMI-A-1, disable
 
 #### Regla comodín para monitores desconocidos
 
-```ini
-monitor = , preferred, auto, 1
+```lua
+hl.monitor({
+    output = "",
+    mode = "preferred",
+    position = "auto",
+    scale = "1",
+})
 ```
 
 Esto garantiza que cualquier monitor recién conectado obtenga una configuración predeterminada sensata en lugar de ser ignorado.
@@ -91,9 +114,20 @@ Esto garantiza que cualquier monitor recién conectado obtenga una configuració
 
 Para una configuración de dos monitores lado a lado (DP-1 a la izquierda, HDMI-A-1 a la derecha):
 
-```ini
-monitor = DP-1,     1920x1080@144, 0x0,    1
-monitor = HDMI-A-1, 1920x1080@60,  1920x0, 1
+```lua
+hl.monitor({
+    output = "DP-1",
+    mode = "1920x1080@144",
+    position = "0x0",
+    scale = "1",
+})
+
+hl.monitor({
+    output = "HDMI-A-1",
+    mode = "1920x1080@60",
+    position = "1920x0",
+    scale = "1",
+})
 ```
 
 La posición `1920x0` ubica el segundo monitor inmediatamente a la derecha del primero.  
@@ -101,48 +135,65 @@ Las posiciones se expresan en **píxeles lógicos** (después de aplicar el esca
 
 Para una disposición vertical (DP-1 arriba, HDMI-A-1 abajo):
 
-```ini
-monitor = DP-1,     1920x1080@144, 0x0,    1
-monitor = HDMI-A-1, 1920x1080@60,  0x1080, 1
+```lua
+hl.monitor({
+    output = "DP-1",
+    mode = "1920x1080@144",
+    position = "0x0",
+    scale = "1",
+})
+
+hl.monitor({
+    output = "HDMI-A-1",
+    mode = "1920x1080@60",
+    position = "0x1080",
+    scale = "1",
+})
 ```
 
 > [!TIP]
-> Use `nwg-displays` (`SUPER + D` → búscalo, o `SUPER + SHIFT + E` → Monitor Profiles) para configurar monitores gráficamente. Escribe directamente en `~/.config/hypr/monitors.conf`.
+> Use `nwg-displays` (`SUPER + D` → búscalo, o `SUPER + SHIFT + E` → Monitor Profiles) para configurar monitores gráficamente. Escribe directamente en `~/.config/hypr/UserConfigs/monitors.lua`.
 
 ### Escalado fraccional (HiDPI)
 
-Establezca el factor de escala como cuarto argumento:
+Establezca el valor de `scale`. Valores comunes:
 
-```ini
-# Escalado 2× (HiDPI, ej. pantalla 4K a 1080p efectivo)
-monitor = DP-1, 3840x2160@60, 0x0, 2
+```lua
+-- Escalado 2× (HiDPI, ej. pantalla 4K a 1080p efectivo)
+hl.monitor({ output = "DP-1", mode = "3840x2160@60", position = "0x0", scale = "2" })
 
-# Escalado 1.5×
-monitor = DP-1, 2560x1440@144, 0x0, 1.5
+-- Escalado 1.5×
+hl.monitor({ output = "DP-1", mode = "2560x1440@144", position = "0x0", scale = "1.5" })
 
-# Escalado 1.25×
-monitor = HDMI-A-1, 1920x1080@60, 0x0, 1.25
+-- Escalado 1.25×
+hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@60", position = "0x0", scale = "1.25" })
 ```
 
 > [!WARNING]
 > El escalado fraccional (valores no enteros como 1.25, 1.5) puede causar borrosidad en aplicaciones XWayland.  
-> Hyprland utiliza `xwayland:force_zero_scaling` para mitigar esto — consulte `~/.config/hypr/UserConfigs/UserSettings.conf`.
+> Hyprland utiliza `xwayland:force_zero_scaling` para mitigar esto — consulte `~/.config/hypr/UserConfigs/user_settings.lua`.
 
 #### Flujo de trabajo recomendado para HiDPI
 
-1. Establezca `scale` en `monitors.conf` al valor deseado (ej. `1.5` o `2`).
+1. Establezca `scale` en `UserConfigs/monitors.lua` al valor deseado (ej. `1.5` o `2`).
 2. Ajuste el tamaño de fuente y DPI de GTK con `nwg-look`.
 3. Ajuste el escalado de fuentes en la pestaña **Font** de `nwg-look`.
 4. Para aplicaciones Qt, utilice `qt5ct` / `qt6ct` y `Kvantum`.
-5. Ajuste el tamaño de fuentes de Waybar en `~/.config/waybar/styles/` (no en `styles.css`, que es un symlink).
+5. Ajuste el tamaño de fuentes de Waybar en `~/.config/hypr/waybar/style/`.
 6. Para Kitty, edite `~/.config/kitty/kitty.conf`.
 
 ### Rotación de monitor
 
-Utilice el argumento adicional `transform`:
+Utilice el campo `transform`:
 
-```ini
-monitor = DP-1, 1920x1080@60, 0x0, 1, transform, 1
+```lua
+hl.monitor({
+    output = "DP-1",
+    mode = "1920x1080@60",
+    position = "0x0",
+    scale = "1",
+    transform = "1",
+})
 ```
 
 | Valor | Rotación |
@@ -158,25 +209,37 @@ monitor = DP-1, 1920x1080@60, 0x0, 1, transform, 1
 
 ### Argumentos adicionales
 
-Los argumentos adicionales se agregan después de la escala:
+Los argumentos adicionales son campos extra en la misma tabla:
 
-```ini
-monitor = nombre, resolución, posición, escala[, palabra_clave, valor ...]
+```lua
+hl.monitor({
+    output = "nombre",
+    mode = "resolución",
+    position = "posición",
+    scale = "escala",
+    -- palabra_clave = valor, ...
+})
 ```
 
-Argumentos comunes:
+Campos extra comunes:
 
-| Palabra clave | Ejemplo | Descripción |
+| Campo | Ejemplo | Descripción |
 |---|---|---|
-| `mirror` | `mirror, DP-1` | Reflejar otro monitor en este |
-| `vrr` | `vrr, 1` | Habilitar tasa de refresco variable (FreeSync / G-Sync) |
-| `bitdepth` | `bitdepth, 10` | Habilitar color de 10 bits |
-| `transform` | `transform, 1` | Rotar el monitor |
+| `mirror` | `mirror = "DP-1"` | Reflejar otro monitor en este |
+| `vrr` | `vrr = "1"` | Habilitar tasa de refresco variable (FreeSync / G-Sync) |
+| `bitdepth` | `bitdepth = "10"` | Habilitar color de 10 bits |
+| `transform` | `transform = "1"` | Rotar el monitor |
 
-Ejemplo combinando varios argumentos:
+Ejemplo combinando varios campos:
 
-```ini
-monitor = DP-1, 2560x1440@165, 0x0, 1.5, vrr, 1, bitdepth, 10
+```lua
+hl.monitor({
+    output = "DP-1",
+    mode = "2560x1440@165",
+    position = "0x0",
+    scale = "1.5",
+    bitdepth = "10",
+})
 ```
 
 > [!NOTE]
@@ -184,27 +247,27 @@ monitor = DP-1, 2560x1440@165, 0x0, 1.5, vrr, 1, bitdepth, 10
 
 ### Asignar espacios de trabajo a monitores
 
-Utilice reglas `workspace` en `~/.config/hypr/UserConfigs/WorkspaceRules.conf`:
+Utilice entradas `hl.workspace_rule({...})` en `~/.config/hypr/UserConfigs/workspaces.lua`:
 
-```ini
-workspace = 1, monitor:DP-1
-workspace = 2, monitor:DP-1
-workspace = 3, monitor:HDMI-A-1
-workspace = 4, monitor:HDMI-A-1
+```lua
+hl.workspace_rule({ workspace = "1", monitor = "DP-1" })
+hl.workspace_rule({ workspace = "2", monitor = "DP-1" })
+hl.workspace_rule({ workspace = "3", monitor = "HDMI-A-1" })
+hl.workspace_rule({ workspace = "4", monitor = "HDMI-A-1" })
 ```
 
 ### Guardar perfiles de monitores
 
-Después de ajustar sus monitores, copie `~/.config/hypr/monitors.conf` dentro de  
+Después de ajustar sus monitores, copie `~/.config/hypr/UserConfigs/monitors.lua` dentro de  
 `~/.config/hypr/Monitor_Profiles/` con el nombre que desee.  
 Recargue perfiles desde el Menú de configuración de KooL (`SUPER + SHIFT + E`) → **Monitor Profiles**.
 
 > [!TIP]
-> NO elimine `~/.config/hypr/Monitor_Profiles/default.conf` para poder restaurarlo siempre si es necesario.
+> NO elimine `~/.config/hypr/Monitor_Profiles/default.lua` para poder restaurarlo siempre si es necesario.
 
 ### Portátiles con tapa cerrada pueden reactivar la pantalla tras cambios
 
-Consulte las notas en `Laptops.conf` y `LaptopDisplay.conf` en `~/.config/hypr/UserConfigs/`.  
+Consulte `~/.config/hypr/UserConfigs/user_laptops.lua` para el comportamiento con la tapa cerrada.  
 Una solución si tiene monitor externo: duplique (mirror) la pantalla del portátil al monitor externo.
 
 ### El control de brillo del portátil puede requerir ajustes específicos

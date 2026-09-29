@@ -10,7 +10,7 @@ Los fondos dinámicos claros y oscuros se almacenan en `~/Pictures/wallpapers/Dy
 ## Carga lenta del menú de fondos de pantalla
 
 Rofi debe cargar cada imagen antes de mostrarla, lo que puede demorar un poco.  
-Administradores de fondos de terceros como `waypaper` o `waytrogen` pre-almacenan en caché las imágenes para una carga más rápida. Para utilizar uno, instálelo y actualice los atajos en `~/.config/hypr/UserConfigs/UserKeybinds.conf`.
+Administradores de fondos de terceros como `waypaper` o `waytrogen` pre-almacenan en caché las imágenes para una carga más rápida. Para utilizar uno, instálelo y actualice los atajos en `~/.config/hypr/UserConfigs/user_keybinds.lua`.
 
 ## Cambiar el fondo de Hyprlock
 
@@ -24,7 +24,7 @@ Para hacer que el fondo de Hyprlock siga siempre su fondo de pantalla actual, ac
 ## Cambio automático de fondo de pantalla
 
 Esta función está deshabilitada por defecto. Para habilitarla:
-1. Edite `~/.config/hypr/UserConfigs/Startup_Apps.conf`.
-2. Descomente la línea `exec-once = $SwwwRandom $WallpaperPath`.
+1. Edite `~/.config/hypr/lua/startup.lua`.
+2. Descomente la entrada de `WallpaperAutoChange.sh` (`-- exec_once(scriptsDir .. "/WallpaperAutoChange.sh " .. wallDir)`).
 
-Por defecto, el fondo de pantalla cambia cada 30 minutos. Tenga en cuenta que los cambios automáticos de fondo no recargan Waybar automáticamente. Para aplicar los nuevos colores de `wallust` a Waybar, presione `SUPER + ALT + R`.
+Por defecto, el fondo de pantalla cambia cada 30 minutos. Los cambios automáticos refrescan los colores de Wallust y recargan Waybar en el sitio, así que la barra sigue la nueva paleta; presione `SUPER + ALT + R` si desea una recarga completa de todos modos.

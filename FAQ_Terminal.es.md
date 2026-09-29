@@ -21,7 +21,7 @@ El archivo de configuración se encuentra en `~/.config/fastfetch`.
 ## Cambiar Kitty por otro emulador de terminal
 
 1. Aplique los cambios mostrados en [este commit](https://github.com/LinuxBeginnings/Hyprland-Dots/commit/51b04af8b39201a86d1c095bde51d4019ccef796).
-2. Cambie el valor de `$term` predeterminado en `~/.config/hypr/UserConfigs/01-UserDefaults.conf`.
+2. Cambie la terminal predeterminada en `~/.config/hypr/UserConfigs/user_defaults.lua` (`KOOLDOTS_DEFAULTS.term = "ghostty"`).
 3. Recargue Waybar e Hyprland con `SUPER + ALT + R`.
 
 ## Cursor animado en Kitty

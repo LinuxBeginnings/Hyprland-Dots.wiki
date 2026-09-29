@@ -9,8 +9,8 @@
 
 Configuration files are located at:
 
-- `~/.config/hypr/configs/Keybinds.conf` (Default)
-- `~/.config/hypr/UserConfigs/UserKeybinds.conf` (User-defined)
+- `~/.config/hypr/configs/system_keybinds.lua` (Default)
+- `~/.config/hypr/UserConfigs/user_keybinds.lua` (User-defined)
 
 For more information on how to add or edit your own keybinds, please refer to the [KooL FAQ](./FAQ_KooL).
 

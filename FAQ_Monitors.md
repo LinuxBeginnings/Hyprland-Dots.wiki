@@ -26,21 +26,31 @@
 
 ### Adjusting Monitor Resolution, Refresh Rate, etc
 
-You can manually edit `~/.config/hypr/monitors.conf` or use `nwg-displays`.  
+You can manually edit `~/.config/hypr/UserConfigs/monitors.lua` or use `nwg-displays`.  
 Launch `nwg-displays` via the Rofi Menu (`SUPER + D`) or via the KooL Settings Menu (`SUPER + SHIFT + E`).
 
 ### Monitor Config Syntax
 
 The general format for a monitor entry is:
 
-```ini
-monitor = name, resolution, position, scale
+```lua
+hl.monitor({
+    output = "name",
+    mode = "resolution",
+    position = "position",
+    scale = "scale",
+})
 ```
 
 A common single-monitor example:
 
-```ini
-monitor = DP-1, 1920x1080@144, 0x0, 1
+```lua
+hl.monitor({
+    output = "DP-1",
+    mode = "1920x1080@144",
+    position = "0x0",
+    scale = "1",
+})
 ```
 
 This sets `DP-1` to 1920×1080 at 144 Hz, positioned at the top-left corner, with a scale of 1 (unscaled).
@@ -65,14 +75,22 @@ hyprctl monitors all
 
 Example using special values:
 
-```ini
-monitor = DP-1, preferred, auto, 1
+```lua
+hl.monitor({
+    output = "DP-1",
+    mode = "preferred",
+    position = "auto",
+    scale = "1",
+})
 ```
 
 #### Disabling a monitor
 
-```ini
-monitor = HDMI-A-1, disable
+```lua
+hl.monitor({
+    output = "HDMI-A-1",
+    disabled = true,
+})
 ```
 
 > [!NOTE]
@@ -81,8 +99,13 @@ monitor = HDMI-A-1, disable
 
 #### Catch-all for unknown monitors
 
-```ini
-monitor = , preferred, auto, 1
+```lua
+hl.monitor({
+    output = "",
+    mode = "preferred",
+    position = "auto",
+    scale = "1",
+})
 ```
 
 This ensures any newly connected monitor gets a sane default instead of being ignored.
@@ -91,9 +114,20 @@ This ensures any newly connected monitor gets a sane default instead of being ig
 
 For a dual-monitor setup side by side (DP-1 on the left, HDMI-A-1 on the right):
 
-```ini
-monitor = DP-1,     1920x1080@144, 0x0,    1
-monitor = HDMI-A-1, 1920x1080@60,  1920x0, 1
+```lua
+hl.monitor({
+    output = "DP-1",
+    mode = "1920x1080@144",
+    position = "0x0",
+    scale = "1",
+})
+
+hl.monitor({
+    output = "HDMI-A-1",
+    mode = "1920x1080@60",
+    position = "1920x0",
+    scale = "1",
+})
 ```
 
 The position `1920x0` places the second monitor immediately to the right of the first.  
@@ -101,48 +135,65 @@ Positions are in **logical pixels** (i.e. after scaling is applied).
 
 For a vertical stack (DP-1 on top, HDMI-A-1 below):
 
-```ini
-monitor = DP-1,     1920x1080@144, 0x0,    1
-monitor = HDMI-A-1, 1920x1080@60,  0x1080, 1
+```lua
+hl.monitor({
+    output = "DP-1",
+    mode = "1920x1080@144",
+    position = "0x0",
+    scale = "1",
+})
+
+hl.monitor({
+    output = "HDMI-A-1",
+    mode = "1920x1080@60",
+    position = "0x1080",
+    scale = "1",
+})
 ```
 
 > [!TIP]
-> Use `nwg-displays` (`SUPER + D` → search for it, or `SUPER + SHIFT + E` → Monitor Profiles) to set up multi-monitor layouts graphically. It writes directly to `~/.config/hypr/monitors.conf`.
+> Use `nwg-displays` (`SUPER + D` → search for it, or `SUPER + SHIFT + E` → Monitor Profiles) to set up multi-monitor layouts graphically. It writes directly to `~/.config/hypr/UserConfigs/monitors.lua`.
 
 ### Fractional Scaling (HiDPI)
 
-Set the scale factor as the 4th argument. Common values:
+Set the `scale` value. Common values:
 
-```ini
-# 2× scaling (HiDPI, e.g. 4K display at effective 1080p)
-monitor = DP-1, 3840x2160@60, 0x0, 2
+```lua
+-- 2× scaling (HiDPI, e.g. 4K display at effective 1080p)
+hl.monitor({ output = "DP-1", mode = "3840x2160@60", position = "0x0", scale = "2" })
 
-# 1.5× scaling
-monitor = DP-1, 2560x1440@144, 0x0, 1.5
+-- 1.5× scaling
+hl.monitor({ output = "DP-1", mode = "2560x1440@144", position = "0x0", scale = "1.5" })
 
-# 1.25× scaling
-monitor = HDMI-A-1, 1920x1080@60, 0x0, 1.25
+-- 1.25× scaling
+hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@60", position = "0x0", scale = "1.25" })
 ```
 
 > [!WARNING]
 > Fractional scaling (non-integer values like 1.25, 1.5) may cause blurry XWayland apps.  
-> Hyprland uses `xwayland:force_zero_scaling` to mitigate this — see `~/.config/hypr/UserConfigs/UserSettings.conf`.
+> Hyprland uses `xwayland:force_zero_scaling` to mitigate this — see `~/.config/hypr/UserConfigs/user_settings.lua`.
 
 #### HiDPI recommended workflow
 
-1. Set `scale` in `monitors.conf` to your preferred value (e.g. `1.5` or `2`)
+1. Set `scale` in `UserConfigs/monitors.lua` to your preferred value (e.g. `1.5` or `2`)
 2. Adjust GTK font size/DPI with `nwg-look`
 3. Tune font scaling in the **Font** tab of `nwg-look`
 4. For Qt apps, use `qt5ct` / `qt6ct` and `Kvantum`
-5. Adjust Waybar font sizes in `~/.config/waybar/styles/` (not `styles.css`, which is a symlink)
+5. Adjust Waybar font sizes in `~/.config/hypr/waybar/style/`
 6. For Kitty, edit `~/.config/kitty/kitty.conf`
 
 ### Monitor Rotation
 
-Use the `transform` extra argument:
+Use the `transform` field:
 
-```ini
-monitor = DP-1, 1920x1080@60, 0x0, 1, transform, 1
+```lua
+hl.monitor({
+    output = "DP-1",
+    mode = "1920x1080@60",
+    position = "0x0",
+    scale = "1",
+    transform = "1",
+})
 ```
 
 | Value | Rotation |
@@ -158,25 +209,37 @@ monitor = DP-1, 1920x1080@60, 0x0, 1, transform, 1
 
 ### Extra Arguments
 
-Extra arguments are appended after the scale:
+Extra arguments are additional fields in the same table:
 
-```ini
-monitor = name, resolution, position, scale[, keyword, value ...]
+```lua
+hl.monitor({
+    output = "name",
+    mode = "resolution",
+    position = "position",
+    scale = "scale",
+    -- keyword = value, ...
+})
 ```
 
-Common extra args:
+Common extra fields:
 
-| Keyword | Example | Description |
+| Field | Example | Description |
 |---|---|---|
-| `mirror` | `mirror, DP-1` | Mirror another monitor onto this one |
-| `vrr` | `vrr, 1` | Enable Variable Refresh Rate (FreeSync / G-Sync) |
-| `bitdepth` | `bitdepth, 10` | Enable 10-bit color |
-| `transform` | `transform, 1` | Rotate the monitor |
+| `mirror` | `mirror = "DP-1"` | Mirror another monitor onto this one |
+| `vrr` | `vrr = "1"` | Enable Variable Refresh Rate (FreeSync / G-Sync) |
+| `bitdepth` | `bitdepth = "10"` | Enable 10-bit color |
+| `transform` | `transform = "1"` | Rotate the monitor |
 
-Example combining multiple args:
+Example combining multiple fields:
 
-```ini
-monitor = DP-1, 2560x1440@165, 0x0, 1.5, vrr, 1, bitdepth, 10
+```lua
+hl.monitor({
+    output = "DP-1",
+    mode = "2560x1440@165",
+    position = "0x0",
+    scale = "1.5",
+    bitdepth = "10",
+})
 ```
 
 > [!NOTE]
@@ -184,27 +247,27 @@ monitor = DP-1, 2560x1440@165, 0x0, 1.5, vrr, 1, bitdepth, 10
 
 ### Assigning Workspaces to Monitors
 
-Use `workspace` rules in `~/.config/hypr/UserConfigs/WorkspaceRules.conf`:
+Use `hl.workspace_rule({...})` entries in `~/.config/hypr/UserConfigs/workspaces.lua`:
 
-```ini
-workspace = 1, monitor:DP-1
-workspace = 2, monitor:DP-1
-workspace = 3, monitor:HDMI-A-1
-workspace = 4, monitor:HDMI-A-1
+```lua
+hl.workspace_rule({ workspace = "1", monitor = "DP-1" })
+hl.workspace_rule({ workspace = "2", monitor = "DP-1" })
+hl.workspace_rule({ workspace = "3", monitor = "HDMI-A-1" })
+hl.workspace_rule({ workspace = "4", monitor = "HDMI-A-1" })
 ```
 
 ### Saving Monitor Profiles
 
-After you have adjusted your monitors, copy `~/.config/hypr/monitors.conf` into  
+After you have adjusted your monitors, copy `~/.config/hypr/UserConfigs/monitors.lua` into  
 `~/.config/hypr/Monitor_Profiles/` and name it as you wish.  
 Reload profiles via the KooL Settings Menu (`SUPER + SHIFT + E`) → **Monitor Profiles**.
 
 > [!TIP]
-> Do NOT delete `~/.config/hypr/Monitor_Profiles/default.conf` so you can always revert to it.
+> Do NOT delete `~/.config/hypr/Monitor_Profiles/default.lua` so you can always revert to it.
 
 ### Closed-Lid Laptops May Wake Display After Settings or Wallpaper Changes
 
-See notes on `Laptops.conf` and `LaptopDisplay.conf` in `~/.config/hypr/UserConfigs/`  
+See `~/.config/hypr/UserConfigs/user_laptops.lua` for the closed-lid behaviour  
 One solution if you have an external monitor: mirror your laptop display to the external monitor.
 
 ### Laptop Brightness Control May Need Driver-Specific Tweaks

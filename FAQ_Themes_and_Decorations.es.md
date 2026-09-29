@@ -11,10 +11,10 @@ Si ha instalado Hyprland junto a KDE/Plasma, consulte la página [Personalizaci�
 Se recomienda `nwg-look` para la configuración de GTK. Para aplicaciones QT, utilice `qt5ct` o `qt6ct`.
 
 Para usuarios de pantallas HiDPI:
-- Ajuste el escalado en `~/.config/hypr/monitors.conf` o use `nwg-displays`.
+- Ajuste el escalado en `~/.config/hypr/UserConfigs/monitors.lua` o use `nwg-displays`.
 - Ajuste el tamaño de fuente usando `nwg-look` (Configuración GTK).
 - Ajuste el escalado de fuentes en la pestaña **Font** en `nwg-look`.
-- Ajuste los tamaños de fuente de Waybar en `~/.config/waybar/styles/`.
+- Ajuste los tamaños de fuente de Waybar en `~/.config/hypr/waybar/style/`.
 - Ajuste el tamaño de fuente de Kitty en `~/.config/kitty/kitty.conf`.
 
 ## Temas de aplicaciones GTK y QT
@@ -48,15 +48,15 @@ Utilice el botón de tema claro/oscuro en Waybar o `nwg-look` para ajustar su co
 
 ## Ajustar la opacidad
 
-- Edite `~/.config/hypr/UserConfigs/UserDecorations.conf` para cambiar `inactive_opacity` (por defecto 0.9).
-- Deshabilite la opacidad por aplicación en `~/.config/hypr/UserConfigs/WindowRules.conf`.
+- Edite `~/.config/hypr/UserConfigs/user_decorations.lua` para cambiar `inactive_opacity` (por defecto 0.9).
+- Deshabilite la opacidad por aplicación en `~/.config/hypr/UserConfigs/user_window_rules.lua`.
 - Alterne temporalmente la opacidad de la ventana activa con `SUPER + ALT + O`.
 - Cambie la opacidad de Kitty en `~/.config/kitty/kitty.conf`.
 
 ## Cambiar colores de bordes y decoraciones
 
-Edite `~/.config/hypr/UserConfigs/UserDecorations.conf`.  
-Por defecto, los colores provienen de `wallust`. Para usar colores personalizados, comente la línea `source = $HOME/.config/hypr/wallust/wallust-hyprland.conf` y defina sus propios colores usando valores hexadecimales. Consulte la [Wiki de Hyprland](https://wiki.hyprland.org/Configuring/Variables) para más detalles.
+Edite `~/.config/hypr/UserConfigs/user_decorations.lua`.  
+Por defecto los colores provienen de `wallust`: `user_decorations_helper.lua` carga `~/.config/hypr/wallust/wallust-hyprland.conf` por usted. Para usar sus propios colores, reemplace `active_col` / `inactive_col` en los bloques `hl.config({...})` con valores hexadecimales. Consulte la [Wiki de Hyprland](https://wiki.hyprland.org/Configuring/Variables) para más detalles.
 
 > [!NOTE]
 > Debe desactivar los bordes arcoíris (Rainbow Borders) para que estos cambios surtan efecto.

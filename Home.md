@@ -60,6 +60,7 @@ It will clone the install scripts and start the `install.sh`.
 - **[Configure User Settings](./HOWTO-user_settings.lua)** ([En Español](./HOWTO-user_settings.lua.es))
 - **[Configure Window Rules](./HOWTO-user_window_rules.lua)** ([En Español](./HOWTO-user_window_rules.lua.es))
 - **[Upgrade Dotfiles](./HOWTO-Upgrade-Dotfiles)** ([En Español](./HOWTO-Upgrade-Dotfiles.es))
+- **[Configuration Structure & Hyprlang → Lua Migration](./HOWTO-Configuration-Structure)** ([En Español](./HOWTO-Configuration-Structure.es))
 - **[Waybar Customizing](./Customizing_waybar)** ([En Español](./Customizing_waybar.es))
 - **[Add Application Icons to Workspaces (ModulesWorkspaces)](./HOWTO-Add-New-Application-Icons-ModulesWorkspaces)** ([En Español](./HOWTO-Add-New-Application-Icons-ModulesWorkspaces.es))
 - **[QT APPS Theming](./Customizing_QT_APPS_theming)** ([En Español](./Customizing_QT_APPS_theming.es))

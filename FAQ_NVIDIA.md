@@ -22,7 +22,7 @@
 
 > [!NOTE]
 > There is no *official* Hyprland support for Nvidia hardware. These are community-gathered tips.
-> Environment variables are configured in `~/.config/hypr/UserConfigs/ENVariables.conf`
+> Environment variables are configured in `~/.config/hypr/UserConfigs/user_env.lua` with `hl.env("KEY", "VALUE")`
 > Official Hyprland Nvidia wiki: [wiki.hyprland.org/Nvidia](https://wiki.hyprland.org/Nvidia/)
 
 ## Driver Types
@@ -56,40 +56,40 @@ See the official wiki for full instructions: [Nvidia — Early KMS, modeset and 
 
 ## Environment Variables
 
-Edit `~/.config/hypr/UserConfigs/ENVariables.conf`. Enable/disable variables **one at a time** and reboot between changes — some combinations can prevent Hyprland from starting.
+Edit `~/.config/hypr/UserConfigs/user_env.lua`. Enable/disable variables **one at a time** and reboot between changes — some combinations can prevent Hyprland from starting.
 
 > [!CAUTION]
 > If Hyprland doesn't start after a change, press `CTRL + ALT + F2` (or F3) to log into TTY and revert the change. Test by typing `Hyprland` in TTY.
 
 ### Core Nvidia variables
 
-```ini
-env = LIBVA_DRIVER_NAME,nvidia       # Enable Nvidia hardware acceleration
-env = __GLX_VENDOR_LIBRARY_NAME,nvidia
-env = GBM_BACKEND,nvidia-drm         # Force GBM backend
+```lua
+hl.env("LIBVA_DRIVER_NAME", "nvidia")            -- Enable Nvidia hardware acceleration
+hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
+hl.env("GBM_BACKEND", "nvidia-drm")              -- Force GBM backend
 ```
 
 ### VRR / G-Sync / Adaptive Sync
 
-```ini
-env = __GL_GSYNC_ALLOWED,1           # Allow G-Sync on capable monitors
-env = __GL_VRR_ALLOWED,0             # Adaptive Sync — set to 0 to avoid game issues
+```lua
+hl.env("__GL_GSYNC_ALLOWED", "1")                -- Allow G-Sync on capable monitors
+hl.env("__GL_VRR_ALLOWED", "0")                  -- Adaptive Sync — set to 0 to avoid game issues
 ```
 
 ### Multi-GPU / Hybrid Graphics
 
-```ini
-# Set primary GPU explicitly (colon-separated list, first = primary)
-env = AQ_DRM_DEVICES,/dev/dri/card1:/dev/dri/card0
+```lua
+-- Set primary GPU explicitly (colon-separated list, first = primary)
+hl.env("AQ_DRM_DEVICES", "/dev/dri/card1:/dev/dri/card0")
 
-# Disable forcing linear modifiers on Multi-GPU buffers (may help Nvidia issues)
-env = AQ_FORCE_LINEAR_BLIT,0
+-- Disable forcing linear modifiers on Multi-GPU buffers (may help Nvidia issues)
+hl.env("AQ_FORCE_LINEAR_BLIT", "0")
 
-# Disable explicit syncing on multi-GPU buffers
-env = AQ_MGPU_NO_EXPLICIT,1
+-- Disable explicit syncing on multi-GPU buffers
+hl.env("AQ_MGPU_NO_EXPLICIT", "1")
 
-# Use legacy DRM interface instead of atomic mode setting — NOT recommended
-# env = AQ_NO_ATOMIC,1
+-- Use legacy DRM interface instead of atomic mode setting — NOT recommended
+-- hl.env("AQ_NO_ATOMIC", "1")
 ```
 
 ## Common Issues
@@ -98,8 +98,8 @@ env = AQ_MGPU_NO_EXPLICIT,1
 
 Electron and CEF apps flicker because they run in XWayland by default. To enable native Wayland:
 
-```ini
-env = ELECTRON_OZONE_PLATFORM_HINT,auto
+```lua
+hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 ```
 
 This works for Vesktop, VSCodium, Obsidian, and most Electron apps.
@@ -194,8 +194,8 @@ sudo pacman -S libva-nvidia-driver
 
 **Then add to your env vars:**
 
-```ini
-env = NVD_BACKEND,direct
+```lua
+hl.env("NVD_BACKEND", "direct")
 ```
 
 Firefox and Chromium have additional setup steps — see the [nvidia-vaapi-driver README](https://github.com/elFarto/nvidia-vaapi-driver).

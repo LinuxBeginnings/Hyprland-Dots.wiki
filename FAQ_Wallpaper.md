@@ -10,7 +10,7 @@ Dark and Light dynamic wallpapers are stored in `~/Pictures/wallpapers/Dynamic-W
 ## Slow loading of the Wallpaper Menu
 
 Rofi must load each picture before displaying it, which can take time.  
-Third-party wallpaper managers like `waypaper` or `waytrogen` pre-cache images for faster loading. To use one, install it and update the keybinds in `~/.config/hypr/UserConfigs/UserKeybinds.conf`.
+Third-party wallpaper managers like `waypaper` or `waytrogen` pre-cache images for faster loading. To use one, install it and update the keybinds in `~/.config/hypr/UserConfigs/user_keybinds.lua`.
 
 ## Changing the Hyprlock background
 
@@ -24,7 +24,7 @@ To make the Hyprlock background always follow your current wallpaper, update `~/
 ## Automatic wallpaper change
 
 This feature is disabled by default. To enable it:
-1. Edit `~/.config/hypr/UserConfigs/Startup_Apps.conf`.
-2. Uncomment the line `exec-once = $SwwwRandom $WallpaperPath`.
+1. Edit `~/.config/hypr/lua/startup.lua`.
+2. Uncomment the `WallpaperAutoChange.sh` entry (`-- exec_once(scriptsDir .. "/WallpaperAutoChange.sh " .. wallDir)`).
 
-By default, the wallpaper changes every 30 minutes. Note that automatic wallpaper changes do not refresh Waybar. To apply the new `wallust` colors to Waybar, press `SUPER + ALT + R`.
+By default, the wallpaper changes every 30 minutes. Automatic changes refresh the Wallust colors and reload Waybar in place, so the bar follows the new palette; press `SUPER + ALT + R` if you want a full refresh anyway.

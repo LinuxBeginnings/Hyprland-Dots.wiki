@@ -9,8 +9,8 @@
 
 Los archivos de configuración se encuentran en:
 
-- `~/.config/hypr/configs/Keybinds.conf` (Predeterminado)
-- `~/.config/hypr/UserConfigs/UserKeybinds.conf` (Definido por el usuario)
+- `~/.config/hypr/configs/system_keybinds.lua` (Predeterminado)
+- `~/.config/hypr/UserConfigs/user_keybinds.lua` (Definido por el usuario)
 
 Para obtener más información sobre cómo agregar o editar sus propios atajos, consulte las [Preguntas frecuentes de KooL](./FAQ_KooL.es).
 

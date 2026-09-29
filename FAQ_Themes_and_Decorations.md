@@ -11,10 +11,10 @@ If you have installed Hyprland alongside KDE/Plasma, refer to the [Customizing Q
 `nwg-look` is recommended for GTK settings. For QT apps, use `qt5ct` or `qt6ct`.
 
 For HiDPI users:
-- Adjust scaling in `~/.config/hypr/monitors.conf` or use `nwg-displays`.
+- Adjust scaling in `~/.config/hypr/UserConfigs/monitors.lua` or use `nwg-displays`.
 - Adjust font size using `nwg-look` (GTK Settings).
 - Tweak font scaling in the **Font** tab in `nwg-look`.
-- Adjust Waybar font sizes in `~/.config/waybar/styles/`.
+- Adjust Waybar font sizes in `~/.config/hypr/waybar/style/`.
 - Adjust Kitty font size in `~/.config/kitty/kitty.conf`.
 
 ## GTK and QT apps theming
@@ -39,7 +39,7 @@ Preview themes on the [Oh My Zsh wiki](https://github.com/ohmyzsh/ohmyzsh/wiki/T
 ## Wallust color change in TTY or Kitty
 
 By default, TTY and Kitty Wallust color changes are disabled. To make them permanent, edit `~/.config/kitty/kitty.conf` and uncomment `include kitty-colors.conf`.  
-To change TTY colors after a wallpaper change, edit `~/.config/hypr/scripts/WallustSwww.sh` and remove the `-s` flag from `wallust run "$wallpaper_path" -s &`.
+To change TTY colors after a wallpaper change, edit `~/.config/hypr/scripts/WallustSwww.sh` and remove the `-s` flag from the `wallust run -s "$wallpaper_path"` call.
 
 ## Broken themes after installing
 
@@ -48,15 +48,15 @@ Use the dark/light button on Waybar or `nwg-look` to adjust your settings. Ensur
 
 ## Adjusting opacity
 
-- Edit `~/.config/hypr/UserConfigs/UserDecorations.conf` to change `inactive_opacity` (default 0.9).
-- Disable opacity per-application in `~/.config/hypr/UserConfigs/WindowRules.conf`.
+- Edit `~/.config/hypr/UserConfigs/user_decorations.lua` to change `inactive_opacity` (default 0.9).
+- Disable opacity per-application in `~/.config/hypr/UserConfigs/user_window_rules.lua`.
 - Temporarily toggle opacity for the active window with `SUPER + ALT + O`.
 - Change Kitty opacity in `~/.config/kitty/kitty.conf`.
 
 ## Changing border colors and decorations
 
-Edit `~/.config/hypr/UserConfigs/UserDecorations.conf`.  
-By default, colors are sourced from `wallust`. To use custom colors, comment out the `source = $HOME/.config/hypr/wallust/wallust-hyprland.conf` line and set your own colors using hex values. Refer to the [Hyprland Wiki](https://wiki.hyprland.org/Configuring/Variables) for details.
+Edit `~/.config/hypr/UserConfigs/user_decorations.lua`.  
+By default the colors come from `wallust`: `user_decorations_helper.lua` loads `~/.config/hypr/wallust/wallust-hyprland.conf` for you. To use your own colors, replace `active_col` / `inactive_col` in the `hl.config({...})` blocks with hex values. Refer to the [Hyprland Wiki](https://wiki.hyprland.org/Configuring/Variables) for details.
 
 > [!NOTE]
 > You must disable Rainbow Borders for these changes to take effect.

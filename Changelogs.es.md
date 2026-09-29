@@ -2,9 +2,32 @@
 
 > **Idiomas:** [English](./Changelogs) | [Español](./Changelogs.es)
 
-## 📅 **Actualizado: 28 de septiembre de 2026**
+## 📅 **Actualizado: 29 de septiembre de 2026**
 
 # Registro de cambios (Changelog) — KoolDots
+
+## v2.3.27.3
+
+## Corregido:
+
+- Se eliminó la infraestructura Hyprlang `.conf` que ya no tenía ningún archivo sobre el que actuar
+  - `WallpaperSelect.sh` eliminó `modify_startup_config()`, que reescribía `UserConfigs/Startup_Apps.conf`; los fondos de pantalla en video se configuran en `lua/startup.lua`, donde está documentada la entrada de `mpvpaper`
+  - `lib_detect.sh` ahora escribe sólo los destinos Lua de los ajustes de NVIDIA/VM (`lua/env.lua`, `lua/settings.lua`); los `sed` sobre `configs/ENVariables.conf`, `configs/SystemSettings.conf` y `hypr/monitors.conf` eran código muerto, y la regla `Virtual-1` que descomentaban ya se distribuye activa en `lua/monitors.lua`
+  - `lib_prompts.sh` escribe la distribución de teclado sólo en `UserConfigs/user_settings.lua` y `lua/settings.lua`; los pasos sobre `UserSettings.conf` y `SystemSettings.conf` no hacían nada
+  - Se eliminó `scripts/fix-systemsettings-lua.sh`, un script sin llamadas que regeneraba `configs/system_settings.lua` desde el ya eliminado `SystemSettings.conf` (su salida es idéntica al archivo distribuido)
+  - Se actualizaron comentarios obsoletos en `TouchPad.sh`, `WallpaperCmd.sh`, `update_WindowRules.sh` y `keybinds_parser.py` que aún apuntaban a `.conf` eliminados
+- Los clics de Waybar (terminal / gestor de archivos / btop / nvtop / nmtui) no hacían nada
+  - `WaybarScripts.sh` aún exigía `UserConfigs/01-UserDefaults.conf`, eliminado junto con los demás archivos Hyprlang, por lo que salía con 1 y el mensaje "Configuration file not found!", dejando sin función a cada acción de Waybar que lo llama
+  - Ahora obtiene `term` y `files` de `UserConfigs/user_defaults.lua`, después de `lua/user_defaults.lua` y por último de `$TERMINAL` / `$FILE_MANAGER`
+  - `--term` (y las cargas de `btop` / `nvtop` / `nmtui`) delega en `LaunchTerminal.sh`, y `--files` en `LaunchFileManager.sh`, de modo que ambos usan las cadenas de respaldo de terminal / gestor de archivos instalados
+
+## Actualizado:
+
+- La documentación de la wiki ahora refleja la estructura de configuración en Lua
+  - Página nueva: [Estructura de configuración y migración de Hyprlang a Lua](./HOWTO-Configuration-Structure.es)
+  - Las preguntas frecuentes (KooL, Monitores, NVIDIA, Temas y decoraciones, Terminal, Fondo de pantalla), los Atajos y el theming de QT ahora apuntan a los archivos `UserConfigs/*.lua` y usan sintaxis Lua en sus ejemplos
+
+---
 
 ## v2.3.27.2
 

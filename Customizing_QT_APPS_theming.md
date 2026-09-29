@@ -6,33 +6,33 @@ This guide explains how to customize QT apps when running Hyprland alongside KDE
 
 ## Using KDE/Plasma themes
 
-By default, QT apps are styled via `Kvantum-Manager` through `qt5ct` or `qt6ct`. To use the themes set in your Plasma configuration, update the environment variables in `~/.config/hypr/UserConfigs/ENVariables.conf`.
+By default, QT apps are styled via `Kvantum-Manager` through `qt5ct` or `qt6ct`. To use the themes set in your Plasma configuration, update the environment variables in `~/.config/hypr/UserConfigs/user_env.lua`.
 
 ### 1. Update platform theme
 
 Modify the `QT_QPA_PLATFORMTHEME` lines:
 
-```ini
-env = QT_QPA_PLATFORMTHEME,kde
-#env = QT_QPA_PLATFORMTHEME,qt5ct
-#env = QT_QPA_PLATFORMTHEME,qt6ct
+```lua
+hl.env("QT_QPA_PLATFORMTHEME", "kde")
+-- hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")
+-- hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 ```
 
 ### 2. Update desktop context
 
 Set the `XDG_CURRENT_DESKTOP` and `XDG_SESSION_DESKTOP` environment variables:
 
-```ini
-env = XDG_CURRENT_DESKTOP,kde
-env = XDG_SESSION_DESKTOP,kde
+```lua
+hl.env("XDG_CURRENT_DESKTOP", "kde")
+hl.env("XDG_SESSION_DESKTOP", "kde")
 ```
 
 ### 3. Apply style override (Optional)
 
 You can also explicitly set the style:
 
-```ini
-env = QT_STYLE_OVERRIDE,Breeze
+```lua
+hl.env("QT_STYLE_OVERRIDE", "Breeze")
 ```
 
 > [!NOTE]
