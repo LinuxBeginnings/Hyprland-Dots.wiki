@@ -6,6 +6,29 @@
 
 # Registro de cambios (Changelog) — KoolDots
 
+## v2.3.27.5
+
+## Corregido:
+
+- El modo de bordes arcoíris (Rainbow Borders) se perdía al cerrar sesión
+  - El modo se guarda en `~/.config/hypr/UserScripts/rainbow-borders.mode`, pero nada lo aplicaba al iniciar sesión, y `RainbowBorders.sh` es de un solo uso
+  - `scripts/WallustSwww.sh` es el último en escribir `general:col.active_border` en cada cambio de fondo de pantalla/tema, así que reemplazaba el borde arcoíris por la paleta de Wallust y la elección sólo sobrevivía hasta el siguiente cambio de fondo
+  - Se añadió `config/hypr/scripts/RainbowBordersStartup.sh`, que lee el archivo de modo y aplica el script correspondiente: `rainbow` / `wallust_random` / `gradient_flow` -> `RainbowBorders.sh` de un solo uso, `low_cpu` -> `RainbowBorders-low-cpu.sh` animado (deteniendo antes cualquier instancia previa), `disabled` -> deja el borde de Wallust intacto
+  - Resuelve un `WAYLAND_DISPLAY` / `HYPRLAND_INSTANCE_SIGNATURE` utilizables antes de llamar a `hyprctl` y se desacopla con `setsid`, por lo que funciona tanto desde el hook de inicio de sesión como desde la pasada del fondo de pantalla
+  - `WallustSwww.sh` lo llama justo después de su propia escritura del borde, `Refresh.sh` y `RefreshNoWaybar.sh` delegan en él en lugar de sus propios bloques inline de Rainbow Borders, y `startup.lua` lo llama una vez para un inicio de sesión en el que no se resuelve ningún fondo de pantalla
+  - Una sola implementación, para que los llamadores no puedan divergir; si no hay archivo de modo, un `RainbowBorders.sh` presente sigue activando los bordes arcoíris, igual que la detección de Quick Settings
+- Los comandos de inicio podían ejecutarse antes de que la sesión estuviera lista
+  - `exec_once` sólo esperaba al socket de Wayland y a que existiera el archivo del socket de Hyprland, pero el socket aparece antes de que Hyprland termine de arrancar, así que los clientes podían inicializarse contra un compositor sin salidas todavía
+  - La puerta de disponibilidad ahora también espera a que `hyprctl -j monitors` informe al menos una salida (con límite), sustituyendo el `sleep N` ad-hoc que los comandos de inicio necesitaban para sortear esto
+  - Los comandos ahora se lanzan mediante `hl.exec_cmd` - la misma ruta que usaba el `exec-once` nativo - en lugar de `os.execute`, así que los clientes GUI, los applets de bandeja y los servicios D-Bus reciben el entorno de la sesión, una máscara de señales limpia y su propia sesión; ya no hacen falta `&` / `disown`, y el wrapper ya no depende de un shell de inicio de sesión (`sh -lc` -> `sh -c`)
+  - `lua/startup.lua` ya no conserva su propia copia de `exec_once`; ambas listas de inicio llaman al compartido `lua/user_startup_helper.lua`, de modo que las listas del sistema y del usuario no pueden volver a divergir
+
+## Actualizado:
+
+- `docs/HOWTO-Add-Apps-To-user_startup.lua` (inglés y español): documenta la puerta de disponibilidad, la ruta de lanzamiento `hl.exec_cmd`, que `&` / `disown` son innecesarios, y que Rainbow Borders es un modo de Quick Settings y no una entrada de inicio
+
+---
+
 ## v2.3.27.4
 
 ## Corregido:
