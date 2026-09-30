@@ -24,6 +24,10 @@
   - La comprobación del marcador por sesión usa `test -e`, no `[ -e ... ]`: `hl.exec_cmd` entrega el comando a la ruta de ejecución de Hyprland, que expande globs sobre la cadena, y un `[` sin comillas es un glob de clase de caracteres, así que `[ -e <marcador> ]` nunca se evaluaba como test y cada entrada se omitía en silencio (sin marcador, sin log y sin comando)
     - Síntoma: añadir una entrada a `UserConfigs/user_startup.lua` parecía no hacer nada, y ninguna de las entradas de inicio del sistema (`nm-applet`, `quickshell`, `hypridle`, el vigilante del portapapeles, ...) arrancaba tampoco
   - `lua/startup.lua` ya no conserva su propia copia de `exec_once`; ambas listas de inicio llaman al compartido `lua/user_startup_helper.lua`, de modo que las listas del sistema y del usuario no pueden volver a divergir
+- Un terminal autoarrancado desde `UserConfigs/user_startup.lua` podía quedar oculto en el espacio de trabajo especial al iniciar sesión
+  - `scripts/Dropterminal.sh --startup kitty` lanza su terminal desplegable y luego sondea la ventana que debe adoptar; cuando aún no se había mapeado ninguna ventana `kitty-dropterm`, recurría a "cualquier ventana que haya aparecido desde el lanzamiento" - una diferencia de direcciones sin ningún filtro de clase
+  - Al iniciar sesión ese respaldo se ejecutaba mientras arrancaba la entrada `kitty` del propio usuario, así que adoptaba la ventana de kitty normal, la registraba como el terminal desplegable y la movía a `special:scratchpad`, lo que parecía exactamente como si la entrada nunca se hubiera ejecutado
+  - El respaldo ahora sólo acepta una ventana cuya clase (o clase inicial) coincida con el terminal lanzado - `kitty-dropterm` para kitty, el nombre del binario para cualquier otro - de modo que la ventana de `kitty` normal se deja donde se abrió
 
 ## Actualizado:
 
