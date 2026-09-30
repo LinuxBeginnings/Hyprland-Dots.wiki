@@ -2,9 +2,34 @@
 
 > **Idiomas:** [English](./Changelogs) | [Español](./Changelogs.es)
 
-## 📅 **Actualizado: 29 de septiembre de 2026**
+## 📅 **Actualizado: 30 de septiembre de 2026**
 
 # Registro de cambios (Changelog) — KoolDots
+
+## v2.3.27.4
+
+## Corregido:
+
+- `copy.sh` abortaba una ejecución exprés/de actualización cuando se iniciaba con un shell distinto de bash
+  - Síntoma: `adjust_qt_quick_controls_style:27: no matches found: /usr/lib/*-linux-gnu/qt*/qml`, tras lo cual el script salía antes de copiar nada
+  - Causa raíz: `copy.sh` es exclusivo de bash (`BASH_SOURCE`, `shopt`, `[[ ]]`, arrays), pero puede lanzarse como `zsh copy.sh --express-upgrade` (o `sh copy.sh` cuando `sh` es zsh), y zsh trata un glob sin coincidencias como un error fatal (`nomatch`); las comprobaciones de QML de Qt en `adjust_qt_quick_controls_style()` sólo coinciden en sistemas que incluyen esas rutas
+  - `copy.sh` ahora se re-ejecuta bajo bash siempre que `BASH_VERSION` no esté definido, y sale con un mensaje claro si bash no está en `PATH`
+  - Las comprobaciones de QML de Qt en `scripts/lib_detect.sh` ahora se expanden a nada cuando no coinciden con ninguna ruta (`null_glob` en zsh, `nullglob` en bash, restaurados después), de modo que los directorios opcionales se omiten en lugar de terminar la ejecución
+  - `config/hypr/scripts/Polkit.sh` tenía el mismo bucle de glob sin coincidencias en su respaldo de Kvantum y recibió el mismo tratamiento
+
+## Añadido:
+
+- Icono de Bluetooth para las ventanas de Blueman en el módulo de espacios de trabajo de Waybar
+  - `config/hypr/waybar/ModulesWorkspaces` ahora asigna `blueman-manager` y `blueman-applet` al icono de Bluetooth; ambos recaían antes en `window-rewrite-default`
+  - El patrón de `blueman-manager` es `[Bb]lueman-manager` para que coincidan tanto las clases de ventana `blueman-manager` como `Blueman-manager`, siguiendo la convención del archivo para otras aplicaciones GTK como `[Pp]avucontrol` y `[Ss]potify`
+
+## Eliminado:
+
+- Código muerto de compatibilidad con Hyprlang que quedaba de la migración a Lua
+  - `config/hypr/lua/user_overrides.lua` ya no escanea `UserConfigs/*.conf` (`WindowRules.conf`, `LayerRules.conf`) en busca de reglas activas sólo para imprimir el aviso "not loaded in Lua mode", y el asistente `has_active_hyprlang_content()`, ya sin uso, desapareció con él
+  - El importador heredado de `UserConfigs/UserKeybinds.conf` - que reproducía las líneas `bind`/`unbind` mediante `hyprctl keyword` cuando faltaba `user_keybinds.lua` - se ha eliminado tanto de `config/hypr/lua/user_overrides.lua` como del shim que genera `scripts/migrate-hypr-to-lua.sh`
+
+---
 
 ## v2.3.27.3
 
