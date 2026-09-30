@@ -21,6 +21,8 @@
   - `exec_once` sólo esperaba al socket de Wayland y a que existiera el archivo del socket de Hyprland, pero el socket aparece antes de que Hyprland termine de arrancar, así que los clientes podían inicializarse contra un compositor sin salidas todavía
   - La puerta de disponibilidad ahora también espera a que `hyprctl -j monitors` informe al menos una salida (con límite), sustituyendo el `sleep N` ad-hoc que los comandos de inicio necesitaban para sortear esto
   - Los comandos ahora se lanzan mediante `hl.exec_cmd` - la misma ruta que usaba el `exec-once` nativo - en lugar de `os.execute`, así que los clientes GUI, los applets de bandeja y los servicios D-Bus reciben el entorno de la sesión, una máscara de señales limpia y su propia sesión; ya no hacen falta `&` / `disown`, y el wrapper ya no depende de un shell de inicio de sesión (`sh -lc` -> `sh -c`)
+  - La comprobación del marcador por sesión usa `test -e`, no `[ -e ... ]`: `hl.exec_cmd` entrega el comando a la ruta de ejecución de Hyprland, que expande globs sobre la cadena, y un `[` sin comillas es un glob de clase de caracteres, así que `[ -e <marcador> ]` nunca se evaluaba como test y cada entrada se omitía en silencio (sin marcador, sin log y sin comando)
+    - Síntoma: añadir una entrada a `UserConfigs/user_startup.lua` parecía no hacer nada, y ninguna de las entradas de inicio del sistema (`nm-applet`, `quickshell`, `hypridle`, el vigilante del portapapeles, ...) arrancaba tampoco
   - `lua/startup.lua` ya no conserva su propia copia de `exec_once`; ambas listas de inicio llaman al compartido `lua/user_startup_helper.lua`, de modo que las listas del sistema y del usuario no pueden volver a divergir
 
 ## Actualizado:
