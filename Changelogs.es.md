@@ -6,6 +6,21 @@
 
 # Registro de cambios (Changelog) — KoolDots
 
+## v2.3.27.6
+
+## Corregido:
+
+- `cursor:no_hardware_cursors` nunca se activaba, ni siquiera en sistemas solo con NVIDIA
+  - `scripts/lib_detect.sh` clasifica las GPUs a partir de la salida de `lspci -k`, y la coincidencia de proveedor AMD era `amd|advanced micro devices|ati`; la alternativa suelta `ati` coincidía con el "ati" de "compatible", y lspci describe todos los dispositivos VGA como "VGA compatible controller"
+  - Así que `has_amd` valía 1 en cualquier máquina con un dispositivo VGA, la rama "Hybrid GPU detected" ganaba siempre y `no_hardware_cursors` quedaba forzado a 0 - nunca se ponía a 1, de modo que los usuarios de NVIDIA nunca obtenían el apaño de cursor por software
+  - Las coincidencias de proveedor ahora usan límites de palabra (`\bintel\b`, `\b(amd|ati)\b|advanced micro devices`), de modo que los sistemas solo con NVIDIA toman la rama `no_hardware_cursors = 1`, mientras que los híbridos reales Intel/AMD + NVIDIA siguen obteniendo 0
+- Las máquinas virtuales perdieron el ajuste `no_hardware_cursors = 1`
+  - `detect_vm_adjust()` sólo descomentaba `WLR_RENDERER_ALLOW_SOFTWARE`; la versión en Hyprlang también forzaba `no_hardware_cursors` a 1 en las VMs, y ese paso se perdió al eliminar los destinos `.conf`
+  - Las GPUs virtuales (virtio, VMware, VirtualBox) renderizan mal los cursores por hardware, así que la rama de VM ahora pone `no_hardware_cursors = 1` igual que la ruta de NVIDIA
+  - Se ejecuta después de `detect_nvidia_adjust`, así que una VM con una GPU NVIDIA en passthrough también queda activada
+
+---
+
 ## v2.3.27.5
 
 ## Corregido:
