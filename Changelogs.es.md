@@ -6,7 +6,7 @@
 
 # Registro de cambios (Changelog) — KoolDots
 
-## v2.3.28    ** Preview ** 
+## v2.3.28
 
 ## Corregido:
 
@@ -295,6 +295,24 @@
   - `lua/keybind_index.lua` registra en su lugar cada `hl.bind()` en la VM de Lua
   - `KeyBinds.sh` pide a ese módulo que vuelva a generar la lista antes de cada ejecución
   - Sin `python3`, sin analizar archivos, y sin lista que deje atrás un cambio en vivo
+
+---
+
+## v2.3.27.7
+
+## Corregido:
+
+- El menú de diseño de Hyprview era casi el doble de ancho de lo necesario
+  - Anulación de anchura añadida en `select-hyprview-layout.sh`
+- `configs/system_keybinds.lua` estaba desincronizado con la plantilla `lua/`
+- `cursor:no_hardware_cursors` ahora usa 2 (auto) por defecto en `lua/settings.lua`
+  - Los sistemas NVIDIA e híbridos ponen 1, y las VM ponen 1 en `lib_detect.sh`
+
+## Actualizado:
+
+- Para que sea más fácil de encontrar, actualicé las descripciones de:
+  - reinicio de waybar `SUPER ALT R`
+  - Hyprview `SUPER CTRL TAB`
 
 ---
 
