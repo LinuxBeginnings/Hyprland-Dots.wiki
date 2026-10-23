@@ -307,6 +307,30 @@
 - `configs/system_keybinds.lua` estaba desincronizado con la plantilla `lua/`
 - `cursor:no_hardware_cursors` ahora usa 2 (auto) por defecto en `lua/settings.lua`
   - Los sistemas NVIDIA e híbridos ponen 1, y las VM ponen 1 en `lib_detect.sh`
+- Los atajos que usaban nombres de despachador heredados no hacían nada en silencio
+  - Desde 0.55 los antiguos nombres de despachador de hyprlang no son globales de Lua, así que `hyprctl dispatch resizeactive -50 0` se evalúa como `hl.dispatch(resizeactive -50 0)` y da error, mientras que la ruta `hl.dsp.exec_raw("resizeactive -50 0")` lanzaba un proceso llamado `resizeactive`, que no existe - ambos eran fallos silenciosos
+  - Afectaba a `SUPER SHIFT + flecha` (redimensionar), `SUPER ALT + flecha` (intercambiar), `SUPER CTRL + F9..F12` (mover espacio de trabajo al monitor), `ALT + Tab` (traer al frente), `SUPER CTRL + J/L/H` (mover en grupo) y `SUPER + M` (`splitratio`)
+  - Redimensionar e intercambiar ahora vinculan objetos de despachador nativos directamente (`hl.dsp.window.resize({ ..., relative = true })` y `hl.dsp.window.swap({ direction })`), el resto recibe manejadores `hl.dsp.*` explícitos, y `raw_dispatch_cmd` recurre a `hyprctl dispatch` en lugar de `hl.dsp.exec_raw` tanto en `configs/system_keybinds.lua` como en `lua/user_keybinds_helper.lua`
+- Los atajos de mantener pulsado nunca se repetían
+  - La opción de enlace de Lua es `repeating`; `["repeat"] = true` se ignora en silencio, así que el volumen, el brillo y los atajos de redimensionar se disparaban una vez sin importar cuánto tiempo se mantuviera la tecla
+- Los Ajustes rápidos podían abrir un archivo de atajos que Hyprland nunca carga
+  - `resolve_system_keybinds_file()` en `Kool_Quick_Settings.sh` prefería `lua/keybinds.lua`, una plantilla huérfana que `hyprland.lua` no carga, así que "Edit System Default Keybinds" editaba un archivo sin efecto; `KeyBinds.sh` también se lo pasaba primero a `keybinds_parser.py`
+  - Ambos ahora resuelven `configs/system_keybinds.lua` primero, con `UserConfigs/system_keybinds.lua` y luego la plantilla antigua como respaldos de último recurso
+
+## Añadido:
+
+- `AGENTS.md`: reglas de proyecto para agentes de IA
+- `config/hypr/lua/window_actions.lua` - reemplazos en proceso de los scripts auxiliares `float.all.samesize.lua` y `ScrollCycleColumnWidth.sh`, sin llamadas a `hyprctl` y sin analizar JSON
+- `docs/LuaScriptsMigrationPlan.md` - el plan de migración de bash a Lua, notas de API verificadas, cola de trabajo y registro de finalización de la entrega a agentes
+
+## Eliminado:
+
+- Scripts auxiliares de atajos muertos y la plantilla de atajos huérfana
+  - `scripts/ResizeActive.sh`, `scripts/LuaMoveWindowDirectional.sh`, `scripts/LuaFocusWorkspaceRelative.sh`, `scripts/LuaMoveWindowWorkspaceRelative.sh` y `scripts/LuaFullscreenMaximized.sh` no tenían llamadas activas
+  - `scripts/LuaSwapWindow.sh` (bash + 2 `hyprctl` + una prueba de solapamiento de 25 líneas con `jq`) se reemplaza por `hl.dsp.window.swap`, que ya es un no-op cuando no hay ventana en esa dirección
+  - `scripts/float.all.samesize.lua` lanzaba `hyprctl` cuatro veces y llevaba un decodificador JSON hecho a mano; ahora es `lua/window_actions.lua` ejecutándose dentro de la VM de Lua de Hyprland
+  - `scripts/LuaAutoReload.sh` es redundante: Hyprland recarga la configuración Lua automáticamente cuando se guarda un archivo
+  - `lua/keybinds.lua` y `lua/keybind_helpers.lua` nunca los cargaba `hyprland.lua`; duplicaban `configs/system_keybinds.lua` y llevaban el mismo fallo de despachador heredado
 
 ## Actualizado:
 
