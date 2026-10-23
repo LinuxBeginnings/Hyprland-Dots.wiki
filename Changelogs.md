@@ -1338,7 +1338,7 @@
 - Fixed: Duplicate keybinds
 - Fixed: `rofi beats` keybind not working
 
-v2.3.22
+## v2.3.22
 
 - Fixed: Kitty font issue
   - Thank you `@JasonNero` for the fix
