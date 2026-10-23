@@ -6,7 +6,7 @@
 
 # Changelog — KoolDots
 
-## v2.3.28    ** Preview ** 
+## v2.3.28
 
 ## Fixed:
 
@@ -309,12 +309,12 @@
   - NVIDIA and hybrid systems set 1, VMs set 1 in `lib_detect.sh`
 
 ## Update:
-  - To make easier to find I updated descriptions for:
-     - waybar restart `SUPER ALT R`
-     - Hyprview `SUPER CTRL TAB`
+
+- To make easier to find I updated descriptions for:
+  - waybar restart `SUPER ALT R`
+  - Hyprview `SUPER CTRL TAB`
 
 ---
-
 
 ## v2.3.27.6
 
