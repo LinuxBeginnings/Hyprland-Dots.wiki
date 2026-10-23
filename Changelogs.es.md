@@ -733,3 +733,890 @@
 - Guía para logotipo gráfico en `fastfetch`
 - `docs/Keybinds.md` con todos los atajos de teclado predeterminados
 - Soporte para `qs-hyprview` con selector de diseño en Rofi
+
+## v2.3.25
+
+## Corregido
+
+- Los atajos de selección de panel fallan en la configuración de lua
+- atajos duplicados para el terminal
+- Creado script envoltorio para `thunar`
+  - No siempre arrancaba en la configuración lua de Debian
+- atajos de teclado en el diseño scrolling
+- `copy.sh` no copiaba todos los archivos lua
+- `WallpaperEffects.sh` en la configuración lua cambiaba el tema, no sólo el fondo de pantalla
+- atajos de teclado del sistema en la configuración LUA
+- manejo de SUPER-Q para cerrar la ventana activa en la configuración LUA
+- manejo de atajos de teclado en la configuración LUA
+- efectos de fondo de pantalla no restauraba el fondo de pantalla original
+- selector de fondo de pantalla restablecía la hoja de estilo de waybar
+- Refactorización del código de diseño:
+  - Los diseños ahora son por monitor/espacio de trabajo
+  - Cuando estableces un modo de diseño, p. ej. scrolling
+  - Actualizará el archivo `~/.config/hypr/workspaces.conf`
+  - Por lo tanto será persistente en el próximo inicio de sesión
+  - El diseño actual se muestra en la esquina superior izquierda
+  - Esto corrige el problema al establecer `workspaces.conf` manualmente
+    - Cuando seleccionabas un diseño desde el menú, los atajos no coincidían
+    - Además, antes el diseño se aplicaba globalmente
+      - Gracias a `@aki` por encontrar y reportar este problema
+- WIP: Corrigiendo problemas de espaciado de iconos en Waybar
+- Waybar arrancaba y luego se reiniciaba al iniciar sesión
+  - Cambiado el orden de inicio, `ThemeMode.sh` se ejecuta antes del arranque de waybar
+  - Esto restaura la elección de tema claro/oscuro del usuario antes de que arranque waybar
+- LUA: `QT_STYLE_OVERRIDE` en LUA estaba codificado a `kvantum`
+- LUA: Corregido `LuaAutoReload.sh` no activaba los cambios al guardar
+- LUA: `lua_user_overides.lua` no cargaba `system_keybinds.lua`
+- `xdg-desktop-portal-hyprland` aparece como fallido tras una actualización de CachyOS
+  - Un error de regresión en CachyOS está causando el problema
+  - La compartición de pantalla no funciona como resultado
+  - Creé un script para crear la anulación hasta que publiquen la corrección
+    - En el directorio `Hyprland-Dots`
+      - A menudo ubicado en `~/Arch-Hyprland=/Hyprland-Dots`
+    - Ejecuta el script `config/hypr/scripts/Add-override-Hyprland-Portal.sh`
+      - También subiré el script al servidor de Discord
+- Los portátiles híbridos NVIDIA tienen problemas con los cursores y GDM
+  - Añadido código más defensivo con respaldos
+- El fondo de pantalla dinámico ahora también es por monitor
+
+## Corregido:
+
+- Deshabilitada la regla de capa para swaync
+  - Causaba un desenfoque excesivo del fondo
+- Regla de ventana para `qcalculate-gtk`
+  - Tenía la misma regla que `gnome-calculator`, necesitaba su propio tamaño
+- Mejoras en el traspaso del cursor en híbridos NVIDIA
+  - Habilita respaldos de Xcursor y refresco opcional de setcursor en portátiles híbridos
+
+## Añadido:
+
+- Comprobación de instalaciones existentes de `KoolDots`
+  - Las distros ahora distribuyen hyprland con flujo de trabajo LUA
+  - El `copy.sh` anterior no deshabilitaba `~/.config/hypr/hyprland.lua`
+  - Tras la instalación de KoolDots no arrancaba, resultando en pantalla negra
+  - Ahora lo comprueba y hace una copia de seguridad del directorio `.config/hypr`
+- Menú de Rofi para seleccionar el prompt de starship
+  - Requiere que starship ya esté configurado y en ejecución
+  - El menú está en el menú de Ajustes rápidos `SUPER SHIFT E`
+- Menú `config/rofi/config-layout.rasi` para el menú Change Layout
+- `.config/hypr/scripts/kooldots-add-ssh-agent.sh`
+  - creará un servicio de usuario de `systemd` para almacenar claves ssh
+- Archivos de configuración de ejemplo de `starship`
+  - `copy.sh` ahora los copia a `.config/starship`
+  - Se añadirá el menú más adelante
+- Archivos de animación migrados de hyprlang a lua
+- Scripts de lanzamiento para `$term` y `$files`
+  - Los scripts comprueban la presencia o los fallos
+  - Tiene varios respaldos para cada uno
+    - kitty, ghostty, wezterm, alacritty, konsole, gnome-terminal
+    - Thunar,dolphin,nautilus, $term -e yazi
+- Añadidos los archivos UserConfig LUA adicionales
+  - `user_settings.lua`
+  - `Window_rules.lua`
+  - `layer_rules.lua`
+  - `user_laptops.lua`
+  - `user_env.lua`
+  - `user_defaults.lua`
+  - Etc..
+- El script de migración a LUA migrará los UserConfigs al formato LUA
+- Atajo de teclado `SUPER + ALT + F` para maximizar la ventana en el diseño `scrolling`
+- Atajo de teclado `SUPER+R` para alternar el ancho de columnas en el diseño `scrolling`
+- Reglas de espacio de trabajo LUA de ejemplo para establecer el diseño por monitor/espacio de trabajo
+  ```lua
+      hl.workspace_rule({ workspace = "1", monitor = "HDMI-A-1", layout = "scrolling" })
+      hl.workspace_rule({ workspace = "1", monitor = "HDMI-A-1", layout = "dwindle" })
+      hl.workspace_rule({ workspace = "1", monitor = "HDMI-A-1", layout = "master" })
+      hl.workspace_rule({ workspace = "1", monitor = "HDMI-A-1", layout = "monocle" })
+  ```
+- Versiones de ejemplo en `hyprlang` (.conf) también
+  ```ini
+      workspace = 1, monitor:HDMI-A-1, layout:scrolling
+      workspace = 1, monitor:HDMI-A-1, layout:dwindle
+      workspace = 1, monitor:HDMI-A-1, layout:master
+      workspace = 1, monitor:HDMI-A-1, layout:monocle
+  ```
+- Elemento de menú en Ajustes rápidos, (SUPERSHIFT + E) para establecer el fondo de Hyprlock
+- La alternancia de tema claro/oscuro ahora es persistente
+  - Al inicio comprueba y restaura la selección
+  - `config/hypr/scripts/DarkLight.sh`
+  - añadido archivo de estado persistente:` ${XDG_STATE_HOME:-$HOME/.local/state}/hypr/theme_mode`
+  - mantiene la sincronización heredada con` ~/.cache/.theme_mode` para compatibilidad
+  - por defecto Dark cuando no existe estado guardado
+  - añadidos flags:
+  - `--apply-current`
+  - `--mode Dark|Light`
+  - `--no-notify`
+  - `--preserve-wallpaper`
+  - conservado el comportamiento normal de alternancia para uso manual
+  - `config/hypr/scripts/ApplyThemeMode.sh`
+  - asistente de inicio que ejecuta:
+  - `DarkLight.sh --apply-current --preserve-wallpaper --no-notify`
+  - `config/hypr/configs/Startup_Apps.conf`
+  - añadida llamada de inicio para volver a aplicar el modo guardado:
+  - `exec-once = sh -c 'sleep 4; sh $HOME/.config/hypr/scripts/ApplyThemeMode.sh'`
+  - `config/hypr/lua/startup.lua`
+  - añadido comando de inicio equivalente para el flujo de inicio de Lua
+
+  ## Actualizado:
+  - Movidos `UserScripts/Wallpaper*.sh` y `ZshChangeTheme.sh` a `$scriptsdir`
+    - Son scripts del sistema no destinados a la modificación por el usuario
+  - Archivado `UserScripts/Tak0-Autodispatch`
+    - No está soportado y ya no es necesario
+  - Restablecido el atajo para pantalla completa y maximizar
+    - `SUPER + F` es maximizar
+    - `SUPER + SHIFT + F` es pantalla completa
+    - Ahora funciona en todos los diseños
+  - Habilitado el temporizador de 12 min para apagar el monitor
+    - Durante mucho tiempo ha estado deshabilitado por defecto
+    - La opción de suspensión sigue deshabilitada
+  - Cambiado `$HOME` a `${XDG_CONFIG_HOME:$HOME}`
+    - Conforme al estándar, especialmente con `UWSM`
+
+---
+
+- `Hyprlock.conf` y `Hyprlock-1080.conf` fueron eliminados, vueltos a añadir
+
+## v2.3.24
+
+## Corregido:
+
+- El valor predeterminado de `awww` no funcionaba para monitores de pantalla ancha
+  - El valor predeterminado es `resize --crop`
+  - Scripts de fondo de pantalla hechos deterministas respecto al monitor
+    - Sólo anular el valor predeterminado no funcionará para pantallas no ultrapanorámicas
+    - También añadida variable de anulación UserConfig para forzar el valor predeterminado si es necesario
+  - Gracias a **CateDesu** por encontrar el problema y los parámetros correctos
+  - Encontrados algunos casos límite y corregidos
+- Tras la migración a LUA
+  - Problemas de cierre de sesión:
+    - el cierre de sesión dejó de funcionar
+    - Larga demora de 20s+ para cerrar sesión al usar SDDM
+  - Atajos de teclado duplicados
+  - el código de persistencia del diseño falló
+- Los colores de `cava` se recargan dinámicamente con el cambio de fondo de pantalla
+- Actualizado `initial-boot.sh` para establecer `prefer-dark `
+  - Esto pondrá las aplicaciones flatpak en oscuro
+  - PortalHyprland ahora también tiene el código del portal de ubuntu
+- Añadido el script `scripts/DisableWaybarService.sh`
+  - Algunos SO / distros añaden un `waybar.service` para gestionar waybar
+  - Esto rompe la tematización y los reinicios de waybar
+- `scripts/lib_copy.sh` no conservaba el directorio `UserConfigs`
+- Ruta de importación incorrecta en el archivo `.config/waybar/style/ML4W/glass.css`
+- El script de migración no creaba correctamente el archivo `system_settings.lua`
+- El cierre de sesión en NixOS.
+  - Añadido respaldo si hyprshutdown no está instalado o falla
+  - Corregidos problemas de rutas donde no todas las opciones de cierre de sesión usaban`Logout.sh`
+- Eliminadas las sentencias sleep del inicio para recortar el tiempo de inicio de sesión
+- Icono de red en waybar invisible
+  - Cambiados los archivos CSS, está mejor pero habría que revisarlo
+- Problemas de waybar en NixOS:
+  - Servicio de waybar del usuario habilitado
+    - `install.sh` lo comprueba y lo deshabilita al instalar
+    - `Refresh.sh` ahora también soporta el servicio systemctl
+      - En NixOS el arranque de waybar está envuelto, `Refresh.sh` también se encarga de eso
+- El analizador de `UserConfigs` confundía el tamaño de borde 1 con un valor true/false
+- `UserConfigs/user_decorations.lua` no se importaba correctamente
+- Mis atajos de teclado personalizados se incluyeron en los valores predeterminados por error
+  - Eliminados tanto de los archivos .lua como .conf
+- Tema por fondo de pantalla y tema global
+  - Ninguno actualizaba waybar ni los colores de los bordes
+  - Ajustados los colores en la hoja de estilo `Wallust-Chrome-Fustion.css`
+    - El espacio de trabajo actual se mostraba como una mancha de un solo color
+- Migrate-hypr-to-lua a script lua
+  - No manejaba correctamente la lista de variables `$scriptDir`
+- Carga de `UserConfig/user_keybinds.lua`
+- Importación duplicada de atajos de teclado
+  - leía `lua/keybinds.lua` y `UserConfigs/configs`
+  - Actualizado `Kool_Quick_Settings.sh`
+    - Sólo lee los directorios `configs` y `UserConfigs`
+- MonitorProfile para `eDP-1-disable.lua` incorrecto
+  - Cambiado a `disable = true`
+- `copy.sh`
+  - No manejaba `hyprland.lua` correctamente
+  - Volvía a copiar los archivos `*.conf` cuando LUA estaba habilitado
+  - `monitors.lua` no se copiaba al directorio `UserConfigs`
+  - `MonitorProfiles.sh` no estaba preparado para la configuración LUA
+- `scrpts/migrate-hypr-to-lua.sh`
+  - No convertía `monitors.conf` ni `workspaces.conf`
+  - Resumen mejorado para mostrar lo convertido y lo que queda nativo
+    - Es decir, `hyprlock.conf` y `hypridle.conf` siguen usando `.conf`
+- `DropDownterminal`
+  - Creado `silent-mode` para el inicio
+    - Ahora va directamente a specialworkspace
+  - Añadir soporte lua rompió el hyprlang heredado
+  - Parte Dos: Corregida la corrección para funcionar en el flujo de trabajo lua
+  - Parte Tres: `DropDownterminal.sh` salía al ocultar, no persistía
+- El atajo de teclado de cierre de sesión y el cierre de sesión desde el menú no funcionan en la configuración LUA
+- Problema de lógica en el script de migración
+- Descripción actualizada para el atajo de teclado de cierre de sesión/salir
+  - Sólo decía `exit`, si buscas `logout` no se devuelve nada
+- Proceso de migración mejorado para hacer copia de seguridad y mover correctamente los archivos .lua
+  - `/.config/hypr/lua` son los archivos fuente prístinos
+  - El script de migración convertirá los archivos .conf a .lua
+    - Luego mueve las configuraciones del sistema a `.config/hypr/configs`
+    - Luego mueve las configuraciones del usuario a `.config/hypr/UserConfigs`
+    - Conservando los cambios del usuario en actualizaciones posteriores
+- El ancho del campo de `JavaManger.sh` cortaba la versión del JDK
+- `Tak0-Autodispatch.sh`
+  - Código reescrito para soportar la configuración LUA
+- `Tak0-Per-Window-Switch.sh`
+  - Tenía un error de sintaxis
+  - Añadido soporte tanto para configuraciones Hyprlang como LUA
+- Directorios XDGDATA incorrectos para flatpak
+- `Gamemode.sh`
+  - Soporta tanto configuraciones HYPRLANG como LUA
+- `Float-all-windows.sh`
+  - Funciona con HYPRLANG y LUA
+- Script `MonitorProfiles.sh` para funcionar con LUA o HYPRLANG
+  - Añadidos también perfiles adicionales
+    - Virtual-1 1920x1080
+    - Virtual-1 2560x1080
+    - HDMI-A-1 High Refresh Rate
+    - eDP-1 disable
+- Importación heredada de `UserKeybinds.conf`
+- Script `Toggle-Active-Windown-Audio` para funcionar con el flujo de trabajo LUA
+- `layerrules` hacía que los menús se vieran terribles
+- Manejo de quickshell vs. ags en `OverviewToggle.sh`
+
+## Actualizado:
+
+- OpenSuse ya no está soportado
+- Actualizados los valores predeterminados de lua para deshabilitar el fondo de pantalla de hyprland al inicio
+- `ENVariables.conf` y `env.lua`
+- Script de migración para crear/conservar nombres correctos de reglas de ventana
+- Función LUA para manejar el conmutador de la tapa y habilitar/deshabilitar la pantalla del portátil
+- Gracias a `@star` en el servidor de Discord `TheBlackDons`
+- Descripción del atajo de teclado de `hyprsunset` para incluir `hyprsunset`
+  - Hace que sea más fácil de encontrar en la herramienta de búsqueda de atajos de teclado
+- `ExternalBrightness.sh`
+  - Tomado de código modificado por `@RAH-iĐ905`
+  - Detecta monitores, y compatible con LUA
+
+## Añadido:
+
+- Elemento del menú del sistema para alternar el reloj de 12/24h de waybar
+  - En Editar ajustes del sistema `SUPER + SHIFT + E`
+  - Busca `waybar`
+- Configuración de `yazi` en `copy.sh`
+- Widget de Waybar para diseños
+  - Muestra el diseño actual
+    - `D` para `dwindle`
+    - `S` para `scrolling`
+    - `M` para `Monocole` (M mayúscula)
+    - `m` para `master` (m minúscula en un círculo)
+  - Al hacer clic en el icono aparece el menú para seleccionar el diseño
+- Creados módulos lua auxiliares para los archivos lua de `UserConfigs`
+  - `user_keybinds_helper.lua`
+  - `user_startup_helper.lua`
+  - `user_window_rules.lua`
+  - `user_layer_rules.lua`
+  - `user_decorations.lua`
+    - Esto elimina los archivos lua básicos de configuración del usuario
+    - El `user_keybinds.lua` generado ahora sólo tiene la configuración de atajos
+    - Eliminar todo el código de configuración y las funciones facilita la edición
+    - Además, cualquier actualización del código de atajos del usuario se hace fuera de `UserConfigs`
+      - El directorio `UserConfigs` se conserva en las actualizaciones
+- `SUPERCTRL + G` para el selector de temas de ghostty
+- Selector de temas de Kitty en `Kool_Quick_Settings` para coincidir con la entrada de ghostty
+- `.luarc.jsonc` y `hl.meta.lua` (Gracias a @Tony,btw) por este último
+- Esto eliminará los errores `function not defined` en los LSP de editores que soportan LUA
+- Y proporcionará información de funciones también con editores configurados correctamente
+- Soporte para el editor `$VISUAL`
+- Establecer la variable de entorno a tu editor gráfico anulará `$EDITOR`
+- Puedes usar `neovide`, `code/codium`. `geany`, `emacs` etc
+- Proporcionando un entorno más rico y más rápido.
+- Creado un archivo `keybind_helpers.lua`
+  - Movidas todas las funciones auxiliares que podrían necesitar edición
+  - Esto limpia el archivo `keybinds.lua` para que sea más amigable y fácil de editar
+- Editado `keybinds.lua` para que sea más fácil de entender y editar
+  - Añadido un bloque de encabezado claro “Enlaces editables por el usuario”.
+  - Atajos agrupados con etiquetas de sección:
+  - Lanzadores de aplicaciones y scripts de utilidad
+  - Controles de ventana/sesión
+  - Controles de diseño y mosaico
+  - Teclas de audio/multimedia/hardware
+  - Atajos de captura de pantalla
+  - Redimensionar/mover/intercambiar/agrupar ventanas
+  - Navegación/asignación de espacios de trabajo
+  - Atajos de arrastre/redimensionado con el ratón
+- `Javamanger.sh`
+  - Gestiona instancias de tiempo de ejecución de Java
+  - Primera pasada, sólo probado para Arch
+    - Añadido código para otras distros, necesita pruebas
+- Script auxiliar `logout.sh` para llamar a `hyprshutdown`
+  - Añadido pkill de `waybar`, `awww-daemon` y `swww-daemon` antes de `hyprshutdown`
+- Opción de menú para `LayerRules` en el menú de Ajustes rápidos
+
+## Eliminado:
+
+- Archivos "-config-v3.conf" para
+  - `WindowRules.conf/lua`
+  - `LayerRules.conf/lua`
+    - Ya no son necesarios
+- Anulaciones de terminal de rofi codificadas en las configuraciones de temas
+  - `themes/KooL_dwm.rasi`
+  - `dwm-config-horiz.rasi`
+  - `dwm-config-vert.rasi`
+- Gracias a [@TeaJhay](https://github.com/TeaJhay) por encontrar esto
+
+## Varios:
+
+- Comenzada la planificación de cambios en el código de Wallust para soportar v4.0
+- `wallust v4.0.0` no es retrocompatible
+- Parece haber más opciones pero las paletas de colores son peores en mi opinión
+- Se sugiere a los usuarios actuales fijar wallust en v3.5.2
+
+## Relacionado con la migración a Lua:
+
+- Mejorados el mover/redimensionar y el intercambio de ventanas usando llamadas nativas
+  - Gracias a `TheAhumMaitra`
+    - Su código LUA es mejor que el mío
+    - Probablemente "tomaré prestado" más ;)
+    - https://github.com/TheAhumMaitra/Aurora
+    - https://github.com/TheAhumMaitra
+- Reglas de capa movidas a su propio archivo `LayerRules.conf`
+  - Añadidas reglas adicionales de `TheAhumMaitra`
+  - Configuración LUA actualizada en consecuencia
+- Comenzado el proceso de migración a LUA
+  - Creado `scripts/migrate-hypr-to-lua.sh`
+  - El script convierte `configs` y `UserConfigs` a LUA
+  - Los respalda en directorios locales
+  - Permite una opción de reversión para restaurar los archivos de configuración de hyprlang
+- Haciendo que el script `Kool_Quick_Settings.sh` reconozca LUA/HYPRLANG
+- Separados los archivos LUA de `hypr/configs` y `hypr/UserConfig`
+- Añadido encabezado de proyecto a todos los archivos .LUA
+- El script de migración añadirá eso también a los archivos .conf convertidos
+- Analizador de atajos de teclado actualizado para soportar LUA
+- Corregido el redimensionado por atajo de teclado, SUPERSHIFT= + teclas de flecha
+- Luego modificado ese script para soportar el redimensionado con el ratón
+  - SUPER + botón izquierdo del ratón para mover
+  - SUPER + botón derecho del ratón para redimensionar
+
+## v2.3.23
+
+- Cambiado el GUI de `whiptail` a colores oscuros
+  - Algunos terminales renderizaban incorrectamente y hacían el menú ilegible
+- Añadidos más iconos a `ModulesWorkpaces`
+- Eliminado lo siguiente de los ajustes de hyprland:
+  - `vfr` -- Habilitado por defecto
+  - `psuedotile` -- En el diseño `dwindle`
+  - A partir de Hyprland v0.55 generarán errores de configuración
+- `OverviewToggle.sh` no comprobaba correctamente el servicio quickshell
+  - Encontrado por `@TeaJhay`
+  - Se cambió el script para buscar `qs` en lugar de `quickshell`
+- La versión mínima de Hyprland ahora es v0.54.x
+  - La adición de scrolling y monocle requiere 0.54 o superior
+  - Actualizado el banner de advertencia al ejecutar `copy.sh`
+- Añadida comprobación de `kde-polkit`
+  - Con KDE instalado, los usuarios reportaron fallos de escalada
+  - `kde-polkit` se bloquea impidiendo la escalada de privilegios
+- Añadido `.config/hyprland/scripts/Polkit-Diag.sh`
+  - Ejecuta una serie de comandos de solo lectura para diagnosticar problemas de polkit
+- Corregidos errores de sintaxis en algunos archivos CSS de waybar
+  - Lo que debería haber sido `<TAB> color`
+  - Era `\tcode` Causado por un mal buscar y reemplazar
+  - Provocaba que waybar se bloqueara
+- Actualizado `Keyhints.sh`
+  - Faltaban los diseños `scrolling` y `monocle`
+- Corregido el orden de visualización del atajo de cambio de diseño
+  - Mostraba `master` después de `dwindle`
+  - El orden correcto es `dwindle`, `scrolling`. `monocle`, `master`
+- Añadida documentación sobre cómo hacer que el GUI de `ventoy` funcione correctamente
+  - Parece ser un bug conocido
+  - `https://github.com/ventoy/Ventoy/issues/3570`
+- Corregido el problema de la larga pausa al iniciar la pantalla de bloqueo
+  - En `~/.config/hypr/UserScripts/WeatherWrap.sh`
+    - Puse la comprobación de la caché del clima en segundo plano
+    - Acorté los tiempos de espera de red para ping y curl
+- Cambiado `ERROR` por `NOTE` al instalar los dotfiles por primera vez
+  - El directorio de copia de seguridad no existe pero se reporta como error
+  - Gracias a `@moukhtar22` por encontrar y reportar esto
+- Eliminado el tiempo de espera `grace` de los archivos `hyprlock*.conf`
+  - Ahora solo es compatible en la línea de comandos
+  - También se actualizó la salida de `#image` y `#label`
+    - Requieren un espacio después del `#`
+- Corregido: al establecer el fondo de pantalla por monitor al restaurar, ambos tienen el mismo fondo de pantalla
+  - `WallpaperDaemon` solo rastreaba un fondo de pantalla
+  - Añadido el fondo de pantalla actual por monitor
+- Añadido: soporte para efectos de transición con `awww`
+- Añadido: `rofi-ssh-menu` `SUPER + S`
+  - Lee los hosts desde `$HOME/.ssh/config`
+  - También puedes añadir claves SSH a ese archivo
+  - Incluyendo solo para hosts locales y otro para tus repositorios, por ejemplo
+- Eliminado: algunas referencias residuales de `Jakoolit`
+- Añadido: regla de ventana e icono para `shelly`, instalador de aplicaciones unificado para arch
+- Añadido: regla de ventana para la aplicación de control de audio `hyprwcenter`
+- Actualizado: archivos CSS de Waybar para usar `font-size 14px`
+  - Waybar v15.x no admite `font-size 99%`
+- Añadido: script para deshabilitar la función Turbo de la CPU Intel
+  - `$HOME/.config/hypr/scripts/disable.cpu.turbo.sh`
+  - El turbo de la CPU a menudo pone el ventilador al máximo y luego baja lentamente
+  - Muy ruidoso, ocurre aleatoriamente. Las generaciones 11.ª/12.ª son notorias por este problema
+  - Debe añadirse al inicio del usuario según sea necesario
+- Corregido: atajos de teclado duplicados
+- Corregido: el atajo de teclado `rofi beats` no funcionaba
+
+## v2.3.22
+
+- Corregido: problema con la fuente de Kitty
+  - Gracias a `@JasonNero` por la corrección
+- Habilitado `touch on tablet` en `hypr/configs/SystemSettings.conf`
+- Actualizado `copy.sh` para admitir `ghostty`
+- El directorio de configuración de ghostty ahora se respalda
+- Restauración de la configuración de ghostty añadida a las opciones de restauración
+- [S3cBar0n](https://github.com/S3cBar0n) actualizó `WallpaperSelect.sh`
+  - Muestra el nombre del archivo de la imagen aleatoria y el fondo de pantalla actual
+  - ¡Gracias por el apoyo a Kooldots!
+- El proyecto `SWWW` está archivado, se pasa a `AWWW`
+  - Es compatible en funciones y sintaxis
+  - Ya tiene algunas correcciones añadidas
+  - Se creó un script de inicio para comprobar `awww-daemon` o recurrir a `swww-daemon`
+  - Se sugiere que todos eliminen `swww` y lo reemplacen por `awww`
+    - Esto ya se ha hecho en `NixOS-Hyprland`, pero tienes que actualizar a la compilación actual de la rama main
+- Corregido: larga demora al actualizar los colores tras cambiar el fondo de pantalla
+- Añadidos más iconos de aplicaciones para `WaybarWorkspaces`
+  - Emacs
+  - Nautilus
+  - Se establece un nuevo icono predeterminado de terminal con una X roja si no hay icono disponible
+- Corregida la demora en el script `ScreenShot.sh`
+  - Eliminados los comandos `sleep` existentes
+  - Se movió el audio `Sound.sh` a segundo plano
+  - Esto se relaciona con el [problema](https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/5155) de `pipewire`
+- Corregida la demora en `Sounds.sh`
+- Ahora usa `paplay` para los sonidos
+- Reescrita la lógica central de `DropDownterminal.sh`
+  - Ya no usa `specialworkspace`
+  - Las actualizaciones de Hyprland parecen romper la lógica antigua
+  - El desplegable parpadeaba al ocultarse
+- Corregido el interruptor `all float`
+  - El comando antiguo quedó obsoleto
+  - Reemplazado por un script `Float-All-Windows.sh` en el archivo `Keybinds.conf`
+- Corregido el nombre del paquete para `waybar-weather`
+- Añadido el diseño `scrolling`
+- Añadido el diseño `monocle`
+- Experimentando con algunas reglas de capa adicionales
+- Mejorando los temas basados en el fondo de pantalla
+  - Resultados más consistentes
+  - Reduciendo el tiempo para que el cambio surta efecto
+- Corregidos varios archivos de estilo de waybar con colores inconsistentes
+- Actualizado el script `ChangeLayout` para scrolling
+  - Requiere Hyprland v0.54+
+- Añadidos dos atajos de teclado para el diseño scrolling como inicio
+  - `SUPERSHIFT + comma` -- Intercambiar columnas
+  - `SUPERSHIFT + period` -- Moverse a la siguiente columna
+  - `SUPERALT + H` -- Desplazamiento horizontal
+  - `SUPERALT + V` -- Desplazamiento vertical
+- Actualizado `togglesplit` a `layoutmsg,togglesplit`
+  - El formato antiguo quedó obsoleto, con 0.54 no es compatible
+    - Sin errores, simplemente no funciona
+- Corregidos muchos de los problemas de color de las waybars basadas en WALLUST
+  - Los colores de primer plano/fondo eran el mismo color claro
+- Kitty ahora tiene una opción "Sin color/sin tema"
+- Actualizados los encabezados de los scripts a:
+  - KoolDots
+  - Añadido el nombre del proyecto y la URL
+  - También se añadió la información de licencia GPLv3 a cada archivo
+- Añadidos nuevos temas de Rofi:
+  - dwm Horizontal (antiguo estilo clásico de dmenu)
+  - dwm Vertical (dmenu con una pequeña lista desplegable)
+  - TokyoNight
+- Cambiado el nombre de los dotfiles de `fastfetch` a `KoolDots`
+- El archivo ENVvariables tenía variables de QT5CT y QT6CT
+  ````#Added style ENV for kvantum
+   env = QT_QPA_PLATFORMTHEME,qt6ct
+   env = QT_STYLE_OVERRIDE,kvantum```
+  ````
+
+## v2.3.21
+
+- Añadido script de `@ivy` y `@sl1ng` para alternar el audio en la ventana activa
+  - `$HOME/.config/hypr/scripts/Toggle-Active-Window-Audio.sh`
+  - El atajo de teclado es `SUPER + SHIFT + H` (hush)
+  - Añadida comprobación de `pactl`, de lo contrario el atajo de teclado falla en silencio
+- Añadida comprobación de ubunutu v26.04 en el inicio
+  - Por razones aún desconocidas waybar no arranca sin esto
+  ```
+  exec-once = /usr/libexec/xdg-desktop-portal-hyprland &
+  exec-once = /usr/libexec/xdg-desktop-portal &
+  exec-once = waybar
+  ```
+- Actualizado `waybar-weather`
+  - Creados archivos predeterminados en `.config/waybar-weather`
+    - Puedes sobrescribir manualmente los ajustes o los proveedores
+    - Los valores predeterminados deberían funcionar para la mayoría de usuarios
+  - Añadida pregunta durante la instalación para establecer las unidades de temperatura `metric` o `imperial`
+  - Añadido elemento de menú en Ajustes rápidos para alternar las unidades
+    - Nota: tras cambiar las unidades, haz clic en el widget del clima para actualizarlas
+- Actualizado el aspecto del archivo de configuración compacto de `fastfetch`
+- Corregida la ausencia de tooltips cuando `waybar cava` está en ejecución
+  - ¡Gracias a Max Gangel por la corrección!
+- Añadida comprobación de `rsync` en `copy.sh`
+- Corregidas dos hojas de estilo más con colores fijos que se rompían con el tema global
+- Corregidas las reglas de ventana para `zapzap`
+- Añadidas traducciones al francés
+  - Documentación movida a las ubicaciones correctas de i18n
+  - Gracias a @Loris383v
+- Corregido que `waybar-cava` iniciara muchos procesos nuevos
+  - Al cambiar de configuración de waybar, los procesos antiguos permanecían
+  - Esto es especialmente malo con varios monitores
+  - El nuevo código mata los procesos de `waybar-cava` al refrescar
+- Corregido el establecimiento de los valores predeterminados de SDDM/fondo de pantalla/Waybar en actualizaciones/instalaciones
+- Añadida regla de ventana para juegos de proton-launcher
+- Añadida regla de ventana para CachyOS Kernel Manager
+- Añadida regla de ventana para la aplicación CachyOS Hello
+- Añadida regla de ventana para la aplicación CachyOS Package Installer
+- Añadida la herramienta de captura de pantalla `Hyprshot` configurada para captura por región
+  - `ALT + S` guarda en el portapapeles y en `~/Pictures/Screenshots/`
+  - No todos los teclados tienen la tecla `PrtScr`
+  - `hyprshot.sh` es rápido, sencillo, sin sonido de campana del sistema
+- Corregido que las aplicaciones CLI iniciadas desde rofi como `htop`, `btop` se iniciaran con `xterm`
+  - Esto hacía que las aplicaciones se ejecutaran en modo claro con fuentes diminutas
+  - Ahora se inician con `kitty`
+- Añadido `RainbowBorders-low-cpu.sh` alternativo
+  - Basado en código de `DemiGoD`
+  - Añadí variables para un control más fino
+  - Algunos ajustes para reducir aún más la CPU
+  - Añadido `-h/--help`
+  - Añadido `--run-once` para establecer RainbowBorders pero sin animación
+- Añadido 'TOP-ddubs-simple-bar'
+- Corregido el formato CSS en `ML4W-Glass.css`
+- Añadido atajo de teclado para "Static Rainbow border"
+  - Ejecuta `RainbowBorders-low-cpu --exec-once` para establecer el borde arcoíris sin animación
+  - Actualizada la regla `Picture-in-Picture`
+    - Funciona correctamente con `Brave` y otros navegadores chromium
+      - Gracias a `Goodborn` por la corrección
+
+## v2.3.20
+
+- Versión de corrección de errores
+- Corregido problema con express-update
+  - Omitía el código para eliminar duplicados entre sistema y usuario
+  - Ahora comprueba duplicados en la versión <= 2.3.19
+  - Mejorado el código de comprobación para un mejor emparejamiento entre sistema y usuario
+  - Fusionada la actualización de `tak0dan` al script `Tak0-Autodispatch.sh`
+  - Eliminada la configuración obsoleta de `nvim`. Nunca se copiaba, pero no era necesaria
+
+## v2.3.19
+
+- 2026-01-20
+- Se corrigió el CSS para formatear el módulo `custom/nightlight`
+- Se corrigió el padding en algunos archivos CSS
+
+- 2026-01-19
+- Se eliminó "Set wallpaper SDDM prompt"
+- Al cambiar el fondo de pantalla ya no aparece un aviso para establecerlo en SDDM
+- Ahora es una opción de menú dentro del menú Ajustes rápidos `SUPER SHIFT + E`
+- Se corrigieron las hojas de estilo `Glass`
+
+- 2026-01-16
+- Se añadió `Rainbow Borders sub memu`
+  - Código proporcionado por [brunoorsolon](https://github.com/brunoorsolon)
+  - Ahora hay varios modos para la función Rainbow Borders
+  - `Disabled`, `Wallust Color`, `Rainbow`, `Gradient flow`
+  - Gracias por la contribución
+- Se deshabilitó `RainbowBorders.sh` por defecto
+- Usa el menú de ajustes rápidos `SUPERSHIFT + E` para habilitarlo y seleccionar el modo
+
+- 2026-01-15
+- Se crearon configuraciones de waybar para el estilo ML4W Glass
+- `TOP & Bottom Summit - glass`
+- `Default Laptop - Glass`
+- `Everforest - Glass`
+- Se corrigió el menú de express-update
+- Se corrigió `Toggle Rainbow`, que marcaba el archivo equivocado
+
+- 2026-01-13
+- Se añadió la opción `Toggle Rainbow borders` al menú de ajustes
+- En `SUPERSHIFT+E` busca `Rainbow`
+- Alternará el estado actual y ejecutará `Refresh.sh` para iniciar o detener
+  - Gracias a @Arkboi por sugerirlo.
+  - Más adelante, si hay más ajustes como este, crearé un menú nuevo
+
+- 2026-01-11
+  - Se mejoró el tema `ML4W Glass`
+    - Ahora tiene un aspecto de degradado 3D adecuado
+    - Color de luz nocturna basado en el tema
+  - `copy.sh` ahora es más modular
+    - Scripts auxiliares en el directorio `scripts`, uno por función
+    - Hace que `copy.sh` sea más pequeño (de 1200 líneas a 800 hasta ahora)
+    - Más fácil de mantener en el futuro
+
+- 2026-01-09
+  - Corregido: latencia del analizador de atajos de teclado
+    - Se cambió la lógica de análisis a python en lugar de bash
+    - También se corrigieron los duplicados al desasignar y volver a asignar atajos de teclado
+      - Ej. Cambiar el atajo de teclado de `file manger`
+        - Tanto el atajo antiguo como el nuevo aparecían en el menú de atajos
+  - Añadido: `--express-update` a `copy.sh`
+    - `./copy.sh --express-update`
+    - Esto omitirá algunas de las preguntas
+      - Actualizar el fondo de pantalla de SDDM
+      - Descargar el fondo de pantalla del repositorio
+        - Es probable que ya se hiciera al instalar o en una actualización anterior
+      - Restaurar las configuraciones del usuario :
+        - `Weather.sh` y `Weather.sh`
+        - `Rofibeats.sh`
+        - etc.
+      - Recorta automáticamente los directorios de copia de seguridad, dejando solo la última copia de seguridad
+      - Esto reduce drásticamente el tiempo/esfuerzo para actualizar los dotfiles
+        - La mayoría de los usuarios no restauran estos archivos personalizados en las actualizaciones
+
+- 2026-01-08
+- Corregido: la carátula de MPRIS en el centro de notificaciones de Sway solo medía 10 píxeles
+  - Ajustada a 96 píxeles
+  - Gracias a @godlyfas por corregirlo
+- Corrección de scripts
+  - `TouchPad.sh` nunca expande `$TOUCHPAD_ENABLED` (y no carga el archivo que lo define)
+  - `Volume.sh` tiene varios errores de control del micrófono (argumentos `pamixer` incorrectos, nombre de función con errata, cargas útiles de notificación no válidas) que rompen la alternancia del micrófono y la respuesta del volumen.
+  - `DarkLight.sh` borra las rutas de tema de Qt en cada ejecución porque las variables de paleta de `qt5ct/qt6ct` están comentadas.
+  - `KooLsDotsUpdate.sh` contiene una cadena `notify-send` mal formada que hace fallar el script cuando no se detecta ninguna versión local.
+  - `Distro_update.sh` ejecuta `sudo apt upgrade` fuera de la ventana de kitty, así que el flujo de Debian/Ubuntu nunca termina dentro del terminal.
+  - `Hypridle.sh` ahora lanza `hypridle` en segundo plano (`& disown`) al habilitar el demonio, evitando que el comando de alternancia deje colgado Waybar.
+  - `RofiSearch.sh` verifica que `jq` esté disponible, captura explícitamente la consulta del usuario y la codifica como URL mediante `jq` `@uri`,
+    - abre el motor de búsqueda configurado con la consulta codificada en lugar de descartar el término.
+  - `Sounds.sh` ahora prueba `pw-play`, luego `paplay` y después `aplay`, emitiendo un error claro si no hay ninguno instalado, así que el script ya no llama al inexistente pa-play.
+  - `Tak0-Per-Window-Switch.sh` ahora registra el PID del escucha en `~/.cache/kb_layout_per_window.listener.pid` y lo reutiliza si sigue en ejecución, evitando múltiples escuchas en segundo plano, y notifica los sockets de Hyprland ausentes sin salir del script principal.
+  - `WaybarScripts.sh` añade un asistente `launch_files()` que comprueba `$files` antes de la ejecución; si no está definida, muestra una notificación en lugar de ejecutar un comando vacío.
+  - `sddm_wallpaper.sh` valida `~/.config/rofi/wallust/colors-rofi.rasi` antes de usarlo, extrae los colores mediante un asistente y aborta con una notificación si falta algún color necesario.
+  - `WallustSwww.sh` ahora lee el archivo de caché del monitor enfocado (o analiza la consulta de swww por monitor) para elegir la ruta correcta del fondo de pantalla
+    - Eliminando el error anterior de "gana la última línea" en configuraciones con varios monitores.
+    - Los cambios de fondo de pantalla y de tema global ahora son drásticamente más rápidos
+  - `PortalHyprland.sh` suprime los errores inofensivos de killall y lanza solo el primer binario de portal disponible en cada categoría (hyprland + general)
+    - Evitando procesos duplicados cuando existen las variantes de `/usr/lib` y `/usr/libexec`.
+  - `KillActiveProcess.sh` comprueba que Hyprland devolvió un PID numérico antes de llamar a kill
+    - Notifica al usuario cuando no hay ninguna ventana activa disponible en lugar de lanzar errores de uso de kill.
+
+- 2026-01-06
+  - Se añadió el cambiador de tema global.
+    - Hay muchos temas entre los que elegir
+    - `SUPER + T`
+  - Se añadió "Glass Style" tomado de los dotfiles de `ML4W`
+    - Gracias a [TheAhumMaitra](https://github.com/TheAhumMaitra)
+  - Se corrigieron más reglas de ventana
+  - Se corrigieron los temas de rofi para que funcionen con el cambiador de temas
+  - Se añadió el archivo de configuración del terminal `ghostty`, integrado con los temas
+    - `ghostty` no se instala por defecto
+    - El `COPR` ya está disponible para Fedora
+      - `sudo dnf install ghostty`
+  - El repositorio `COPR` para `wezterm` también está disponible
+    - `sudo dnf install wezterm`
+    - Ya hay un archivo de configuración disponible al instalarlo
+    - La mayoría de las otras distros tienen estos terminales en su repositorio
+
+- 2026-01-04
+- Pantalla completa o maximizado salían al usar `ALT-TAB` (cycle next/bring-to-front)
+  - El usuario `GoodBorn` encontró esta corrección
+
+  ```
+  misc {
+   on_focus_under_fullscreen = 1
+   # 0 - Default, no change
+   # 1 - New focused window takes over fullscreen (Windows-like Alt-Tab)
+   # 2 - New focused window stays behind the fullscreen one
+   }
+  ```
+
+  > Nota: El cambio anterior solo funciona en Hyprland v0.53+.
+  > Los usuarios con versiones inferiores tendrán que comentar esa línea.
+  > `~/.config/hypr/UserSettings/SystemSettings.conf`
+
+- Añadido: regla modal para que los diálogos emergentes, como `Save as` o `Open File`, se centren y floten por defecto
+  - `windowrule = float on, center on, match:modal:1`
+
+- 2026-01-01
+- Se añadió más desenfoque y se habilitó xray
+  - Gracias a [TheAhumMaitra](https://github.com/TheAhumMaitra)
+
+- 2025-12-31
+  - Se corrigió la regla de `Gnome Calculator`
+    - Gracias a Warlord por encontrarlo/corregirlo
+  - Se corrigió la regla de `yad`
+    - El tamaño se sobrescribía con la etiqueta `settings`
+  - `~/Pictures` ahora sigue `XDG dir` en lugar de una ruta fija
+    - Gracias a Jaël Champagne Gareau por el código
+  - Se corrigió `opache toggle`
+  - `Weather.py` y `Weather.sh` actualizados y mejorados
+    - Gracias a Lumethra
+  - Se añadió una comprobación de red al script `WeatherWrap`
+    - Gracias a Maximilian Zhu
+  - Se añadieron reglas de espacio de trabajo de ejemplo para iniciar aplicaciones en espacios de trabajo concretos
+    - Están comentadas, pero sirven de referencia
+
+- 2025-12-29
+  - Se corrigieron las rutas en el script de Wallust
+    - Gracias a [Lumethra](https://github.com/Lumethra)
+
+— 2025-12-22
+
+- Añadido:
+  - Atajo de teclado opcional para incrementar/decrementar el audio en pasos del 1% frente al 5%
+    - Gracias a [rgarofono](https://github.com/rgarofano) por el código
+- Corregido:
+  - Switch Layout buscaba en la ubicación equivocada
+  - SUPER - J/K no funcionaba en los diseños `master` ni `dwindle`
+    - Además, recibes un mensaje de notificación al cambiar de diseño
+    - Gracias a [@suresh466](https://github.com/suresh466) por corregirlo
+
+## v2.3.18 — 2025-12-10
+
+## CORREGIDO:
+
+- Actualizado: el archivo WindowRules para 0.53+ ahora es el predeterminado
+  - Ahora hay más distros ejecutando 0.53.1 que versiones anteriores
+  - El archivo anterior sigue ahí para los usuarios que aún no están actualizados
+- Corregido: la opacidad de `vscode` se configuraba varias veces
+- Corregido: la `overview` de Quickshell no funcionaba, con el error "Quickshell or AGS not installed"
+  - Si `shell.qml` existe en `~/.config/quickshell`, eso bloquea overview
+  - Ese archivo no está configurado para overview
+  - Sin ese archivo, buscará en el directorio `overview` y cargará el código QML
+- Corregido: módulos de Waybar, la configuración regional no se incluía en el formato del reloj
+  - Siempre mostraba US-EN
+  - Gracias a albersonmiranda por encontrarlo y corregirlo
+- Corregido: no todas las barras de Waybar tenían `custom/nightlight`
+- Corregido: la caché de `Weather.py` no se actualizaba cuando UNITS cambiaba de C a F
+- Corregido: los fondos de pantalla con puntos en el nombre se truncaban
+  - https://github.com/LinuxBeginnings/Hyprland-Dots/pull/873
+  - Gracias a @godlyfast por la corrección.
+- Corregido: el atajo de teclado Overview Toggle SUPER + A ahora detecta correctamente QuickShell
+  - Si la `overview` de QS falla o no está instalada, se iniciará en su lugar la `overview` de AGS
+- Corregido: `Super J/K` (cycle next/prev) no funcionaba ni en master ni en dwindle
+- Corregido: la ejecución puntual de `Weather.py`
+- Eliminado: `Hyprsunset` del grupo de estado.
+  - Crédito: Alberson Miranda
+- Añadido: más iconos de aplicaciones para las barras de Waybar
+- `Weather.py` se reescribió básicamente por completo para mejorar su aspecto y funcionalidad
+  - Crédito: Prabin Panta
+  - El equipo de Jak también contribuyó en gran medida a la reescritura
+- Corregido: Waybar
+  - Cambiar la configuración de Waybar con `SUPERALT + B` a veces había que hacerlo dos veces
+  - Causa: las opciones estaban anotadas incorrectamente con "👉 ${name}"
+- Corregido: `GameMode.sh` para que funcione de forma consistente
+- Actualizado: la ruta del fondo de pantalla en `WalllustSwww.sh`
+- Corregido: errata en Show Open Apps
+- GameMode.sh / Refresh.sh
+  - Habilitar / deshabilitar repetidamente daba lugar a varias barras de Waybar
+  - Se añadieron comandos `sleep` adicionales en `GameMode.sh` y `Refresh.sh`
+  - Resuelve [Issue 870](https://github.com/LinuxBeginnings/Hyprland-Dots/issues/870)
+
+## CAMBIOS:
+
+- ChangeLayout.sh sigue reasignando dinámicamente cuando se alternan los diseños.
+  - Créditos: [Suresh Thagunna](https://github.com/suresh466)
+  - Por identificar la discrepancia y proponer un enfoque de alineación automática.
+
+- Orden de configuración en el inicio:
+  - cargar primero Startup_Apps y WindowRules de los valores predeterminados del sistema
+  - Después las superposiciones del usuario, restaurando los inicios automáticos de referencia sin perder las adiciones del usuario.
+- Pantalla de bloqueo:
+  - El reloj ahora es horizontal y más pequeño
+  - Se ajustaron los márgenes de espaciado de los distintos campos
+  - Pequeños cambios en las variables de color, intentando equilibrar los colores
+  - Se corrigieron las configuraciones de 1080 y 2K+
+- `UserConfigs/Startup_App.conf` ahora se carga en `hyprland.conf`
+  - Se estaba cargando dos veces
+- Algunos scripts no eran ejecutables
+  - `scripts/Battery.sh`
+  - `scripts/ComposeHyprConfigs.sh`
+  - `scripts/OverviewToggle.sh`
+  - `scripts/sddm_wallpaper.sh`
+- Actualizado: SWWW a v0.11.2
+  - Corrige numerosos problemas
+  - Sobre todo en monitores en vertical
+  - SWWW ya no recibe mantenimiento. En el futuro se cambiará a AWWWW
+- Añadido: un mensaje antes de instalar los fondos de pantalla, indicando que algunos son generados o mejorados con IA
+- Cambiado: `/usr/bin/bash` por `/usr/bin/evn bash` para una mejor portabilidad
+- Ajustado: pequeño cambio en `DropDownterminal.sh`
+  - Se aumentó el % del margen superior para centrarlo más
+  - Se ensanchó.
+  - Estas opciones se pueden configurar en el script.
+
+## FUNCIONES:
+
+- Hyprsunset conserva el último estado activado/desactivado
+  - Crédito: Alberson Miranda
+- Fastfetch ahora muestra la versión de los Jak Dotfiles
+- `ChangeLayout.sh`
+  - Asigna SUPER J/K dinámicamente según el diseño actual
+  - Antes solo funcionaba en el diseño Master
+  - Crédito: Suresh Thagunna
+  - Junto con eso, el script `KeybindsLayoutInit` lee el diseño predeterminado actual
+  - Después ajusta los atajos de teclado SUPER J/K en consecuencia
+- Se añadió el sistema de música dinámica RofiBeats
+- Las asignaciones ahora incluyen descripciones.
+  - Se cambió de `bind` a `bindd`
+  - Mejora la usabilidad de la búsqueda de atajos de teclado
+- Se añadió un nuevo gesto de portátil para el sistema de zoom.
+
+Gracias a todos los que contribuyeron o reportaron problemas.
+
+Colaboradores:
+
+Alberson Miranda
+TheAhumMaitra
+Prabin Panta
+Suresh Thagunna
+@goldlyfast
+
+## Octubre 2025
+
+### ⌨️ Atajos de teclado
+
+- Convertir los atajos de teclado de Hyprland a la forma con descripción (`bindd`, `bindld`, `binded`,
+  `bindmd`, `bindlnd`) en `config/hypr/...`.
+- Añadir descripciones concisas para cada atajo de teclado; conservar el nombre "powermenu".
+- Actualizar `config/hypr/scripts/KeyBinds.sh` para analizar y mostrar las descripciones como:
+  MODS+KEY — DESCRIPTION — DISPATCHER [PARAMS].
+
+### 🐛 Correcciones
+
+- Se actualizó `/bin/bash` a `/usr/bin/env bash`
+- Corregir el error de sintaxis de `windowrule`.
+- Asegurar que el selector de fondos de pantalla aplique el fondo de pantalla a SDDM.
+- Actualizar los colores del tema cuando se selecciona un nuevo fondo de pantalla.
+
+### 🖥️ La versión de los dotfiles de Jak ahora aparece en la salida de `fastfetch`.
+
+### 🌦️ Weather.py
+
+Cambios clave:
+
+- 2ª actualización de Weather.py por prabinpanta0
+- ♻️ Reescritura sustancial.
+- ✨ Nuevo punto de entrada unificado para el clima (weatherWrap.sh)
+  - Con ejecución prioritaria en Python
+- 🔒 Actualizaciones automáticas del clima antes del bloqueo de pantalla
+- 🚀 Inicialización de la caché del clima al iniciar la sesión
+- 🛡️ Manejo de errores y mecanismos de respaldo mejorados
+- 📍 Detección automática de la ubicación mediante geolocalización por IP
+- 🎨 Mapeo de condiciones meteorológicas y salida JSON mejorados
+
+### 🖥️ Soporte para instalaciones de debian y ubuntu
+
+- Siempre que usen Hyprland 0.51.1 o superior
+
+### 🖥️ Terminal desplegable
+
+- 🔧 Iniciar en el inicio de sesión mediante `TerminalDropDown.sh` para que la primera invocación funcione.
+- 🐱 Usar Kitty explícitamente en lugar de `$TERM` para un comportamiento consistente.
+
+### 🌇 HyprSunset
+
+- 🔧 Disponible desde waybar o`SUPER + N`
+
+### 🖱️ Gestos
+
+- 🔧 Actualizado para adaptarse a los cambios de Hyprland 0.5x.
+
+### 👥 Colaboradores
+
+- [prabinpanta0](https://github.com/prabinpanta0)
+- [CharlyMH](https://github.com/CharlyMH)
+- [ndeekshith](https://github.com/ndeekshith)
+- [SherLock707](https://github.com/SherLock707)
+- [SVIGHNESH](https://github.com/SVIGHNESH)
+
+Si tienes alguna pregunta, no dudes en contactar a través de
+[GitHub Discussions](https://github.com/LinuxBeginnings/Hyprland-Dots/discussions) o
+[Through Discord Server](https://discord.gg/kool-tech-world)
+
+### 📅 **Actualizado: 2 de julio de 2026**
