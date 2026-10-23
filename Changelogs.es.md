@@ -2,9 +2,301 @@
 
 > **Idiomas:** [English](./Changelogs) | [Español](./Changelogs.es)
 
-## 📅 **Actualizado: 30 de septiembre de 2026**
+## 📅 **Actualizado: 23 de octubre de 2026**
 
 # Registro de cambios (Changelog) — KoolDots
+
+## v2.3.28    ** Preview ** 
+
+## Corregido:
+
+- Las llamadas heredadas a `hyprctl dispatch` ya no fallan en silencio
+  - Desde Hyprland 0.55, `hyprctl dispatch` es una forma abreviada de `hl.dispatch(...)`
+  - Un nombre de despachador con argumentos se analiza como Lua, así que `workspace e+1` falla
+  - Los manejadores de desplazamiento de `waybar/ModulesWorkspaces` usan `hl.dsp.focus({ workspace = ... })`
+  - Los 7 módulos llevaban el mismo par muerto, 14 manejadores en total
+  - `raw_dispatch_cmd` emitía `hyprctl dispatch <name>`, que nunca podía ejecutarse
+  - Ahora avisa una vez por nombre al cargar la configuración y devuelve `hl.dsp.no_op()`
+  - Las dos copias son `system_keybinds.lua` y `user_keybinds_helper.lua`
+  - `Logout.sh` elimina las variantes `exit 1` / `exit 0` / `exit x`
+  - `exit` no acepta argumentos en ninguno de los dos modos, así que nunca podían funcionar
+  - `Logout.sh` lanza hyprshutdown mediante `hl.dsp.exec_cmd(...)`
+- Editar `UserConfigs/*.lua` se aplica al guardar, sin `hyprctl reload`
+  - La recarga automática integrada de Hyprland sólo vigila el punto de entrada `hyprland.lua`
+  - Los demás archivos que carga la configuración llegan mediante `dofile`, que nunca ve
+  - Un archivo de `UserConfigs` guardado quedaba inerte hasta una recarga manual
+  - `scripts/LuaConfigWatch.sh` vigila `lua`, `configs` y `UserConfigs` en busca de `*.lua`
+  - Al guardar aplica un retardo y luego toca `hyprland.lua`, la ruta vigilada
+  - Los guardados de archivos que no son `.lua` en esos directorios se ignoran
+  - Una instancia por usuario; sale limpiamente con `SIGTERM` y elimina su pidfile
+  - Recurre a `hyprctl reload` cuando `misc:disable_autoreload` está activado
+  - Recurre a sondeo cada 1s donde no está instalado `inotify-tools`
+  - Un error de sintaxis en un archivo guardado lanza una notificación
+- Waybar ya no falla al arrancar en el inicio de sesión o tras el bloqueo de pantalla
+  - `startup.lua` encadenaba `WallpaperDaemon.sh` y `WaybarStartup.sh` con `&&`
+  - Un retraso o fallo del fondo de pantalla impedía que Waybar llegara a lanzarse
+  - `WaybarStartup.sh` usaba `flock -n`, descartando reinicios concurrentes
+  - `WallustSwww.sh` enviaba `SIGUSR2` mientras Waybar aún se estaba inicializando
+  - `startup.lua` ahora los lanza como comandos de inicio separados
+  - `WaybarStartup.sh` usa una espera acotada sobre su bloqueo, conservando los reinicios
+  - `WaybarStartup.sh` descubre y exporta `HYPRLAND_INSTANCE_SIGNATURE`
+  - `WallustSwww.sh` omite la señal mientras Waybar mantiene el bloqueo de inicio
+- Barras de Waybar duplicadas al abrir la tapa del portátil
+- Abrir la tapa vuelve a encender el panel del portátil
+  - `user_laptops.lua` reproducía la regla guardada de `monitors.lua` tal cual
+  - Una regla que omite `disabled` no vuelve a encender una salida
+  - Así que el panel quedaba apagado y sus espacios de trabajo seguían en la pantalla externa
+  - La rama ahora fija siempre `disabled = false`, conservando el modo guardado
+  - `patches/83-user-laptops-lid-open.sh` corrige las instalaciones existentes
+- La única pantalla se mantiene encendida, en el origen, cuando no hay nada más conectado
+  - La rama sin monitores externos reproducía la regla guardada de `monitors.lua` tal cual
+  - Una regla que omite `disabled` no vuelve a encender una salida
+  - Una regla de un conjunto de monitores que tenía más conservaba su posición antigua
+  - Así que la única pantalla podía volver apagada, o fuera del origen
+  - La rama ahora fuerza `disabled = false` y `position = "0x0"`
+  - También se conserva un `transform` guardado, que la rama descartaba
+  - `patches/84-user-laptops-single-monitor.sh` corrige las instalaciones existentes
+- La animación elegida en el menú ya no se restablece a los valores predeterminados
+  - `copy.sh` copia el `UserConfigs` del repositorio antes de que se ejecute la migración
+  - El `user_animations.lua` distribuido, sólo con comentarios, ya estaba en su sitio
+  - La migración conservaba cualquier `user_animations.lua` existente, marcador incluido
+  - En una instalación hyprlang la elección vive en `UserAnimations.conf`
+  - `migrate-hypr-to-lua.sh` la convierte a Lua `hl.curve`/`hl.animation`
+  - Un preajuste escrito por el menú Animations se deja intacto
+- Las selecciones de Rofi y wlogout ya no se restablecen en una actualización
+  - `copy_phase2` reemplaza `hypr/` y `wlogout/` por las copias del repositorio
+  - La línea `@theme` de rofi y `wlogout/.current_theme` nunca se restauraban
+  - `restore_hypr_assets` ahora traslada el tema activo de rofi a `config.rasi`
+  - `restore_wlogout_selection` vuelve a aplicar el preajuste guardado de wlogout
+  - `RofiWlogoutTheme.sh` lee `.current_theme` de vuelta en `CURRENT_PRESET`
+- Los asistentes de restauración ya no buscan en el directorio de respaldo equivocado
+  - Declaraban `local BACKUP_DIR`, ocultando el sufijo en caché
+  - `get_backup_dirname` generaba entonces una marca de tiempo nueva en cada llamada
+  - Una ejecución que cruzaba un cambio de minuto restauraba desde una ruta que nunca existió
+- Los monitores ya no toman por defecto el modo más grande que anuncia un panel
+  - `ds_generate` tomaba el modo más grande disponible, no el que estaba en uso
+  - El `Virtual-1` de una VM quedaba fijado a `5120x2440@50` en cada arranque
+  - Ahora conserva el modo que ya está en pantalla, la elección `preferred` del propio panel
+- Un arranque ya no sobrescribe `UserConfigs/monitors.lua`
+  - `DisplayProfile.sh auto` reescribía el archivo en cada inicio de sesión, no al aplicar
+  - Las ediciones manuales se reemplazaban y la regla `Virtual-1` distribuida se anulaba
+  - Ahora sólo lo escribe una aplicación explícita o un arrastre en nwg-displays
+- El comodín de monitor distribuido por defecto es `preferred`, no `highres`
+  - `lua/monitors.lua` encadenaba `preferred`/`highrr`/`highres` para `output = ""`
+  - Gana la última regla que coincide, así que a cada salida se le pedía `highres`
+  - `Monitor_Profiles/default.lua` tenía la misma cadena
+- Los atajos de foco según el diseño ya no bifurcan un script por pulsación
+  - `SUPER + j`/`k` y `SUPER + flecha` ejecutaban `LayoutKeybindDispatch.sh`
+  - Generaba bash y de 4 a 8 procesos `hyprctl` y `jq` en cada pulsación
+  - Portado a `lua/window_actions.lua` como `layout_cycle`/`layout_focus`
+  - Prueba primero el mensaje del diseño y sólo recurre si el foco no se movió
+  - El desplazamiento usa `hl.dsp.layout("focus l/r")`, el monocle `cyclenext`/`cycleprev`
+  - Todo lo demás usa `hl.dsp.focus` y `hl.dsp.window.cycle_next`
+- `ALT + Tab` y los atajos `cyclenext` del usuario ahora ciclan en el proceso
+  - `LuaCycleWindow.sh` generaba bash, 2 `hyprctl` y un programa `jq` por pulsación
+  - Portado a `lua/window_actions.lua` como `cycle_window`, con orden por dirección
+  - `dispatch("cyclenext")` en las configuraciones de usuario caía en un nombre heredado muerto
+  - `lua/user_keybinds_helper.lua` ahora lo asigna a la acción en proceso
+- Waybar ya no sondea `hyprctl` con un temporizador
+  - `custom/hypr_layout` ejecutaba `HyprLayoutModule.sh` cada 2s
+  - Eso llegaba a `ChangeLayout.sh` y luego a `hyprctl -j activeworkspace | jq`
+  - `custom/keyboard` ejecutaba `KeyboardLayout.sh status` cada 1s
+  - Hace cuatro llamadas `hyprctl devices -j | jq` por ejecución
+  - Unas 4,5 bifurcaciones de `hyprctl` + 4,5 de `jq` por segundo, durante toda la sesión
+  - Ambas ahora se suscriben al socket de eventos de Hyprland en `HyprEventWatch.sh`
+  - Sólo se vuelven a renderizar cuando el estado que muestran cambia de verdad
+  - `HyprLayoutModule.sh` lee el diseño por el socket, no con `hyprctl`
+- El zoom por gesto ya no congela el compositor
+  - El deslizamiento de 3 dedos ejecutaba `io.popen("hyprctl ...")` en el hilo del compositor
+  - `io.popen` espera al hijo, así que la sesión se bloqueaba durante el viaje de ida y vuelta
+  - Además escribía mediante `hyprctl keyword`, la forma heredada de hyprlang
+  - Ahora un único par `hl.get_config` / `hl.config` en proceso, limitado a 1.0-16.0
+- El diseño de monitores del portátil ya no lanza procesos desde el compositor
+  - `user_laptops.lua` usaba `io.popen` para el respaldo del estado de la tapa
+  - `connected_drm_connectors()` ejecutaba un `io.popen("ls ...")` por tarjeta DRM
+  - El estado de la tapa ahora lee rutas fijas de sysfs, los conectores usan lecturas de archivo simples
+- La actualización de la etiqueta de diseño ahora pasa por el socket de Hyprland
+  - Waybar sólo vuelve a ejecutar un módulo personalizado mientras el script no se está ejecutando
+  - Ambos módulos de estado son bucles, así que `signal: 8` nunca se disparaba
+  - La etiqueta quedaba obsoleta hasta el siguiente cambio de espacio de trabajo
+  - `ChangeLayout.sh` y el menú de diseño ahora emiten `custom>>kool:layout`
+  - `hypr_emit_event` en `HyprIPC.sh` lo envía; el escucha vuelve a renderizar con él
+- `HyprLayoutModule.sh` había perdido su ruta `change_layout`
+  - `set_layout` llamaba a una variable vacía, así que el menú de diseño no fijaba nada
+- El icono de luz nocturna se actualiza al cambiar, en lugar de sondear cada 3s
+  - `custom/nightlight` volvía a ejecutar bash + pgrep cada 3s por una etiqueta manual
+  - `Hyprsunset.sh` envía RTMIN+9 al cambiar y lee su estado sin `cat`
+  - El módulo mantiene un intervalo de 60s para cuando hyprsunset sale fuera del script
+- Las instalaciones existentes nunca recibieron el limitador de refresco de diseño
+  - `copy.sh` protege `UserConfigs`, así que las copias distribuidas conservaban el código antiguo
+  - `patches/70-user-laptops-refresh-throttle.sh` lo inserta en su sitio
+- Dos barras de Waybar ya no se matan entre sí sus escuchas de estado
+  - La guarda estaba indexada sólo por nombre de módulo, así que una segunda barra la reemplazaba
+  - Waybar entonces informaba `stopped unexpectedly` y lo volvía a ejecutar cada 10s
+  - Ahora está indexada por la barra padre; un escucha sale cuando su barra lo hace
+- Una tapa de portátil cerrada ya no apaga su única pantalla
+  - `user_laptops.lua` desactivaba el panel interno cada vez que la tapa se cerraba
+  - Sin monitor externo eso dejaba la sesión sin ninguna salida
+  - El panel ahora permanece encendido a menos que otro monitor pueda mostrar la sesión
+  - `patches/80-display-layouts.sh` aplica la misma corrección a las instalaciones existentes
+- Un `MonitorWatcher.sh` terminado ya no deja su propio bloqueo colgado
+  - El flujo de eventos se ejecuta en un subshell de sustitución de proceso que le sobrevive
+  - `9>&-` en la llamada dentro de `<(...)` dejaba abierta la copia guardada del fd 9 de bash
+  - Así que el subshell retenía el flock y ningún vigilante podía arrancar hasta que socat terminara
+  - El subshell ahora cierra el fd 9 con `exec 9>&-` antes de iniciar el flujo
+- Las instalaciones existentes conservaban el antiguo `Monitor_Profiles/README`
+  - Al actualizar se restaura desde la copia de seguridad, así que la copia distribuida nunca llega
+  - `patches/81-monitor-profiles-readme.sh` añade las notas actuales en su lugar
+  - Añade en lugar de reemplazar, así que las notas propias del usuario allí sobreviven
+- Waybar ya no desaparece tras un reinicio
+  - Una barra que acaba de recibir una señal puede quedarse mientras vuelca su núcleo
+  - `pgrep` seguía encontrándola, así que el relanzamiento creía que ya había una barra activa
+  - Se saltaba su propio lanzamiento, así que la sesión quedaba sin barra hasta el siguiente intento
+  - `is_waybar_running` ahora ignora `Z` (terminado) y `D` (volcando núcleo)
+  - Una parada espera a que la barra se vaya, y un reinicio fuerza el lanzamiento
+  - `LidSwitch.sh` hace la misma pregunta antes de señalizar una barra
+  - Issue: [#158](https://github.com/LinuxBeginnings/Hyprland-Dots/issues/158)
+    - Gracias de nuevo a Angel Spano @jasueh por la información para encontrar el problema
+- El menú de búsqueda de atajos omitía atajos que estaban activos
+  - `KeyBinds.sh` aplicaba expresiones regulares a los archivos de atajos con `keybinds_parser.py`
+  - Imprimía el texto de origen, así que no podía ver lo que derivan los asistentes
+  - Faltaban 12: 10 variantes de `SUPER SHIFT + número`, 2 conmutadores de tapa
+  - Las teclas multimedia se leían como `xf86audiomute` en lugar de `XF86AudioMute`
+  - El menú ahora lista los atajos que el compositor realmente tiene
+  - Así que no puede quedarse corto, y sigue una anulación o un desvinculado
+
+## Añadido:
+
+- Preajuste de animación `END4-smooth.lua`
+  - De los dotfiles actuales de END4
+  - https://github.com/end-4/dots-hyprland
+  - Elimina tres curvas `expressive*Spatial` que nada referenciaba
+  - Añade `global` y `fade`, que la fuente deja sin definir
+  - Afecta a `fadeSwitch`, `fadeShadow`, `fadeGlow`, `fadeDim`, `fadePopups*`
+  - Esos ahora toman el tiempo del preajuste, no los valores de serie de Hyprland
+  - Retemporizado: `windowsIn`/`fadeIn` 4.9, `windowsOut`/`fadeOut` 2.9
+  - `workspaces` 30, así que el deslizamiento es visiblemente más lento que el 7 de la fuente
+- Preajuste de animación `PR43`
+  - https://github.com/43PR/dotfiles
+- Indicador para marcar la animación actual
+- Indicador para marcar el modo actual de bordes arcoíris
+  - `Kool_Quick_Settings.sh` marca el modo en vigor y lo preselecciona
+  - El marcador se elimina antes de usar la elección como modo
+- Indicador para marcar la selección actual en los demás selectores
+  - `Kitty_themes.sh`, `Ghostty_themes.sh`, `RofiThemeSelector.sh`
+  - `ChangeStarshipPrompt.sh` y `ZshChangeTheme.sh` no tenían ninguno
+  - `ThemeChanger.sh` marcaba el tema pero nunca preseleccionaba la fila
+  - `select-hyprview-layout.sh`, `MonitorProfiles.sh`, nivel de desenfoque de wlogout
+  - El marcador se elimina de nuevo antes de leer una elección como nombre o ruta
+- `config/hypr/scripts/tests/test-migrate-animations.sh`
+  - Cubre el traslado de la animación desde `UserAnimations.conf` a Lua
+  - 11 comprobaciones, desde un `XDG_CONFIG_HOME` en sandbox sin sesión
+- `config/hypr/scripts/tests/test-installer-selections.sh`
+  - Cubre el traslado del `@theme` de rofi y la restauración del preajuste de wlogout
+  - 20 comprobaciones, desde un `XDG_CONFIG_HOME` en sandbox sin sesión
+- `config/hypr/scripts/tests/test-rainbow-borders-menu.sh`
+  - Cubre el indicador de bordes arcoíris y la eliminación del marcador
+  - 11 comprobaciones, desde un `XDG_CONFIG_HOME` en sandbox sin sesión
+- Pruebas de marcador para los cuatro selectores de temas
+  - `tests/test-kitty-theme-menu.sh`, `tests/test-ghostty-theme-menu.sh`
+  - `tests/test-starship-prompt-menu.sh`, `tests/test-zsh-theme-menu.sh`
+  - Cada una asegura que el marcador nunca llega a una configuración, a un enlace o a `ZSH_THEME`
+  - 20 comprobaciones, desde un `XDG_CONFIG_HOME` en sandbox sin sesión
+- `patches/82-monitors-lua-reset.sh` recupera una instalación actualizada
+  - Elimina un `UserConfigs/monitors.lua` que generó una versión anterior
+  - Conserva una copia `monitors.lua.generated-backup-<date>` junto a él
+  - Los diseños guardados viven en `display-layouts.json` y no se tocan
+  - Se ejecuta una vez, así que un diseño aplicado después nunca se elimina
+- Validación de sintaxis Lua en Ajustes rápidos (`Kool_Quick_Settings.sh`)
+  - Valida automáticamente los archivos `.lua` editados con `luac -p` al cerrar el editor
+  - Envía notificaciones de escritorio para errores de sintaxis, comprobación correcta, o si `luac` no está instalado
+- `scripts/HyprIPC.sh` y `scripts/HyprEventWatch.sh`
+  - Asistentes de socket, más el escucha de eventos que usan los dos módulos de estado
+- `patches/60-user-laptops-nonblocking.sh`
+  - Elimina las llamadas bloqueantes a `io.popen` de un `user_laptops.lua` instalado
+- `patches/70-user-laptops-refresh-throttle.sh`
+  - Añade el limitador de refresco de diseño a un `user_laptops.lua` instalado
+- `waybar/configs/Matt-Legacy-config` y `waybar/style/Matt-bright-style.css`
+  - Un diseño de barra superior construido sobre los archivos de módulos del proyecto vía `include`
+  - `custom/menu`, `custom/power` y `tray` vienen de esos archivos
+  - `custom/swaync`, `custom/hint`, `custom/keyboard` son pares icono/texto
+  - Sólo la mitad de texto de un par ejecuta un script, así que los escuchas no pueden chocar
+  - El estilo incluye su paleta gruvbox, así que se distribuye como un solo archivo
+- Diseños de pantalla multimonitor
+  - Un diseño pertenece a un conjunto de monitores, indexado por dispositivo, no por puerto
+  - `SUPER + ALT + D` abre el menú; `SUPER + ALT + W` aplica el diseño `Work`
+  - Un diseño que aplicas se escribe en `UserConfigs/monitors.lua`, que Lua carga
+  - Así un diseño sobrevive a una recarga, un reinicio y un evento de tapa
+  - Por diseño: on/off, modo, escala, rotación, posición, primario, barras de Waybar
+  - `nwg-displays` está puenteado, y una ejecución que inicies tú mismo también se importa
+  - El vigilante observa el propio `monitors.conf` de nwg y lo importa cuando cambia
+  - Una ejecución que el menú no inició no deja archivo de pausa, así que se encuentra por nombre
+  - El manejo de la tapa sigue en `user_laptops.lua`, que lee el mismo archivo
+  - 568 comprobaciones se ejecutan desde ficheros JSON sin monitores conectados
+- `Monitor Profiles` usa el mismo almacén de diseños
+  - Desde Ajustes rápidos (`SUPER + SHIFT + E`), lista los diseños de este conjunto
+  - `Monitor_Profiles/*.lua` se ofrece como importación unidireccional al almacén
+- `patches/80-display-layouts.sh` activa la función en las instalaciones existentes
+  - `copy.sh` sólo añade archivos `UserConfigs` que faltan, así que las ediciones nunca llegaban
+  - Inicia `MonitorWatcher.sh` y añade los dos atajos de pantalla
+- `config/hypr/scripts/tests/test-lua-syntax.sh`
+  - Analiza cada archivo `.lua` bajo la configuración con `luac -p`
+  - Un solo error de sintaxis en cualquier sitio se lleva por delante toda la carga de la configuración
+  - Los archivos de `UserConfigs` se cargan mediante un `pcall`, así que ese fallo es silencioso
+  - También detecta una copia suelta de un archivo roto dejada en el árbol de configuración
+  - Informa y pasa donde `luac` no está instalado
+- `Monitor_Profiles/Work.lua`, un perfil distribuido para copiar o editar
+  - Una regla `preferred` / `auto` / `1` por salida, emparejada por puerto
+  - Cubre `eDP-1`, `DP-1`..`DP-3`, `HDMI-A-1` y `HDMI-A-2`
+  - Aplícalo desde Choose Monitor Profiles, luego `SUPER + ALT + W` lo aplica
+  - `preferred` en lugar de `highres`: la elección del propio panel, siempre utilizable
+- `waybar/configs/TOP-Garuda`, `waybar/style/Garuda.css`, `waybar/launcher.png`
+  - Una barra superior Nord portada de una Waybar de Garuda Linux
+  - `modules-left` abre con `custom/menu`, el menú de aplicaciones de rofi
+  - Los indicadores de espacios de trabajo son números (`hyprland/workspaces#numbers`)
+  - `modules-right` termina con `custom/power`, el menú de wlogout
+  - `custom/power` es el módulo del proyecto, incluido vía `include`
+  - `custom/menu` se duplica localmente para dibujar la imagen del lanzador
+  - Mantiene la misma acción de rofi; sólo `format` difiere
+  - `launcher.png` está en la raíz de waybar, donde `url()` lo resuelve
+  - El estilo incluye su paleta Nord, así que se distribuye como un solo archivo
+
+## Actualizado:
+
+- `docs/HOWTO-Upgrade-Dotfiles.md` explica qué conserva una actualización
+  - El tema de rofi, el preajuste de wlogout y los diseños de pantalla guardados
+  - La traducción `.es.md` se mantiene sincronizada
+- No añadas `require("monitors")` a tu configuración de Hyprland
+  - `nwg-displays` 0.4.3+ escribe un hermano Lua en `~/.config/hypr/monitors.lua`
+  - Esta configuración nunca carga esa ruta, así que el hermano queda inerte a propósito
+  - Añadir el `require` lo activa y compite con `monitors.lua`
+  - Su propio README sugiere esa línea para Hyprland 0.55+; ignórala aquí
+- La documentación de diseños de pantalla ya no dice que una ejecución directa de `nwg-displays` se pierde
+  - `README-display-layouts.md` y la guía operativa lo cubren en su lugar
+- Se eliminó el valor predeterminado de teclado "pc105" de `user_settings.lua`
+- `docs/HOWTO-Change-Keybindgs.md` ahora cubre la resolución de `dispatch(...)`
+  - Documenta el mapeo del asistente en proceso y la forma nativa `hl.dsp.*`
+  - Corrige los ejemplos de `["repeat"]` y `dispatch("pin")`
+  - Señala que `LayoutKeybindDispatch.sh` y `LuaCycleWindow.sh` ya no existen
+  - La traducción `.es.md` se mantiene sincronizada
+
+## Eliminado:
+
+- Las rutas muertas de cierre/apertura de tapa en `scripts/LidSwitch.sh`
+  - Nada las llamaba: `user_laptops.lua` vincula el conmutador de tapa él mismo
+  - Cerrar apagaba el panel sin ningún monitor externo que mostrara la sesión
+  - Abrir reproducía una regla sin `disabled = false`, así que el panel seguía apagado
+  - `lua/laptop-lid.lua`, el ejemplo que las vinculaba, ahora es sólo un puntero
+- `scripts/LayoutKeybindDispatch.sh` y `scripts/LuaCycleWindow.sh`
+  - Ambos se reemplazan por acciones en proceso en `lua/window_actions.lua`
+  - `docs/Keybinds.md` nombra las acciones en proceso en lugar de los scripts
+- `scripts/keybinds_parser.py`
+  - 528 líneas de expresiones regulares que leían los archivos de atajos como texto
+  - `lua/keybind_index.lua` registra en su lugar cada `hl.bind()` en la VM de Lua
+  - `KeyBinds.sh` pide a ese módulo que vuelva a generar la lista antes de cada ejecución
+  - Sin `python3`, sin analizar archivos, y sin lista que deje atrás un cambio en vivo
+
+---
 
 ## v2.3.27.6
 

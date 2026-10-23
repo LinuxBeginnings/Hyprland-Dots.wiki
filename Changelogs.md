@@ -2,7 +2,7 @@
 
 > **Languages:** [English](./Changelogs) | [Español](./Changelogs.es)
 
-## 📅 **Updated: Oct 14th, 2026**
+## 📅 **Updated: Oct 23rd, 2026**
 
 # Changelog — KoolDots
 
@@ -10,6 +10,17 @@
 
 ## Fixed:
 
+- Legacy `hyprctl dispatch` calls no longer silently do nothing
+  - Since Hyprland 0.55, `hyprctl dispatch` is a shorthand for `hl.dispatch(...)`
+  - A dispatcher name plus arguments is parsed as Lua, so `workspace e+1` fails
+  - `waybar/ModulesWorkspaces` scroll handlers use `hl.dsp.focus({ workspace = ... })`
+  - All 7 modules carried the same dead pair, 14 handlers in total
+  - `raw_dispatch_cmd` emitted `hyprctl dispatch <name>`, which could never run
+  - It now warns once per name at config load and returns `hl.dsp.no_op()`
+  - The two copies are `system_keybinds.lua` and `user_keybinds_helper.lua`
+  - `Logout.sh` drops the `exit 1` / `exit 0` / `exit x` variants
+  - `exit` takes no argument in either mode, so they could never succeed
+  - `Logout.sh` spawns hyprshutdown through `hl.dsp.exec_cmd(...)`
 - Editing `UserConfigs/*.lua` applies on save, with no `hyprctl reload`
   - Hyprland's built-in autoreload watches only the entrypoint `hyprland.lua`
   - Other files the config loads arrive through `dofile`, which it never sees
@@ -146,15 +157,50 @@
   - `LidSwitch.sh` asks the same question before signalling a bar
   - Issue: [#158](https://github.com/LinuxBeginnings/Hyprland-Dots/issues/158)
     - Thanks again Angel Spano @jasueh for the info to find issue
+- The keybind search menu was missing binds that were active
+  - `KeyBinds.sh` regexed the keybind files with `keybinds_parser.py`
+  - It printed the source text, so it could not see what the helpers derive
+  - 12 were absent: 10 `SUPER SHIFT + number` variants, 2 lid switches
+  - Media keys read as `xf86audiomute` rather than `XF86AudioMute`
+  - The menu now lists the binds the compositor actually has
+  - So it cannot under-report, and it follows an override or an unbind
 
 ## Added:
 
+- `END4-smooth.lua` animation preset
+  - From current END4 dotfiles
+  - https://github.com/end-4/dots-hyprland
+  - Drops three `expressive*Spatial` curves nothing referenced
+  - Adds `global` and `fade`, which upstream leaves unset
+  - Affects `fadeSwitch`, `fadeShadow`, `fadeGlow`, `fadeDim`, `fadePopups*`
+  - Those now take the preset's timing, not Hyprland's stock values
+  - Retimed: `windowsIn`/`fadeIn` 4.9, `windowsOut`/`fadeOut` 2.9
+  - `workspaces` 30, so the slide is visibly slower than upstream's 7
+- `PR43` animation preset
+  - https://github.com/43PR/dotfiles
 - Indicator to mark current animation
+- Indicator to mark the current Rainbow Borders mode
+  - `Kool_Quick_Settings.sh` marks the mode in effect and pre-selects it
+  - The marker is stripped before the choice is used as a mode
+- Indicator to mark the current selection in the other pickers
+  - `Kitty_themes.sh`, `Ghostty_themes.sh`, `RofiThemeSelector.sh`
+  - `ChangeStarshipPrompt.sh` and `ZshChangeTheme.sh` had none at all
+  - `ThemeChanger.sh` marked the theme but never pre-selected the row
+  - `select-hyprview-layout.sh`, `MonitorProfiles.sh`, wlogout blur level
+  - The marker is stripped again before a choice is read as a name or path
 - `config/hypr/scripts/tests/test-migrate-animations.sh`
   - Covers carrying the animation from `UserAnimations.conf` into Lua
   - 11 checks, from a sandbox `XDG_CONFIG_HOME` with no session
 - `config/hypr/scripts/tests/test-installer-selections.sh`
   - Covers the rofi `@theme` carry and the wlogout preset restore
+  - 20 checks, from a sandbox `XDG_CONFIG_HOME` with no session
+- `config/hypr/scripts/tests/test-rainbow-borders-menu.sh`
+  - Covers the Rainbow Borders indicator and the marker strip
+  - 11 checks, from a sandbox `XDG_CONFIG_HOME` with no session
+- Marker tests for the four theme pickers
+  - `tests/test-kitty-theme-menu.sh`, `tests/test-ghostty-theme-menu.sh`
+  - `tests/test-starship-prompt-menu.sh`, `tests/test-zsh-theme-menu.sh`
+  - Each asserts the marker never reaches a config, a link or `ZSH_THEME`
   - 20 checks, from a sandbox `XDG_CONFIG_HOME` with no session
 - `patches/82-monitors-lua-reset.sh` recovers an upgraded install
   - Removes a `UserConfigs/monitors.lua` that an older version generated
@@ -204,6 +250,16 @@
   - Covers `eDP-1`, `DP-1`..`DP-3`, `HDMI-A-1` and `HDMI-A-2`
   - Apply it from Choose Monitor Profiles, then `SUPER + ALT + W` applies it
   - `preferred` rather than `highres`: the panel's own choice, always usable
+- `waybar/configs/TOP-Garuda`, `waybar/style/Garuda.css`, `waybar/launcher.png`
+  - A Nord top bar ported from a Garuda Linux Waybar
+  - `modules-left` opens with `custom/menu`, the rofi app menu
+  - Workspace indicators are numbers (`hyprland/workspaces#numbers`)
+  - `modules-right` ends with `custom/power`, the wlogout menu
+  - `custom/power` is the project module, pulled in through `include`
+  - `custom/menu` is mirrored locally to draw the launcher image
+  - It keeps the same rofi action; only `format` differs
+  - `launcher.png` sits at the waybar root, where `url()` resolves
+  - The style inlines its Nord palette, so it ships as one file
 
 ## Updated:
 
@@ -234,6 +290,11 @@
 - `scripts/LayoutKeybindDispatch.sh` and `scripts/LuaCycleWindow.sh`
   - Both are replaced by in-process actions in `lua/window_actions.lua`
   - `docs/Keybinds.md` names the in-process actions instead of the scripts
+- `scripts/keybinds_parser.py`
+  - 528 lines of regex that read the keybind files as text
+  - `lua/keybind_index.lua` records every `hl.bind()` in the Lua VM instead
+  - `KeyBinds.sh` asks that module to re-render the list before every run
+  - No `python3`, no file parsing, and no list left behind by a live change
 
 ---
 
