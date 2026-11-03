@@ -2,9 +2,27 @@
 
 > **Idiomas:** [English](./Changelogs) | [Español](./Changelogs.es)
 
-## 📅 **Actualizado: 23 de octubre de 2026**
+## 📅 **Actualizado: 3 de noviembre de 2026**
 
 # Registro de cambios (Changelog) — KoolDots
+
+## v2.3.28.1
+
+## Corregido:
+
+- `unbind(...)` funciona en instalaciones anteriores a la v2.3.26.2
+  - De la v2.3.24 a la v2.3.26.1 se distribuía un `user_keybinds.lua` con solo `bind`
+  - El helper exportaba `unbind` y `dispatch`, la plantilla nunca los tomaba
+  - Una llamada era `attempt to call a nil value`, que aborta todo el archivo
+  - `user_overrides.lua` lo reporta como un solo `[WARN]`, así que la tecla parecía inerte
+  - Un `pcall(hl.unbind, ...)` escrito a mano sí funcionaba, saltándose el helper
+  - Por eso el helper parecía no tener `unbind`, que es lo que se reportó
+  - `copy.sh` solo AÑADE archivos `UserConfigs` que faltan, así que la v2.3.26.2 nunca llegó
+  - `patches/90-user-keybinds-helper-locals.sh` añade las dos líneas que faltaban
+  - Las añade después de las líneas del helper que el archivo ya tiene, y nada más
+  - Issue: [#164](https://github.com/LinuxBeginnings/Hyprland-Dots/issues/164)
+
+---
 
 ## v2.3.28
 
