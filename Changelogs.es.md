@@ -2,9 +2,45 @@
 
 > **Idiomas:** [English](./Changelogs) | [Español](./Changelogs.es)
 
-## 📅 **Actualizado: 3 de noviembre de 2026**
+## 📅 **Actualizado: 4 de noviembre de 2026**
 
 # Registro de cambios (Changelog) — KoolDots
+
+## v2.3.28.2
+
+## Corregido:
+
+- Los clientes que necesitan alfa vuelven a iniciar, p. ej. `kitty` en una VM
+  - `quirks:skip_non_kms_dmabuf_formats` ahora tiene `false` por defecto
+  - El valor anterior anunciaba solo los formatos de escaneo de la pantalla
+  - En `virtio-gpu` (VirGL) eso dejaba solo `XRGB8888`
+  - Así que no existía ningún `EGLConfig` con alfa para `kitty`
+  - `kitty` fallaba con `EGL: No EGLConfigs returned`
+  - GLFW pide `EGL_ALPHA_SIZE 8`, que ninguna configuración ofrecía
+  - `lua/settings.lua` define `skip_non_kms_dmabuf_formats = false`
+  - Las instalaciones existentes lo toman de la config del sistema, sin parche
+
+## Actualizado:
+
+- `hl.meta.lua` actualizado al stub que incluye Hyprland 0.57.0
+  - Se genera aguas arriba con `meta/generateLuaStubs.py`
+  - La copia instalada es `/usr/share/hypr/stubs/hl.meta.lua`
+  - La copia incluida tenía 1252 líneas; el stub distribuido tiene 2015
+  - Los editores marcaban `decoration.wobble.*`, que los dots ya definen
+  - El nuevo árbol `HL.ConfigOpt` también tipa `hl.config({ ... })`
+
+## Eliminado:
+
+- Ajuste obsoleto `dwindle.special_scale_factor`
+  - `hyprctl deprecated-config` lo señala en Hyprland 0.57
+  - El espacio de trabajo especial se ajusta con una regla de workspace
+  - La regla es un valor por defecto del sistema en `lua/workspaces.lua`
+  - Sobrescríbela con una regla en `UserConfigs/workspaces.lua`
+  - `gaps_out` son píxeles absolutos, no el antiguo factor `0.8`
+  - Sube `gaps_out` en una pantalla mayor de 1080p
+  - `special:scratchpad` no necesita regla: la terminal desplegable es flotante
+
+---
 
 ## v2.3.28.1
 
