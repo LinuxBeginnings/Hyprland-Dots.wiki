@@ -64,6 +64,22 @@
 
 ## Corregido:
 
+- Una edición de la tasa de refresco en `monitors.lua` sobrevive a `hyprctl reload`
+  - `MonitorWatcher.sh` volvía a aplicar el diseño registrado en `configreloaded`
+  - El registro aún tenía el modo anterior, así que la edición se deshacía en ~2 s
+  - Ahora pregunta a `DisplayProfile.sh config-newer` y se detiene cuando el archivo fue editado
+  - La comprobación compara las fechas de modificación con el diseño registrado
+  - Cuentan `UserConfigs/monitors.lua`, `lua/monitors.lua` y `user_laptops.lua`
+- `HDMI-A-1-HighRefreshRate` ya no cae a 1024x768
+  - `mode = "highrr"` es la tasa de refresco más alta a cualquier resolución
+  - Un panel de 1920x1080@75 también anuncia 1024x768@75.03, que era el que ganaba
+  - El perfil ahora pide `1920x1080@75` explícitamente
+  - `Monitor_Profiles/` se restaura desde la copia de seguridad, así que una instalación necesita un parche
+  - `patches/85-monitor-profile-refresh-rate.sh` lo reemplaza cuando no ha sido editado
+- Un monitor desactivado rompía el analizador de `nwg-displays`
+- El gestor de red `nmtui` de `network#speed` en Waybar se movió a Modules
+  - Estaba por barra y no era consistente
+  - Gracias Leonardo Araujo @leolca
 - Las llamadas heredadas a `hyprctl dispatch` ya no fallan en silencio
   - Desde Hyprland 0.55, `hyprctl dispatch` es una forma abreviada de `hl.dispatch(...)`
   - Un nombre de despachador con argumentos se analiza como Lua, así que `workspace e+1` falla
@@ -218,6 +234,11 @@
   - Las teclas multimedia se leían como `xf86audiomute` en lugar de `XF86AudioMute`
   - El menú ahora lista los atajos que el compositor realmente tiene
   - Así que no puede quedarse corto, y sigue una anulación o un desvinculado
+- El módulo `network#speed` de Waybar ya no ignora el clic derecho
+  - El bloque `network` definía `on-click-right`, `network#speed` no definía ninguno
+  - Waybar busca `config["network#speed"]`, no el módulo padre
+  - La instancia ahora ejecuta `WaybarScripts.sh --nmtui`, igual que `network`
+  - Issue: [#161](https://github.com/LinuxBeginnings/Hyprland-Dots/issues/161)
 
 ## Añadido:
 
@@ -477,6 +498,7 @@
   - `WaybarScripts.sh` aún exigía `UserConfigs/01-UserDefaults.conf`, eliminado junto con los demás archivos Hyprlang, por lo que salía con 1 y el mensaje "Configuration file not found!", dejando sin función a cada acción de Waybar que lo llama
   - Ahora obtiene `term` y `files` de `UserConfigs/user_defaults.lua`, después de `lua/user_defaults.lua` y por último de `$TERMINAL` / `$FILE_MANAGER`
   - `--term` (y las cargas de `btop` / `nvtop` / `nmtui`) delega en `LaunchTerminal.sh`, y `--files` en `LaunchFileManager.sh`, de modo que ambos usan las cadenas de respaldo de terminal / gestor de archivos instalados
+  - También se eliminó la rama muerta de `01-UserDefaults.conf` en `apply_editor_selection_to_userconfigs()` de `scripts/lib_apps.sh`; el editor predeterminado se escribe sólo en `user_defaults.lua`
 
 ## Actualizado:
 
@@ -533,6 +555,17 @@
 
 ## Corregido:
 
+- Error de configuración de `ghostty` al arrancar
+  - También se corrigieron temas faltantes
+  - Añadido el cambio de desenfoque a `patches/`
+  - Causa raíz: el `theme = "Catppuccin Mocha"` predeterminado distribuido se resuelve contra `~/.config/ghostty/themes` y `share/ghostty/themes`; las distribuciones que empaquetan Ghostty sin su colección de temas incorporada (Gentoo, algunas compilaciones mínimas/Flatpak) no instalan ninguna de las dos, así que el tema nunca podía resolverse
+  - Se incluyó `Catppuccin Mocha` en `config/ghostty/themes/` y se instalan los temas incluidos en `~/.config/ghostty/themes` desde `copy.sh` (los temas del usuario nunca se sobrescriben)
+  - Añadido `GhosttyThemeGuard.sh`: valida el tema activo y recurre a los colores del fondo de pantalla (wallust), o a los predeterminados simples, cuando no puede resolverlo, y luego indica a Ghostty que recargue. Se ejecuta al iniciar sesión desde `startup.lua` y es idempotente
+  - `Ghostty_themes.sh` ahora sólo ofrece temas que realmente se resuelven en el sistema
+  - Se reemplazó el obsoleto `background-blur-radius` por `background-blur` en las configuraciones distribuidas (Ghostty 1.3 lo renombró; se conserva la intensidad anterior)
+  - Fuente predeterminada de Ghostty fijada a `JetBrainsMono Nerd Font Mono` con `Symbols Nerd Font Mono` como respaldo
+  - `patches/20-ghostty-background-blur.sh` migra las instalaciones existentes en su sitio, sólo cuando la clave antigua está presente
+  - `patches/21-ghostty-font.sh` actualiza las configuraciones existentes de Ghostty para usar JetBrainsMono Nerd Font Mono y migra las referencias a fuentes no estándar
 - `copy.sh` sincronizaba correctamente las aplicaciones de quickshell sin sobrescribir las aplicaciones o widgets del usuario.
 - Reemplazadas las llamadas a `io.open`/`io.popen` por la API de Lua
   - Esto evita bloqueos y congelamientos de Hyprland cuando el código está activo
@@ -547,8 +580,19 @@
 - NixOS instalaba el archivo de configuración incorrecto de fastfetch
 - El color de fondo de Kitty era rojo brillante
 - El servicio de Waybar no se reiniciaba con `Refresh.sh`
+- Hyprland-Dock no se alternaba (on/off) de forma fiable
 - Detección de versión mejorada en `copy.sh`
-- Waybars duplicadas en el inicio
+- Waybars duplicadas al iniciar sesión (aún reproducible en Ubuntu y Gentoo)
+  - Causa raíz: un inicio de sesión en portátil dispara varios eventos `monitor.added`/`monitor.removed` a la vez
+  - Cada evento ejecutaba `LidSwitch.sh refresh`, que recurría a `Refresh.sh` cuando Waybar aún no estaba activo
+  - Esas ejecuciones concurrentes de `Refresh.sh` mataban y relanzaban Waybar sin ningún bloqueo compartido, así que ambas barras sobrevivían
+  - `WaybarStartup.sh` ahora es dueño del ciclo de vida de Waybar y serializa cada arranque/reinicio en un único bloqueo, y gana un modo `--restart` además de una limpieza de instancias duplicadas
+  - `Refresh.sh` delega en `WaybarStartup.sh --restart` en lugar de su propio kill+lanzamiento sin bloqueo
+  - `LidSwitch.sh refresh` ahora agrupa las ráfagas de eventos y sólo señaliza una barra en ejecución (`SIGUSR2`), arrancándola mediante el script de inicio bloqueado cuando falta
+  - `user_laptops.lua` limita los refrescos posteriores al diseño para que una ráfaga de inicio se reduzca a uno
+- `LidSwitch.sh` usaba la forma heredada `hyprctl dispatch dpms on`
+  - El analizador de Lua la rechaza, así que DPMS nunca llegaba a activarse durante el manejo de tapa/refresco
+  - Cambiado al despachador `hl.dsp.dpms`
 - El proceso `find` en `copy.sh` consumía disco y CPU excesivamente
   - El proceso ahora finaliza en 0.1ms
 - Las animaciones no cambiaban realmente
@@ -627,6 +671,9 @@
 ## Actualizado:
 
 - Un sistema de parches para `UserConfig` y `UserScripts`: permitirá realizar actualizaciones importantes sin sobrescribir los cambios del usuario.
+- `Cliphistory.sh` mejorado
+  - Corregidos problemas de entrecomillado
+  - Mejorado el manejo de errores y de imágenes
 - El menú de Rofi Emoji muestra primero los más usados recientemente
   - Gracias a `@BenedettiLucca` por el PR
 - Añadido `remember_window_size no` a `kitty.conf`
@@ -752,14 +799,25 @@
 
 - Terminal desplegable no cambia de espacio de trabajo
 - Cambios en `user_keybinds.lua` ahora se aplican correctamente
+- `system_keybinds.lua` no se copiaba en las actualizaciones
+- `togglesplit` en modo Lua
 - Puntos y coma faltantes en `style.css` de swaync
 - `SUPER+CTRL L/R/U/D` actualizado a la API actual
 - Código de preservación para `UserConfigs`
+  - El código de migración era otra vía para sobrescribir archivos del usuario
 - `hypridle` actualizado para comandos en Lua
 - Compatibilidad con variantes y modelos de teclado
 
+## Actualizado:
+
+- Control mejorado de las unidades del clima
+  - Ahora tiene una variable a nivel de sistema
+  - El alternador de unidades de Waybar ahora lee el valor actual
+  - Cambiar el valor reinicia la variable de entorno de systemd
+
 ## Añadido:
 
+- Más código defensivo para la migración a Lua
 - Más ejemplos en `.config/hypr/UserConfigs/user_keybinds.lua`
 
 ---
@@ -769,11 +827,23 @@
 ## Corregido:
 
 - Código de preservación para `UserConfigs`
+  - El código de migración era otra vía para sobrescribir archivos del usuario
 - `copy.sh` no sobrescribe `monitors.lua`
 - Resuelta condición de carrera en `awww-daemon`
 - Limpieza de código obsoleto en `initial-boot.sh`
 - Controles de brillo para teclados retroiluminados
 - Gestos táctiles en el flujo de trabajo Lua
+
+## Añadido:
+
+- Atajos de teclado para subir/bajar el brillo
+  - `CTRL+ALT+` con las teclas `-/+`
+- Archivo `.luarc.json` en los subdirectorios de LUA
+  - Algunos editores reportarán `undefined global hl`
+
+## Actualizado:
+
+- Se volvieron a añadir los atajos de brillo para portátiles
 
 ---
 
@@ -787,6 +857,96 @@
 - Guía para logotipo gráfico en `fastfetch`
 - `docs/Keybinds.md` con todos los atajos de teclado predeterminados
 - Soporte para `qs-hyprview` con selector de diseño en Rofi
+
+## Corregido:
+
+- La configuración o el estilo de Waybar se restablecían al actualizar (corrección 2)
+- Eliminada una posible condición de carrera en `awww-daemon`
+  - Gracias a: @hyperion-ak por las correcciones
+- Eliminado código muerto de `initial-boot.sh`
+  - Gracias a @silesai
+- Al volver del `modo juego` no se restauraban los valores de decoración del usuario
+- `remove master` en `master layout` generaba un error de ejecución de Lua
+- Los colores de `cava` y del cava de `waybar` no se sincronizaban con el fondo de pantalla
+- El cierre de sesión desde el menú de energía se quedaba en pantalla negra
+- Mejorados `RofiBeats.sh`, `RofiCalc` y `RainbowBorders-low-cpu`
+  - Más compatibles con Lua y con un endurecimiento mejorado
+- Los temas de `OMZ` cambiaron. `copy.sh` los comprueba y los descarga
+- `copy.sh` no reemplazaba los archivos de sistema de Lua cuando ya se estaba en el flujo de trabajo Lua
+- Waybars duplicadas en Debian Forky+
+- `Float-all-windows.sh` en modo Lua no alternaba entre flotante y mosaico
+- Error tipográfico en el menú de cambio del prompt de starship
+- `read` de más en `build-awww.sh`
+- `Toggle-Active-Windown-Audio.sh`
+  - Actualizado para funcionar en el flujo de trabajo Lua
+- `Tak0-Per-Window-Switch.sh` para el flujo de trabajo Lua
+- `ToggleOpactiy.sh` en el flujo de trabajo Lua
+  - Añadidos más niveles de opacidad
+  - Añadidas notificaciones de escritorio
+- `ChangeBlue.sh` en el flujo de trabajo Lua necesitaba el flag `-r`
+  - Añadidos niveles de desenfoque `Disbled, Low, Medium, High, Ultra`
+  - En el flujo de trabajo Lua los enlaces existentes no funcionaban
+- Corregido un segundo problema en yazi
+- Variables de entorno no establecidas en el flujo de trabajo Lua
+- El cierre de sesión no funcionaba en el flujo de trabajo Lua
+- `togglesplit` en el flujo de trabajo Lua
+- Waybar no se reiniciaba tras el tema oscuro/claro en Debian
+  - Gracias a @tomirgang por la corrección
+- No todos los relojes de Waybar alternaban correctamente entre 12 h y 24 h
+  - Gracias a @tomirgang por la corrección
+- `hyprpolkitagent` fallaba al arrancar en el inicio de sesión
+  - Parcheado `Polkit.sh` para comprobar el servicio de systemd
+  - Intentaba ejecutar el agente dos veces, provocando el fallo
+- Corregido `ChangeBlur.sh` para ser compatible con el flujo de trabajo Lua
+- Una corrección de Waybar provocaba dos barras en Debian. Corregida la corrección
+- Arranque de Waybar retrasado en Fedora cuando no se usa la sesión `hyprland-uwsm`
+  - Encontrados varios problemas con Fedora a causa de `waybar.service` en Fedora
+  - Rehechas las secuencias de arranque
+  - Añadida una comprobación condicional para `ags`, que provocaba errores cuando no estaba instalado
+- Actualizadas las secuencias de arranque y los scripts de fondo de pantalla y tema para eliminar los retrasos de arranque de Waybar
+- Archivo de arranque de Lua predeterminado actualizado para igualar los cambios de Hyprlang hechos para Waybar
+- El script de migración a Lua edita correctamente `~/.config/hypr/UserConfigs/monitors.lua`
+- El script de migración a Lua no traducía los monitores desactivados al formato Lua
+  - Es decir, para las pantallas de portátil `eDP-1`
+- Corregido `Spring-Curves.lua`
+  - Hyprland v0.56+ cambió los tiempos de los muelles
+- Corregido el script `RainbowBorders` para funcionar con la configuración Lua
+- Corregido el script de migración a Lua para forzar `SHIFT` en mayúsculas
+  - La API de Lua no permite `shift`
+- Atajos de teclado duplicados
+- `copy.sh` sobrescribía el fondo de sddm y el fondo de pantalla
+  - También se eliminó la pregunta sobre restaurar `Hypridle`
+- La imagen de fondo de rofi no se actualizaba en el flujo de trabajo Lua
+- Algunos valores de bezier de animación fuera de rango
+  - Corregidos los archivos de configuración tanto de hyprlang como de Lua
+
+## Actualizado:
+
+- Añadido margen inferior a `nwg-dock-hyprland`
+- `nwg-displays` eliminado, se añade `Edit monitor config` en los ajustes rápidos
+- Configuración de Yazi para soportar las nuevas APIs de la versión actual
+  - Se respaldó el antiguo archivo `main.lua` para versiones anteriores de yazi
+- El menú de diseños muestra los atajos actuales de cada diseño
+- Acortado el tiempo de arranque de `waybar`
+- `copy.sh`
+  - Usa Lua por defecto en una instalación nueva
+  - Las actualizaciones y la actualización exprés ahora migran Hyprlang a Lua
+  - También convertirá `UserConfigs/*.conf` a Lua
+- `qs-hyprview` movido a `alt - tab`
+  - No entrará en conflicto con `alt - tab` usado en las aplicaciones
+- `copy.sh` para no sobrescribir todas las configuraciones al actualizar
+  - menú de rofi, tema de kitty/ghostty, waybar, fondo de pantalla, etc.
+  - También se eliminan las opciones de restauración de kitty / ghostty
+    - Esos archivos de configuración ahora están en UserConfigs
+- Menú de Ajustes rápidos en submenús y enlaces rápidos
+- Añadido un script para alternar `qs-hyprview`
+  - Comprueba si está en ejecución y, si no lo está, lo reinicia
+- Los archivos de configuración de Quickshell ahora son compatibles con todas las versiones de Debian
+- Los archivos de configuración de QuickShell estaban bloqueados en Trixie
+  - Trixie ahora soporta quickshell, se eliminó el bloqueo
+- `overview` de QuickShell actualizado a la versión actual
+  - Uno de los problemas corregidos es mover aplicaciones entre espacios de trabajo
+  - `overview` no se ha actualizado en este proyecto desde hace mucho tiempo
 
 ## v2.3.25
 
@@ -1672,5 +1832,3 @@ Cambios clave:
 Si tienes alguna pregunta, no dudes en contactar a través de
 [GitHub Discussions](https://github.com/LinuxBeginnings/Hyprland-Dots/discussions) o
 [Through Discord Server](https://discord.gg/kool-tech-world)
-
-### 📅 **Actualizado: 2 de julio de 2026**

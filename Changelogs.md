@@ -64,6 +64,22 @@
 
 ## Fixed:
 
+- A `monitors.lua` refresh-rate edit survives `hyprctl reload`
+  - `MonitorWatcher.sh` re-applied the recorded layout on `configreloaded`
+  - The record still held the previous mode, so the edit was undone in ~2s
+  - It now asks `DisplayProfile.sh config-newer` and stands down when edited
+  - The check compares mtimes against the recorded layout
+  - `UserConfigs/monitors.lua`, `lua/monitors.lua`, `user_laptops.lua` count
+- `HDMI-A-1-HighRefreshRate` no longer drops to 1024x768
+  - `mode = "highrr"` is the highest refresh rate at any resolution
+  - A 1920x1080@75 panel also advertises 1024x768@75.03, which won
+  - The profile now asks for `1920x1080@75` explicitly
+  - `Monitor_Profiles/` is restored from backup, so an install needs a patch
+  - `patches/85-monitor-profile-refresh-rate.sh` replaces it when unedited
+- Disabled monitor broke `nwg-displays` parser
+- Moved waybar `network#speed` network mgr `nmtui` to Modules
+  - It was per bar and not consistent
+  - Thanks Leonardo Araujo @leolca
 - Legacy `hyprctl dispatch` calls no longer silently do nothing
   - Since Hyprland 0.55, `hyprctl dispatch` is a shorthand for `hl.dispatch(...)`
   - A dispatcher name plus arguments is parsed as Lua, so `workspace e+1` fails
@@ -218,6 +234,11 @@
   - Media keys read as `xf86audiomute` rather than `XF86AudioMute`
   - The menu now lists the binds the compositor actually has
   - So it cannot under-report, and it follows an override or an unbind
+- Waybar's `network#speed` module no longer ignores right-click
+  - The `network` block set `on-click-right`, `network#speed` set none
+  - Waybar looks up `config["network#speed"]`, not the parent module
+  - The instance now runs `WaybarScripts.sh --nmtui`, as `network` does
+  - Issue: [#161](https://github.com/LinuxBeginnings/Hyprland-Dots/issues/161)
 
 ## Added:
 
@@ -477,6 +498,7 @@
   - `WaybarScripts.sh` still required `UserConfigs/01-UserDefaults.conf`, which was removed with the other Hyprlang files, so it exited 1 with "Configuration file not found!" and every Waybar action calling it was dead
   - It now resolves `term` and `files` from `UserConfigs/user_defaults.lua`, then `lua/user_defaults.lua`, then `$TERMINAL` / `$FILE_MANAGER`
   - `--term` (and the `btop` / `nvtop` / `nmtui` payloads) delegates to `LaunchTerminal.sh`, and `--files` to `LaunchFileManager.sh`, so both get the installed-terminal / file-manager fallback chains
+  - Also dropped the dead `01-UserDefaults.conf` branch from `apply_editor_selection_to_userconfigs()` in `scripts/lib_apps.sh`; the editor default is written to `user_defaults.lua` only
 
 ## Updated:
 
@@ -533,6 +555,17 @@
 
 ## Fixed:
 
+- `ghostty` config error at startup
+  - Also fixed missing themes
+  - Add change to blur setting to patches/
+  - Root cause: the shipped default `theme = "Catppuccin Mocha"` is resolved against `~/.config/ghostty/themes` and `share/ghostty/themes`; distros that ship Ghostty without its built-in theme collection (Gentoo, some minimal/Flatpak builds) install neither, so the theme could never resolve
+  - Bundled `Catppuccin Mocha` under `config/ghostty/themes/` and install bundled themes into `~/.config/ghostty/themes` on `copy.sh` (user themes are never overwritten)
+  - Added `GhosttyThemeGuard.sh`: validates the active theme and falls back to the wallpaper (wallust) colors, or plain defaults, when it cannot resolve, then signals Ghostty to reload. Runs at login from `startup.lua` and is idempotent
+  - `Ghostty_themes.sh` now only offers themes that actually resolve on the system
+  - Replaced the deprecated `background-blur-radius` with `background-blur` in the shipped configs (Ghostty 1.3 renamed it; the previous intensity is preserved)
+  - Set default Ghostty font to `JetBrainsMono Nerd Font Mono` with `Symbols Nerd Font Mono` fallback
+  - `patches/20-ghostty-background-blur.sh` migrates existing installs in place, only when the old key is present
+  - `patches/21-ghostty-font.sh` updates existing Ghostty configs to use JetBrainsMono Nerd Font Mono and migrates non-standard font references
 - Replaced `io.open` calls with LUA API
   - This prevents hyprland stall when code active
     - Stalls/stutters seen in wallpaper transitions
@@ -546,8 +579,19 @@
 - NixOS installed wrong fastfetch config file
 - Kitty background color was bright red
 - Waybar service not restarting with `Refresh.sh`
+- Hyprland-Dock wasn't reliably toggleing on/off
 - Improved version detection in `copy.sh`
-- Duplicate waybars at startup
+- Duplicate waybars at startup (still reproducible on Ubuntu and Gentoo)
+  - Root cause: a laptop login fires several `monitor.added`/`monitor.removed` events at once
+  - Each event ran `LidSwitch.sh refresh`, which fell back to `Refresh.sh` when Waybar was not yet up
+  - Those concurrent `Refresh.sh` runs each killed/relaunched Waybar with no shared lock, so both bars survived
+  - `WaybarStartup.sh` now owns the Waybar lifecycle and serializes every start/restart on one lock, and gains a `--restart` mode plus a duplicate-instance cleanup
+  - `Refresh.sh` delegates to `WaybarStartup.sh --restart` instead of its own unlocked kill+launch
+  - `LidSwitch.sh refresh` now coalesces event bursts and only signals a running bar (`SIGUSR2`), starting it via the locked startup script when missing
+  - `user_laptops.lua` throttles post-layout refreshes so a login burst collapses into one
+- `LidSwitch.sh` used the legacy `hyprctl dispatch dpms on` form
+  - The Lua parser rejects it, so DPMS never actually turned on during lid/refresh handling
+  - Switched to the `hl.dsp.dpms` dispatcher
 - `find` process in `copy.sh` would consume disk and cpu
   - Process now finishes in 0.1ms
 - Animations weren't actually changing
@@ -629,6 +673,9 @@
 
 - `copy.sh` properly syncs quickshell apps w/o overwritting user apps/widgets
 - `copy.sh` express upgrade copies waybar files now
+- Improved `Cliphistory.sh`
+  - Fixed quoting issues
+  - Improved error and image handling
 - Rofi Emoji menu shows most recently used first
   - Thank you `@BenedettiLucca` for the PR
 - `kitty.conf` added `remember_window_size no`
@@ -769,8 +816,10 @@
 
 - DropDownterminal warping you to another workspace
 - Changes to `user_keybinds.lua` not loading
+- `system_keybinds.lua` wasn't copied on updates
+- `togglesplit` in LUA mode
 - swaync: missing semicolons in style.css
-  - Thx to `@yperion-akhyperion-ak` for fix
+  - Thx to @hyperion-ak for fix
 - Waybar `ModulesCustom` rofi menu called default rofi menu
 - Some `.lua` files not copied on updates
 - `SUPER+CTRL L/R/U/D` Updated to using existing API
@@ -798,6 +847,7 @@
 
 ## Added:
 
+- More defensive code for migration to lua
 - More examples in `.config/hypr/UserConfigs/user_keybinds.lua`
   - Showing how to add or rebind keybinds
 
@@ -808,6 +858,7 @@
 ## Fixed:
 
 - Added preservation code for `UserConfigs`
+  - Fixed migration code was another path to overwrite user files
 - `copy.sh` script was overwritting,(restoring), `UserConfigs/monitors.lua`
 - On upgrade waybar config/style got reset (fix 2)
   -Eliminated possible race condition in `awww-daemon`
@@ -887,6 +938,11 @@
 
 ## Fixed:
 
+- On upgrade waybar config/style got reset (fix 2)
+- Eliminated possible race condition in `awww-daemon`
+  - Thanks to: @hyperion-ak for the fixes
+- Removed dead code from `initial-boot.sh`
+  - Thanks to @silesai
 - Returning from `game mode` didn't restore user decoration values
 - `remove master` in `master layout` generate LUA runtime error
 - `cava` and `waybar` cava colors weren't syncing with wallpaper
@@ -1854,5 +1910,3 @@ Key Changes:
 If you have any questions, feel free to contact via
 [GitHub Discussions](https://github.com/LinuxBeginnings/Hyprland-Dots/discussions) or
 [Through Discord Server](https://discord.gg/kool-tech-world)
-
-### 📅 **Updated: Jul 2nd, 2026**
