@@ -2,9 +2,22 @@
 
 > **Idiomas:** [English](./Changelogs) | [Español](./Changelogs.es)
 
-## 📅 **Actualizado: 4 de noviembre de 2026**
+## 📅 **Actualizado: 9 de noviembre de 2026**
 
 # Registro de cambios (Changelog) — KoolDots
+
+## v2.3.28.3
+
+## Corregido:
+
+- El idioma del teclado por ventana ya no se reinicia de forma impredecible
+  - `Tak0-Per-Window-Switch.sh` podía iniciar procesos `--listener` duplicados
+  - La comprobación con `pgrep` tenía una condición de carrera
+  - Ocurría cuando dos atajos se activaban casi a la vez
+  - Ahora el listener toma un `flock` y sale si ya hay uno en ejecución
+  - Issue: [#168](https://github.com/LinuxBeginnings/Hyprland-Dots/issues/168)
+
+---
 
 ## v2.3.28.2
 
